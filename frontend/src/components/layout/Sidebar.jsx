@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+import Logo from '../common/Logo';
 import {
   LayoutDashboard,
   ClipboardCheck,
@@ -10,7 +10,6 @@ import {
   TrendingUp,
   User,
   Settings,
-  Activity,
   HeartHandshake
 } from 'lucide-react';
 import Badge from '../common/Badge';
@@ -48,20 +47,8 @@ export default function Sidebar({ isOpen, onClose }) {
         `}
       >
         {/* Brand Header */}
-        <div className="h-16 flex items-center justify-between px-6 border-b border-slate-100">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-teal-600 to-purple-600 flex items-center justify-center text-white shadow-2xs">
-              <Activity className="w-4 h-4" />
-            </div>
-            <div>
-              <span className="text-sm font-bold tracking-tight text-slate-900">
-                CalmSense <span className="text-teal-600">AI</span>
-              </span>
-              <span className="block text-[10px] text-purple-600 font-medium">
-                Phase 1 Demo
-              </span>
-            </div>
-          </Link>
+        <div className="h-16 flex items-center justify-between px-6 border-b border-indigo-50">
+          <Logo size="sm" to="/dashboard" />
         </div>
 
         {/* Navigation Sections */}

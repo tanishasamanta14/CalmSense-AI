@@ -1,21 +1,23 @@
 export const mockUser = {
   id: 'usr-demo-001',
-  name: 'Alex Chen',
-  email: 'alex.chen@calmsense.demo',
-  role: 'Demo Member',
-  avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80',
-  joinedDate: '2026-01-15',
+  name: 'Tanisha Samanta',
+  email: 'tanishasamanta14@gmail.com',
+  role: 'Member',
+  avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&q=80',
+  joinedDate: 'Oct 1, 2026',
   currentStreakDays: 9,
-  baselineCalmIndex: 72,
+  baselineCalmIndex: 58,
+  anxietyRisk: 42,
+  anxietyRiskLevel: 'Moderate',
   preferences: {
+    cameraAnalysis: true,
+    voiceAnalysis: true,
+    emailNotifications: false,
+    reminders: true,
     dailyCheckinReminder: true,
-    hapticFeedback: true,
-    audioGuidanceVoice: 'Serene Wave (Gentle)',
-    theme: 'Calm Light',
-    enableOptionalSensors: false,
-    shareAnonymousAggregates: false
+    audioGuidanceVoice: 'Serene Wave'
   },
   emergencyContacts: [
-    { name: 'Dr. Sarah Mitchell (Therapist)', phone: '+1 (555) 019-2834', relation: 'Care Provider' }
+    { name: 'Dr. Sarah Mitchell', phone: '+1 (555) 019-2834', relation: 'Therapist' }
   ]
 };
