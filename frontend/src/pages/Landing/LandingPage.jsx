@@ -267,29 +267,12 @@ export default function LandingPage() {
               <span>A calmer mind. A brighter you.</span>
             </div>
 
-            {/* Three-Line Headline with Gradient & Playful Hand-Drawn Squiggle */}
-            <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-black text-[#0F172A] tracking-tight leading-[1.08] sm:leading-[1.06]">
+            {/* Three-Line Headline with Gradient Highlight on "Manage" */}
+            <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-black text-[#0F172A] tracking-tight leading-[1.08] sm:leading-[1.05]">
               Understand
               <br />
-              <span className="relative inline-block pb-3.5 sm:pb-4.5 mb-0.5">
-                <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent">
-                  Manage
-                </span>
-                {/* Playful Pink Hand-Drawn Squiggle positioned cleanly UNDER the word */}
-                <svg
-                  className="absolute bottom-0 left-0 w-[125%] sm:w-[135%] h-3.5 sm:h-4.5 overflow-visible pointer-events-none"
-                  viewBox="0 0 260 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2 9C40 2 85 14 130 7C175 1 215 12 258 6"
-                    stroke="#F472B6"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+              <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent inline-block py-0.5">
+                Manage
               </span>
               <br />
               <span className="text-[#0F172A]">Feel Better</span>
