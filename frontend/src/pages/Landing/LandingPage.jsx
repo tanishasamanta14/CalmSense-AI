@@ -88,8 +88,8 @@ export default function LandingPage() {
       icon: Brain,
       iconBg: 'bg-[#F5EDFF] text-[#9333EA]',
       arrowColor: 'text-[#9333EA]',
-      // Top-left of the woman
-      className: 'top-4 -left-4 sm:-left-16 lg:-left-20'
+      // Top-left of the woman - positioned clear of the top center text
+      className: 'top-6 -left-4 sm:-left-14 lg:-left-18'
     },
     {
       id: 'confident',
@@ -99,7 +99,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#E8FAF4] text-[#10B981]',
       arrowColor: 'text-[#10B981]',
       // Middle-left of the woman
-      className: 'top-32 -left-6 sm:-left-20 lg:-left-24'
+      className: 'top-32 -left-6 sm:-left-18 lg:-left-22'
     },
     {
       id: 'social',
@@ -109,7 +109,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#EFF6FF] text-[#3B82F6]',
       arrowColor: 'text-[#3B82F6]',
       // Bottom-left of the woman
-      className: 'bottom-16 -left-4 sm:-left-16 lg:-left-18'
+      className: 'bottom-14 -left-4 sm:-left-14 lg:-left-16'
     },
     {
       id: 'progress',
@@ -119,7 +119,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
       arrowColor: 'text-[#8B5CF6]',
       // Top-right of the woman
-      className: 'top-10 -right-2 sm:-right-12 lg:-right-16'
+      className: 'top-10 -right-2 sm:-right-10 lg:-right-14'
     },
     {
       id: 'support',
@@ -129,7 +129,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
       arrowColor: 'text-[#8B5CF6]',
       // Bottom-right of the woman
-      className: 'bottom-10 -right-2 sm:-right-10 lg:-right-14'
+      className: 'bottom-10 -right-2 sm:-right-8 lg:-right-12'
     }
   ];
 
@@ -359,14 +359,14 @@ export default function LandingPage() {
             {/* Visual Container */}
             <div className="relative w-full max-w-[440px] sm:max-w-[480px] aspect-[4/3.8] sm:aspect-[4/3.6] flex items-center justify-center">
               
-              {/* Handwritten Script Note above photo: "Small Steps Brighter Days ♡" */}
-              <div className="absolute -top-3 left-10 sm:left-14 z-20 select-none pointer-events-none transform -rotate-3 text-center">
-                <p className="font-serif italic text-base sm:text-lg font-bold bg-gradient-to-r from-[#A855F7] to-[#EC4899] bg-clip-text text-transparent leading-tight">
+              {/* Handwritten Script Note above photo: "Small Steps Brighter Days ♡" - centered clear of all cards */}
+              <div className="absolute -top-7 sm:-top-9 left-[44%] sm:left-[47%] -translate-x-1/2 z-30 select-none pointer-events-none transform -rotate-2 text-center whitespace-nowrap">
+                <p className="font-serif italic text-base sm:text-lg font-extrabold bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent leading-tight drop-shadow-xs">
                   Small Steps
                 </p>
-                <p className="font-serif italic text-base sm:text-lg font-bold bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent leading-tight flex items-center justify-center gap-1">
+                <p className="font-serif italic text-base sm:text-lg font-extrabold bg-gradient-to-r from-[#7C3AED] via-[#9333EA] to-[#DB2777] bg-clip-text text-transparent leading-tight flex items-center justify-center gap-1.5 drop-shadow-xs">
                   Brighter Days{' '}
-                  <Heart className="w-3 h-3 text-[#EC4899] inline fill-[#EC4899]" />
+                  <Heart className="w-3.5 h-3.5 text-[#DB2777] inline fill-[#DB2777]" />
                 </p>
               </div>
 
