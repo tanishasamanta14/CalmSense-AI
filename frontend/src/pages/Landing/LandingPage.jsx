@@ -268,25 +268,25 @@ export default function LandingPage() {
             </div>
 
             {/* Three-Line Headline with Gradient & Playful Hand-Drawn Squiggle */}
-            <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-black text-[#0F172A] tracking-tight leading-[1.04]">
+            <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-black text-[#0F172A] tracking-tight leading-[1.08] sm:leading-[1.06]">
               Understand
               <br />
-              <span className="relative inline-block my-0.5">
+              <span className="relative inline-block pb-3.5 sm:pb-4.5 mb-0.5">
                 <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent">
                   Manage
                 </span>
-                {/* Playful Pink Hand-Drawn Squiggle trailing to the right */}
+                {/* Playful Pink Hand-Drawn Squiggle positioned cleanly UNDER the word */}
                 <svg
-                  className="absolute -bottom-2 sm:-bottom-3 left-0 w-[140%] sm:w-[150%] overflow-visible pointer-events-none"
-                  viewBox="0 0 280 24"
+                  className="absolute bottom-0 left-0 w-[125%] sm:w-[135%] h-3.5 sm:h-4.5 overflow-visible pointer-events-none"
+                  viewBox="0 0 260 16"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
                 >
                   <path
-                    d="M4 14C45 4 85 18 125 10C165 3 205 16 245 9C260 6 272 11 278 7"
+                    d="M2 9C40 2 85 14 130 7C175 1 215 12 258 6"
                     stroke="#F472B6"
-                    strokeWidth="4"
+                    strokeWidth="3.5"
                     strokeLinecap="round"
                   />
                 </svg>
