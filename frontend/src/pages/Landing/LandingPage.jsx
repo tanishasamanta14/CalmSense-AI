@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
-  ShieldCheck,
+  Shield,
   Activity,
   Wind,
   MessageSquareHeart,
@@ -19,96 +19,152 @@ import {
   Clock,
   Compass,
   Brain,
-  Shield,
   Heart,
-  Smile,
-  ChevronRight
+  Leaf,
+  BarChart3,
+  Cpu,
+  ClipboardList,
+  ChevronRight,
+  Sun
 } from 'lucide-react';
 import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
+import heroWomanImg from '../../assets/hero-woman.jpg';
+
+// Botanical Leaf Branch SVG component for serene wellness aesthetic
+function BotanicalSprig({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 120 180"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`pointer-events-none select-none text-[#27B8B0] ${className}`}
+      aria-hidden="true"
+    >
+      <path
+        d="M20 170 C30 130 55 90 95 30"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        opacity="0.5"
+      />
+      {/* Leaves along the branch */}
+      <path
+        d="M32 145 C15 138 12 122 25 120 C38 118 42 135 32 145 Z"
+        fill="currentColor"
+        opacity="0.35"
+      />
+      <path
+        d="M45 120 C62 110 65 95 52 92 C38 90 35 106 45 120 Z"
+        fill="currentColor"
+        opacity="0.35"
+      />
+      <path
+        d="M58 92 C42 82 40 68 52 64 C65 62 68 78 58 92 Z"
+        fill="currentColor"
+        opacity="0.35"
+      />
+      <path
+        d="M72 65 C88 54 90 40 78 38 C65 36 62 52 72 65 Z"
+        fill="currentColor"
+        opacity="0.35"
+      />
+      <path
+        d="M95 30 C105 18 102 6 92 10 C82 14 85 28 95 30 Z"
+        fill="currentColor"
+        opacity="0.4"
+      />
+    </svg>
+  );
+}
 
 export default function LandingPage() {
-  // Floating badges matching the visual reference around the hero image
-  const floatingBadges = [
+  // 5 Floating Badges around the Hero Visual (matching the reference image)
+  const floatingCards = [
     {
       id: 'anxiety',
       title: 'Lower Anxiety',
       subtitle: 'Build inner calm',
-      icon: Activity,
-      iconBg: 'bg-[#F0EBFF] text-[#7C5CFA]',
-      position: 'top-6 -left-4 sm:-left-10',
-      delay: '0ms'
+      icon: Brain,
+      iconBg: 'bg-[#F5EDFF] text-[#9333EA]',
+      arrowColor: 'text-[#9333EA]',
+      // Top-left of the woman
+      className: 'top-4 -left-4 sm:-left-16 lg:-left-20'
     },
     {
       id: 'confident',
       title: 'Feel More Confident',
       subtitle: 'In everyday situations',
-      icon: Sparkles,
-      iconBg: 'bg-[#E1F8F2] text-[#27B8B0]',
-      position: 'top-32 -left-6 sm:-left-12',
-      delay: '150ms'
+      icon: Leaf,
+      iconBg: 'bg-[#E8FAF4] text-[#10B981]',
+      arrowColor: 'text-[#10B981]',
+      // Middle-left of the woman
+      className: 'top-32 -left-6 sm:-left-20 lg:-left-24'
     },
     {
       id: 'social',
       title: 'Build Social Skills',
       subtitle: 'Practice at your pace',
       icon: Users,
-      iconBg: 'bg-[#F0EBFF] text-[#7C5CFA]',
-      position: 'bottom-20 -left-4 sm:-left-8',
-      delay: '300ms'
+      iconBg: 'bg-[#EFF6FF] text-[#3B82F6]',
+      arrowColor: 'text-[#3B82F6]',
+      // Bottom-left of the woman
+      className: 'bottom-16 -left-4 sm:-left-16 lg:-left-18'
     },
     {
       id: 'progress',
       title: 'Track Progress',
-      subtitle: 'See growth over time',
-      icon: TrendingUp,
-      iconBg: 'bg-[#E1F8F2] text-[#27B8B0]',
-      position: 'top-12 -right-4 sm:-right-8',
-      delay: '200ms'
+      subtitle: 'See your growth over time',
+      icon: BarChart3,
+      iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
+      arrowColor: 'text-[#8B5CF6]',
+      // Top-right of the woman
+      className: 'top-10 -right-2 sm:-right-12 lg:-right-16'
     },
     {
       id: 'support',
       title: 'AI Support Always',
       subtitle: 'A safe space to talk',
-      icon: MessageSquareHeart,
-      iconBg: 'bg-purple-100 text-[#7C5CFA]',
-      position: 'bottom-10 -right-4 sm:-right-6',
-      delay: '350ms'
+      icon: Headphones,
+      iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
+      arrowColor: 'text-[#8B5CF6]',
+      // Bottom-right of the woman
+      className: 'bottom-10 -right-2 sm:-right-10 lg:-right-14'
     }
   ];
 
-  // 4 Feature Cards immediately below the hero
-  const heroFeatureCards = [
+  // 4 Feature Row Cards immediately below hero
+  const featureRowCards = [
     {
       title: 'Early Signal Analysis',
-      description: 'Multimodal reflection across voice cadence, text sentiment, and optional cues to notice tension early.',
-      icon: Activity,
-      iconBg: 'bg-[#F0EBFF] text-[#7C5CFA]',
-      borderHover: 'hover:border-[#7C5CFA]/40',
+      description: 'Get insights from text, voice and behavioral patterns.',
+      icon: Brain,
+      iconBg: 'bg-[#F7F2FF] text-[#9333EA]',
+      arrowBg: 'bg-[#F5EDFF] text-[#9333EA]',
       to: '/assessment'
     },
     {
       title: 'Personalized Support',
-      description: 'Adaptive box breathing, somatic grounding, and calming tools shaped to your immediate state.',
-      icon: HeartHandshake,
-      iconBg: 'bg-[#E1F8F2] text-[#27B8B0]',
-      borderHover: 'hover:border-[#27B8B0]/40',
+      description: 'Receive tailored suggestions and coping tools.',
+      icon: Heart,
+      iconBg: 'bg-[#EBFBF7] text-[#0D9488]',
+      arrowBg: 'bg-[#E8FAF4] text-[#0D9488]',
       to: '/exercises'
     },
     {
       title: 'Track Progress',
-      description: 'Visual calm index, resilience streaks, and gentle trendlines that celebrate emotional balance.',
-      icon: TrendingUp,
-      iconBg: 'bg-indigo-50 text-indigo-600',
-      borderHover: 'hover:border-indigo-300',
+      description: 'Monitor your well-being over time.',
+      icon: BarChart3,
+      iconBg: 'bg-[#EDF5FF] text-[#2563EB]',
+      arrowBg: 'bg-[#EFF6FF] text-[#2563EB]',
       to: '/analytics'
     },
     {
       title: 'Evidence-Inspired Tools',
-      description: 'Mindfulness protocols, somatic check-ins, and cognitive reframing inspired by proven wellness practices.',
-      icon: Brain,
-      iconBg: 'bg-purple-50 text-purple-600',
-      borderHover: 'hover:border-purple-300',
+      description: 'Practice mindfulness, breathing and grounding exercises.',
+      icon: Leaf,
+      iconBg: 'bg-[#FFF7ED] text-[#D97706]',
+      arrowBg: 'bg-[#FEF3C7] text-[#D97706]',
       to: '/exercises'
     }
   ];
@@ -116,56 +172,54 @@ export default function LandingPage() {
   // 4 Connected Steps for "How It Works"
   const howItWorksSteps = [
     {
-      step: '01',
+      step: 1,
+      badgeBg: 'bg-[#F3E8FF] text-[#9333EA]',
+      boxBg: 'bg-[#FAF5FF] border-[#F3E8FF] text-[#9333EA]',
+      icon: ClipboardList,
       title: 'Take an Assessment',
-      description: 'Complete a gentle 2-minute questionnaire, optional voice cadence reflection, or mindful journal entry.',
-      icon: PenTool,
-      accent: 'text-[#7C5CFA]',
-      badgeBg: 'bg-[#F0EBFF]'
+      description: 'Share your thoughts through text or voice (optional).'
     },
     {
-      step: '02',
+      step: 2,
+      badgeBg: 'bg-[#CCFBF1] text-[#0D9488]',
+      boxBg: 'bg-[#F0FDFA] border-[#CCFBF1] text-[#0D9488]',
+      icon: Cpu,
       title: 'Get Insights',
-      description: 'AI reflects subtle behavioral patterns into an exploratory Calm Index with personalized tension markers.',
-      icon: Activity,
-      accent: 'text-[#27B8B0]',
-      badgeBg: 'bg-[#E1F8F2]'
+      description: 'Our AI analyzes patterns to identify early signals.'
     },
     {
-      step: '03',
+      step: 3,
+      badgeBg: 'bg-[#E0F2FE] text-[#0284C7]',
+      boxBg: 'bg-[#F0F9FF] border-[#E0F2FE] text-[#0284C7]',
+      icon: Heart,
       title: 'Receive Guidance',
-      description: 'Experience guided breathwork pacing, sensory anchors, or safe non-judgmental AI conversation.',
-      icon: Wind,
-      accent: 'text-[#7C5CFA]',
-      badgeBg: 'bg-[#F0EBFF]'
+      description: 'Get personalized suggestions, exercises and resources.'
     },
     {
-      step: '04',
-      title: 'Track Your Progress',
-      description: 'Observe your resilience evolve across days and weeks, celebrating sustainable calm in daily life.',
+      step: 4,
+      badgeBg: 'bg-[#FEF3C7] text-[#D97706]',
+      boxBg: 'bg-[#FFFBEB] border-[#FEF3C7] text-[#D97706]',
       icon: TrendingUp,
-      accent: 'text-[#27B8B0]',
-      badgeBg: 'bg-[#E1F8F2]'
+      title: 'Track Your Progress',
+      description: 'Monitor your well-being over time and celebrate growth.'
     }
   ];
 
-  // Exercises preview
+  // Grounding Exercises preview
   const exercisePreviews = [
     {
       title: 'Box Breathing (4-4-4-4)',
       category: 'Nervous System Reset',
       duration: '3 min',
-      difficulty: 'Easy',
-      description: 'Equalized inhale, hold, exhale, and hold cycle to quickly decompress acute mental tension.',
+      description: 'Equalized inhale, hold, exhale, and pause. Trusted for rapid focus and physical de-escalation.',
       icon: Wind,
       color: 'teal'
     },
     {
       title: '4-7-8 Deep Relaxation',
-      category: 'Sleep & Serenity',
+      category: 'Calm & Sleep',
       duration: '5 min',
-      difficulty: 'Gentle',
-      description: 'Natural tranquilizer for the nervous system using an extended calming exhale sequence.',
+      description: 'Lengthened exhale technique that activates your parasympathetic rest-and-digest response.',
       icon: Heart,
       color: 'lavender'
     },
@@ -173,113 +227,87 @@ export default function LandingPage() {
       title: '5-4-3-2-1 Sensory Grounding',
       category: 'Somatic Anchor',
       duration: '4 min',
-      difficulty: 'All Levels',
-      description: 'Anchor yourself in the physical room using 5 senses to interrupt spirals of cognitive overload.',
+      description: 'Anchor yourself in the room using 5 senses to interrupt spirals of cognitive tension.',
       icon: Compass,
       color: 'teal'
     },
     {
-      title: 'Empathetic AI Dialogue',
+      title: 'Empathetic AI Companion',
       category: 'Safe Reflection',
       duration: 'Open',
-      difficulty: 'Supportive',
-      description: 'Share thoughts in a completely private space with compassionate, non-diagnostic reframing.',
+      description: 'Share thoughts in a private, gentle space with compassionate reframing prompts.',
       icon: MessageSquareHeart,
       color: 'lavender'
     }
   ];
 
-  // Privacy & Ethical Guarantees
-  const ethicalGuarantees = [
-    {
-      title: 'Non-Diagnostic Assurance',
-      description: 'CalmSense AI is an exploratory wellness companion. It never issues clinical psychiatric labels or replaces doctor care.',
-      icon: ShieldCheck
-    },
-    {
-      title: 'Local-First Sensor Privacy',
-      description: 'Audio prosody and facial cues are analyzed strictly on your device. We never record, upload, or store raw video or audio.',
-      icon: Lock
-    },
-    {
-      title: 'Zero Ads & Zero Data Selling',
-      description: 'Your journal reflections and calm scores belong exclusively to you. Your wellness journey is never monetized.',
-      icon: Shield
-    },
-    {
-      title: 'Instant Crisis Escalation',
-      description: 'Direct, prominent one-click routing to the 988 Suicide & Crisis Lifeline whenever critical distress is indicated.',
-      icon: HeartHandshake
-    }
-  ];
-
   return (
-    <div className="bg-white text-[#11182E] overflow-hidden">
+    <div className="bg-white text-[#0F172A] relative overflow-hidden font-sans">
       {/* =========================================================================
-          HERO SECTION — Premium White-Base Layout matching Visual Reference
+          HERO SECTION — Faithful Recreation of the Visual Reference
           ========================================================================= */}
-      <section className="relative pt-6 sm:pt-12 pb-16 lg:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        {/* Soft, restrained background glow accents (subtle, NOT heavy) */}
-        <div className="absolute top-12 right-1/4 w-96 h-96 bg-[#F0EBFF]/60 rounded-full blur-3xl pointer-events-none -z-10" />
-        <div className="absolute top-48 left-10 w-80 h-80 bg-[#E1F8F2]/50 rounded-full blur-3xl pointer-events-none -z-10" />
+      <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto">
+        {/* Soft Organic Pastel Wave Background on the Right */}
+        <div className="absolute top-0 right-0 w-[55%] h-[92%] rounded-bl-[120px] bg-gradient-to-bl from-[#F4F0FF]/80 via-[#F7F5FE]/60 to-[#F0FCF9]/40 pointer-events-none -z-10" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Hero Typography & CTAs */}
-          <div className="lg:col-span-7 space-y-6 lg:pr-4">
+        {/* Delicate Botanical Sprigs in Background */}
+        <div className="absolute top-12 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10">
+          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+        </div>
+        <div className="absolute top-4 right-[46%] w-24 h-40 opacity-60 hidden lg:block pointer-events-none -z-10 rotate-45">
+          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* ----------------- LEFT HERO COLUMN ----------------- */}
+          <div className="lg:col-span-6 space-y-5 lg:pr-2 z-10">
             {/* Eyebrow Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0EBFF] border border-[#7C5CFA]/20 text-[#7C5CFA] text-xs font-semibold tracking-wide shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#7C5CFA]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-xs font-medium tracking-wide">
+              <Sun className="w-3.5 h-3.5 text-[#7C5CFA]" />
               <span>A calmer mind. A brighter you.</span>
             </div>
 
-            {/* Three-Line Headline with Wavy Underline on "Manage" */}
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-[#11182E] tracking-tight leading-[1.06]">
+            {/* Three-Line Headline with Gradient & Playful Hand-Drawn Squiggle */}
+            <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-black text-[#0F172A] tracking-tight leading-[1.04]">
               Understand
               <br />
-              <span className="relative inline-block my-1">
-                <span className="bg-gradient-to-r from-[#7C5CFA] via-[#4F75FF] to-[#27B8B0] bg-clip-text text-transparent">
+              <span className="relative inline-block my-0.5">
+                <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent">
                   Manage
                 </span>
-                {/* Hand-drawn style playful wavy underline */}
+                {/* Playful Pink Hand-Drawn Squiggle trailing to the right */}
                 <svg
-                  className="absolute -bottom-2 sm:-bottom-3 left-0 w-full overflow-visible pointer-events-none"
-                  viewBox="0 0 250 20"
+                  className="absolute -bottom-2 sm:-bottom-3 left-0 w-[140%] sm:w-[150%] overflow-visible pointer-events-none"
+                  viewBox="0 0 280 24"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
                 >
                   <path
-                    d="M4 14C45 4 85 17 125 10C165 4 205 16 246 8"
-                    stroke="url(#wavyGradient)"
-                    strokeWidth="4.5"
+                    d="M4 14C45 4 85 18 125 10C165 3 205 16 245 9C260 6 272 11 278 7"
+                    stroke="#F472B6"
+                    strokeWidth="4"
                     strokeLinecap="round"
                   />
-                  <defs>
-                    <linearGradient id="wavyGradient" x1="4" y1="10" x2="246" y2="10" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#7C5CFA" />
-                      <stop offset="0.5" stopColor="#4F75FF" />
-                      <stop offset="1" stopColor="#27B8B0" />
-                    </linearGradient>
-                  </defs>
                 </svg>
               </span>
               <br />
-              <span className="text-[#11182E]">Feel Better</span>
+              <span className="text-[#0F172A]">Feel Better</span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg text-[#64718B] max-w-xl leading-relaxed pt-2">
-              AI-powered early detection of anxiety-related behavioral signals with personalized support, gentle grounding tools, and private self-reflection.
+            {/* Supporting Copy */}
+            <p className="text-sm sm:text-base text-[#475569] max-w-lg leading-relaxed pt-1">
+              AI-powered early detection of anxiety-related behavioral signals with personalized support, practical tools and a kind, non-judgmental space for your mental well-being.
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link to="/signup">
                 <Button
                   variant="primary"
-                  size="lg"
+                  size="md"
                   pill
-                  className="text-base px-8 py-3.5 shadow-md shadow-[#7C5CFA]/20 group flex items-center gap-2"
+                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] hover:from-[#6149EE] hover:to-[#7E3FF0] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group"
                 >
                   <span>Get Started</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -288,94 +316,88 @@ export default function LandingPage() {
               <a href="#how-it-works">
                 <Button
                   variant="outline"
-                  size="lg"
+                  size="md"
                   pill
-                  className="text-base px-8 py-3.5 border-[#ECECF5] text-[#11182E] hover:border-[#7C5CFA] hover:text-[#7C5CFA] bg-white shadow-xs"
+                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-white hover:bg-slate-50 text-[#0F172A] border-[#E2E8F0] shadow-xs"
                 >
                   Learn More
                 </Button>
               </a>
             </div>
 
-            {/* 4 Trust Indicators below buttons */}
-            <div className="pt-6 border-t border-[#ECECF5] grid grid-cols-2 sm:grid-cols-2 gap-3 text-xs text-[#64718B]">
+            {/* 4 Trust Indicators in a Horizontal Row */}
+            <div className="pt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-[#475569]">
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 rounded-full bg-[#E1F8F2] text-[#27B8B0] flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                </div>
-                <span className="font-medium text-[#11182E]">Private & Secure</span>
-                <span className="hidden sm:inline text-slate-400">• 100% confidential</span>
+                <span className="w-5 h-5 rounded-full bg-[#F3EEFF] text-[#7C5CFA] flex items-center justify-center shrink-0">
+                  <Shield className="w-3 h-3" />
+                </span>
+                <span className="font-medium text-[#334155]">Private & Secure</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 rounded-full bg-[#F0EBFF] text-[#7C5CFA] flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                </div>
-                <span className="font-medium text-[#11182E]">Supportive Guidance</span>
-                <span className="hidden sm:inline text-slate-400">• Personalized</span>
+                <span className="w-5 h-5 rounded-full bg-[#FDF2F8] text-[#EC4899] flex items-center justify-center shrink-0">
+                  <Heart className="w-3 h-3 fill-[#EC4899]" />
+                </span>
+                <span className="font-medium text-[#334155]">Supportive Guidance</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 rounded-full bg-[#F0EBFF] text-[#7C5CFA] flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                </div>
-                <span className="font-medium text-[#11182E]">Self-Awareness</span>
-                <span className="hidden sm:inline text-slate-400">• Signal tracking</span>
+                <span className="w-5 h-5 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
+                  <Users className="w-3 h-3" />
+                </span>
+                <span className="font-medium text-[#334155]">Self-Awareness</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 rounded-full bg-[#E1F8F2] text-[#27B8B0] flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                </div>
-                <span className="font-medium text-[#11182E]">Healthier You</span>
-                <span className="hidden sm:inline text-slate-400">• Evidence-inspired</span>
+                <span className="w-5 h-5 rounded-full bg-[#ECFDF5] text-[#10B981] flex items-center justify-center shrink-0">
+                  <Leaf className="w-3 h-3" />
+                </span>
+                <span className="font-medium text-[#334155]">Built for a Healthier You</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Hero Visual with Calming Imagery & 5 Floating Info Cards */}
-          <div className="lg:col-span-5 relative flex items-center justify-center pt-8 lg:pt-0">
-            {/* Ambient Aura Background */}
-            <div className="relative w-[320px] sm:w-[400px] lg:w-[420px] h-[400px] sm:h-[480px]">
-              {/* Decorative Botanical Accent (Gentle SVG Leaves) */}
-              <div className="absolute -top-6 -right-6 w-24 h-24 text-[#27B8B0]/20 pointer-events-none select-none -z-10">
-                <svg viewBox="0 0 100 100" fill="currentColor">
-                  <path d="M50 0 C70 30 100 50 100 50 C70 70 50 100 50 100 C50 70 20 50 0 50 C30 30 50 0 50 0 Z" />
-                </svg>
+          {/* ----------------- RIGHT HERO COLUMN (PHOTO + FLOATING CARDS) ----------------- */}
+          <div className="lg:col-span-6 relative flex items-center justify-center pt-8 sm:pt-4 lg:pt-0">
+            {/* Visual Container */}
+            <div className="relative w-full max-w-[440px] sm:max-w-[480px] aspect-[4/3.8] sm:aspect-[4/3.6] flex items-center justify-center">
+              
+              {/* Handwritten Script Note above photo: "Small Steps Brighter Days ♡" */}
+              <div className="absolute -top-3 left-10 sm:left-14 z-20 select-none pointer-events-none transform -rotate-3 text-center">
+                <p className="font-serif italic text-base sm:text-lg font-bold bg-gradient-to-r from-[#A855F7] to-[#EC4899] bg-clip-text text-transparent leading-tight">
+                  Small Steps
+                </p>
+                <p className="font-serif italic text-base sm:text-lg font-bold bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent leading-tight flex items-center justify-center gap-1">
+                  Brighter Days{' '}
+                  <Heart className="w-3 h-3 text-[#EC4899] inline fill-[#EC4899]" />
+                </p>
               </div>
 
-              {/* Main Image Container with rounded organic frame & subtle shadow */}
-              <div className="w-full h-full rounded-[32px] overflow-hidden bg-gradient-to-tr from-[#F0EBFF] via-white to-[#E1F8F2] p-2 border border-[#ECECF5] shadow-xl shadow-purple-900/5">
-                <div className="w-full h-full rounded-[26px] overflow-hidden relative">
-                  <img
-                    src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=80"
-                    alt="Serene person practicing mindful meditation in natural light"
-                    className="w-full h-full object-cover object-center filter brightness-100 contrast-95 transition-transform duration-700 hover:scale-105"
-                  />
+              {/* Main Lifestyle Photo (Relaxed woman in lavender sweater with natural greenery) */}
+              <div className="w-[84%] sm:w-[82%] h-[92%] rounded-[36px] overflow-hidden relative shadow-xl shadow-purple-900/8 border-4 border-white bg-slate-100">
+                <img
+                  src={heroWomanImg}
+                  alt="Relaxed woman in cozy lavender sweater enjoying peaceful mindfulness with indoor plants"
+                  className="w-full h-full object-cover object-center filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
+                />
 
-                  {/* Soft bottom gradient wash */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#11182E]/30 via-transparent to-transparent pointer-events-none" />
-
-                  {/* Serene Audio Pill Badge */}
-                  <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm border border-white flex items-center gap-2">
-                    <Headphones className="w-3.5 h-3.5 text-[#7C5CFA]" />
-                    <span className="text-[11px] font-semibold text-[#11182E]">Guided Presence</span>
-                  </div>
-                </div>
+                {/* Gentle bottom-up gradient wash for warmth */}
+                <div className="absolute inset-0 bg-gradient-to-t from-purple-950/20 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              {/* Floating Information Cards around the Hero Visual */}
-              {floatingBadges.map((badge) => {
-                const IconComponent = badge.icon;
+              {/* 5 Floating Rounded White Information Cards matching the visual reference */}
+              {floatingCards.map((card) => {
+                const IconComponent = card.icon;
                 return (
                   <div
-                    key={badge.id}
-                    className={`absolute ${badge.position} z-10 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#ECECF5] shadow-lg shadow-[#11182E]/5 flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/30 select-none`}
+                    key={card.id}
+                    className={`absolute ${card.className} z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#ECECF3] shadow-lg shadow-purple-950/5 flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/30 select-none min-w-[170px] sm:min-w-[190px]`}
                   >
-                    <div className={`w-8 h-8 rounded-xl ${badge.iconBg} flex items-center justify-center shrink-0`}>
+                    <div className={`w-8 h-8 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0`}>
                       <IconComponent className="w-4 h-4" />
                     </div>
-                    <div className="text-left leading-tight pr-1">
-                      <div className="text-xs font-bold text-[#11182E] tracking-tight">{badge.title}</div>
-                      <div className="text-[10px] text-[#64718B] font-medium">{badge.subtitle}</div>
+                    <div className="text-left flex-1 leading-tight pr-1">
+                      <div className="text-xs font-bold text-[#0F172A] tracking-tight">{card.title}</div>
+                      <div className="text-[10px] text-[#64748B] font-medium mt-0.5">{card.subtitle}</div>
                     </div>
+                    <ChevronRight className={`w-3.5 h-3.5 ${card.arrowColor} shrink-0`} />
                   </div>
                 );
               })}
@@ -384,30 +406,30 @@ export default function LandingPage() {
         </div>
 
         {/* =========================================================================
-            4 FEATURE CARDS IMMEDIATELY BELOW HERO
+            FEATURE ROW — 4 Equal White Cards (Directly Below Hero)
             ========================================================================= */}
-        <div className="mt-20 lg:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {heroFeatureCards.map((card, idx) => {
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {featureRowCards.map((card, idx) => {
             const Icon = card.icon;
             return (
               <Link key={idx} to={card.to} className="group block">
-                <div
-                  className={`h-full bg-white rounded-2xl p-6 border border-[#ECECF5] ${card.borderHover} shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between`}
-                >
+                <div className="h-full bg-white rounded-[22px] p-5 sm:p-6 border border-[#ECECF3] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between hover:border-[#7C5CFA]/30 relative">
                   <div>
-                    <div className={`w-12 h-12 rounded-2xl ${card.iconBg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200`}>
-                      <Icon className="w-6 h-6" />
+                    <div className={`w-11 h-11 rounded-2xl ${card.iconBg} flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform duration-200`}>
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-[#11182E] group-hover:text-[#7C5CFA] transition-colors mb-2">
+                    <h3 className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors mb-1.5">
                       {card.title}
                     </h3>
-                    <p className="text-xs text-[#64718B] leading-relaxed">
+                    <p className="text-xs text-[#64748B] leading-relaxed">
                       {card.description}
                     </p>
                   </div>
-                  <div className="pt-4 mt-2 flex items-center text-xs font-semibold text-[#7C5CFA] group-hover:translate-x-1 transition-transform">
-                    <span>Explore feature</span>
-                    <ChevronRight className="w-3.5 h-3.5 ml-1" />
+
+                  <div className="pt-4 mt-2 flex justify-end">
+                    <span className={`w-7 h-7 rounded-full ${card.arrowBg} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -417,164 +439,172 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          HOW IT WORKS SECTION — 4 Connected Steps
+          HOW IT WORKS SECTION — "A Simple and Supportive Journey"
           ========================================================================= */}
-      <section id="how-it-works" className="py-20 bg-[#FAF9FF] border-y border-[#ECECF5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F0EBFF] px-3.5 py-1.5 rounded-full border border-[#7C5CFA]/20">
-              Gentle Process
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#11182E] mt-4 tracking-tight">
-              How CalmSense AI Works
-            </h2>
-            <p className="text-sm sm:text-base text-[#64718B] mt-3">
-              A 4-step supportive journey designed to transform overwhelm into grounded calm and sustainable self-compassion.
-            </p>
-          </div>
+      <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8] relative">
+        {/* Subtle Botanical Leaf in Bottom-Left Corner */}
+        <div className="absolute -bottom-8 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 rotate-12">
+          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+        </div>
+        <div className="absolute -bottom-8 right-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 -rotate-12 scale-x-[-1]">
+          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-            {howItWorksSteps.map((step, idx) => {
-              const StepIcon = step.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-white rounded-3xl p-7 border border-[#ECECF5] shadow-xs hover:shadow-md transition-all duration-200 relative group flex flex-col justify-between"
-                >
+        {/* Section Heading matching reference */}
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#6366F1] bg-[#EEF2FF] px-3.5 py-1 rounded-full border border-[#E0E7FF]">
+            HOW IT WORKS
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-3.5 tracking-tight">
+            A Simple and{' '}
+            <span className="bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] bg-clip-text text-transparent">
+              Supportive
+            </span>{' '}
+            Journey
+          </h2>
+          <p className="text-xs sm:text-sm text-[#64748B] mt-2.5 max-w-xl mx-auto">
+            From self-assessment to personalized guidance — designed to help you understand yourself better.
+          </p>
+        </div>
+
+        {/* 4 Connected Step Cards in a Horizontal Flow */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative">
+          {howItWorksSteps.map((step, idx) => {
+            const StepIcon = step.icon;
+            return (
+              <React.Fragment key={step.step}>
+                <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between relative group">
                   <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <span className="text-3xl font-extrabold text-slate-200 group-hover:text-[#7C5CFA]/30 transition-colors">
+                    {/* Top Row: Number Badge & Icon Box */}
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className={`w-6 h-6 rounded-full ${step.badgeBg} text-xs font-bold flex items-center justify-center shrink-0`}>
                         {step.step}
                       </span>
-                      <div className={`w-11 h-11 rounded-2xl ${step.badgeBg} ${step.accent} flex items-center justify-center`}>
+                      <div className={`p-2.5 rounded-2xl border ${step.boxBg} flex items-center justify-center shrink-0`}>
                         <StepIcon className="w-5 h-5" />
                       </div>
                     </div>
-                    <h3 className="text-lg font-bold text-[#11182E] mb-2">
+
+                    <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#64718B] leading-relaxed">
+                    <p className="text-xs text-[#64748B] leading-relaxed">
                       {step.description}
                     </p>
                   </div>
-
-                  <div className="pt-5 mt-4 border-t border-[#ECECF5]/60 flex items-center justify-between text-[11px] text-[#64718B]">
-                    <span>Step {step.step} of 04</span>
-                    <span className="font-medium text-[#7C5CFA]">Explore →</span>
-                  </div>
                 </div>
-              );
-            })}
-          </div>
+              </React.Fragment>
+            );
+          })}
         </div>
       </section>
 
       {/* =========================================================================
-          BENEFITS & CAPABILITIES SECTION — Multimodal Behavioral Awareness
+          BENEFITS & CAPABILITIES SECTION (#features)
           ========================================================================= */}
-      <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Text */}
-          <div className="lg:col-span-5 space-y-6">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#27B8B0] bg-[#E1F8F2] px-3.5 py-1.5 rounded-full border border-[#27B8B0]/20">
-              Holistic Awareness
+      <section id="features" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column: Core Value Proposition */}
+          <div className="lg:col-span-5 space-y-5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488] bg-[#E6FFFA] px-3.5 py-1 rounded-full border border-[#B2F5EA]">
+              HOLISTIC AWARENESS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#11182E] tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
               Designed for Peace of Mind, Backed by Thoughtful AI
             </h2>
-            <p className="text-sm sm:text-base text-[#64718B] leading-relaxed">
-              CalmSense AI bridges cognitive self-reflection with physiological awareness. Our multi-signal models observe non-verbal cadences and word choices to reveal stress before it becomes overwhelming.
+            <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+              CalmSense AI bridges gentle self-reflection with physiological awareness. Our multi-signal models observe non-verbal cadences and word choices to reveal stress before it becomes overwhelming.
             </p>
 
-            <div className="space-y-4 pt-2">
-              <div className="flex items-start gap-3.5">
-                <div className="w-8 h-8 rounded-xl bg-[#F0EBFF] text-[#7C5CFA] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="space-y-4 pt-1">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-xl bg-[#F5EDFF] text-[#9333EA] flex items-center justify-center shrink-0 mt-0.5">
                   <Mic className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#11182E]">Voice Cadence & Prosody</h4>
-                  <p className="text-xs text-[#64718B] mt-0.5">
-                    Client-side analysis of vocal jitter, speech rate, and pause dynamics during natural vocal reflections.
+                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A]">Voice Cadence & Prosody</h4>
+                  <p className="text-xs text-[#64748B] mt-0.5">
+                    Client-side analysis of speech rhythm, vocal pitch, and pause duration during natural vocal reflections.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5">
-                <div className="w-8 h-8 rounded-xl bg-[#E1F8F2] text-[#27B8B0] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-xl bg-[#E8FAF4] text-[#10B981] flex items-center justify-center shrink-0 mt-0.5">
                   <PenTool className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#11182E]">Mindful Text Analysis</h4>
-                  <p className="text-xs text-[#64718B] mt-0.5">
-                    Unpacks tension-oriented language and cognitive overwhelm in your journal to promote healthy reframing.
+                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A]">Mindful Text Analysis</h4>
+                  <p className="text-xs text-[#64748B] mt-0.5">
+                    Unpacks cognitive overwhelm in your journal to promote healthy reframing and self-compassion.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5">
-                <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0 mt-0.5">
                   <Eye className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#11182E]">Optional Facial Ease Cues</h4>
-                  <p className="text-xs text-[#64718B] mt-0.5">
-                    Notice furrowed brow and jaw clenching with zero raw video stored or transmitted anywhere off-device.
+                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A]">Optional Facial Ease Cues</h4>
+                  <p className="text-xs text-[#64748B] mt-0.5">
+                    Notice furrowed brow and jaw tension with zero raw video stored or transmitted anywhere off-device.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-2">
               <Link to="/assessment">
-                <Button variant="primary" size="md" pill className="text-sm px-6">
+                <Button variant="primary" size="sm" pill className="text-xs sm:text-sm px-6 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6]">
                   Try Sample Check-In
                 </Button>
               </Link>
             </div>
           </div>
 
-          {/* Right Visual Feature Showcase */}
+          {/* Right Column: Live Interactive Metric Card */}
           <div className="lg:col-span-7">
-            <div className="bg-gradient-to-br from-[#FAF9FF] via-white to-[#F0EBFF]/40 rounded-3xl p-8 sm:p-10 border border-[#ECECF5] shadow-sm relative">
-              <div className="flex items-center justify-between pb-6 border-b border-[#ECECF5]">
+            <div className="bg-gradient-to-br from-[#FAF9FF] via-white to-[#F0EBFF]/40 rounded-[32px] p-6 sm:p-8 border border-[#ECECF3] shadow-sm relative">
+              <div className="flex items-center justify-between pb-5 border-b border-[#ECECF3]">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#7C5CFA] to-[#27B8B0] flex items-center justify-center text-white">
-                    <Smile className="w-5 h-5" />
+                    <Activity className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#11182E]">Exploratory Calm Index</h4>
-                    <p className="text-[11px] text-[#64718B]">Personal Emotional Wellness Signal</p>
+                    <h4 className="text-sm font-bold text-[#0F172A]">Exploratory Calm Index</h4>
+                    <p className="text-[11px] text-[#64748B]">Personal Emotional Wellness Signal</p>
                   </div>
                 </div>
-                <span className="text-xs font-bold text-[#27B8B0] bg-[#E1F8F2] px-3 py-1 rounded-full border border-[#27B8B0]/20">
+                <span className="text-xs font-bold text-[#0D9488] bg-[#E6FFFA] px-3 py-1 rounded-full border border-[#B2F5EA]">
                   Optimal Balance
                 </span>
               </div>
 
-              {/* Sample Metric Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
-                <div className="bg-white p-4 rounded-2xl border border-[#ECECF5] shadow-xs">
-                  <div className="text-[11px] font-semibold text-[#64718B]">Prosodic Calm</div>
+              {/* Sample Metrics */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 my-5">
+                <div className="bg-white p-4 rounded-2xl border border-[#ECECF3] shadow-xs">
+                  <div className="text-[11px] font-semibold text-[#64748B]">Prosodic Calm</div>
                   <div className="text-2xl font-extrabold text-[#7C5CFA] mt-1">84%</div>
-                  <div className="text-[10px] text-emerald-600 font-medium mt-1">Steady Cadence</div>
+                  <div className="text-[10px] text-emerald-600 font-medium mt-0.5">Steady Cadence</div>
                 </div>
-                <div className="bg-white p-4 rounded-2xl border border-[#ECECF5] shadow-xs">
-                  <div className="text-[11px] font-semibold text-[#64718B]">Cognitive Ease</div>
-                  <div className="text-2xl font-extrabold text-[#27B8B0] mt-1">79%</div>
-                  <div className="text-[10px] text-emerald-600 font-medium mt-1">Low Rumination</div>
+                <div className="bg-white p-4 rounded-2xl border border-[#ECECF3] shadow-xs">
+                  <div className="text-[11px] font-semibold text-[#64748B]">Cognitive Ease</div>
+                  <div className="text-2xl font-extrabold text-[#14B8A6] mt-1">79%</div>
+                  <div className="text-[10px] text-emerald-600 font-medium mt-0.5">Low Rumination</div>
                 </div>
-                <div className="bg-white p-4 rounded-2xl border border-[#ECECF5] shadow-xs">
-                  <div className="text-[11px] font-semibold text-[#64718B]">Somatic Balance</div>
-                  <div className="text-2xl font-extrabold text-[#11182E] mt-1">88%</div>
-                  <div className="text-[10px] text-slate-500 font-medium mt-1">Rest-and-Digest</div>
+                <div className="bg-white p-4 rounded-2xl border border-[#ECECF3] shadow-xs">
+                  <div className="text-[11px] font-semibold text-[#64748B]">Somatic Balance</div>
+                  <div className="text-2xl font-extrabold text-[#0F172A] mt-1">88%</div>
+                  <div className="text-[10px] text-slate-500 font-medium mt-0.5">Rest-and-Digest</div>
                 </div>
               </div>
 
-              {/* Interactive Quote / Insight */}
-              <div className="bg-white rounded-2xl p-5 border border-[#ECECF5] flex items-start gap-3">
+              {/* AI Companion Insight */}
+              <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#ECECF3] flex items-start gap-3">
                 <MessageSquareHeart className="w-5 h-5 text-[#7C5CFA] shrink-0 mt-0.5" />
-                <p className="text-xs text-[#64718B] leading-relaxed">
-                  <strong className="text-[#11182E] font-semibold">CalmSense Reflection:</strong> "Your vocal cadence today reflects relaxed pauses and grounded breath support. Keep prioritizing brief micro-breaks between tasks."
+                <p className="text-xs text-[#64748B] leading-relaxed">
+                  <strong className="text-[#0F172A] font-semibold">CalmSense Reflection:</strong> "Your vocal cadence today reflects relaxed pauses and grounded breath support. Keep prioritizing brief micro-breaks between tasks."
                 </p>
               </div>
             </div>
@@ -585,139 +615,161 @@ export default function LandingPage() {
       {/* =========================================================================
           WELLNESS EXERCISES PREVIEW SECTION (#resources)
           ========================================================================= */}
-      <section id="resources" className="py-20 bg-[#FAF9FF] border-y border-[#ECECF5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#27B8B0] bg-[#E1F8F2] px-3.5 py-1.5 rounded-full border border-[#27B8B0]/20">
-              Instant Relief
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#11182E] mt-4 tracking-tight">
-              Evidence-Inspired Grounding Exercises
-            </h2>
-            <p className="text-sm sm:text-base text-[#64718B] mt-3">
-              Quick, scientifically grounded routines designed to regulate your autonomic nervous system whenever you feel tension rising.
-            </p>
-          </div>
+      <section id="resources" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488] bg-[#E6FFFA] px-3.5 py-1 rounded-full border border-[#B2F5EA]">
+            INSTANT RELIEF
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-3.5 tracking-tight">
+            Evidence-Inspired Grounding Exercises
+          </h2>
+          <p className="text-xs sm:text-sm text-[#64748B] mt-2.5">
+            Quick, scientifically grounded routines designed to regulate your autonomic nervous system whenever you feel tension rising.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {exercisePreviews.map((exercise, idx) => {
-              const ExIcon = exercise.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-white rounded-3xl p-6 border border-[#ECECF5] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className={`w-10 h-10 rounded-2xl ${exercise.color === 'teal' ? 'bg-[#E1F8F2] text-[#27B8B0]' : 'bg-[#F0EBFF] text-[#7C5CFA]'} flex items-center justify-center`}>
-                        <ExIcon className="w-5 h-5" />
-                      </div>
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#64718B] bg-slate-50 px-2.5 py-1 rounded-full border border-slate-100">
-                        <Clock className="w-3 h-3 text-slate-400" />
-                        <span>{exercise.duration}</span>
-                      </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {exercisePreviews.map((exercise, idx) => {
+            const ExIcon = exercise.icon;
+            return (
+              <div
+                key={idx}
+                className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className={`w-10 h-10 rounded-2xl ${exercise.color === 'teal' ? 'bg-[#E6FFFA] text-[#0D9488]' : 'bg-[#F5EDFF] text-[#9333EA]'} flex items-center justify-center`}>
+                      <ExIcon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C5CFA]">
-                      {exercise.category}
-                    </span>
-                    <h3 className="text-base font-bold text-[#11182E] mt-1 mb-2">
-                      {exercise.title}
-                    </h3>
-                    <p className="text-xs text-[#64718B] leading-relaxed">
-                      {exercise.description}
-                    </p>
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B] bg-slate-50 px-2.5 py-1 rounded-full border border-slate-100">
+                      <Clock className="w-3 h-3 text-slate-400" />
+                      <span>{exercise.duration}</span>
+                    </div>
                   </div>
-
-                  <div className="pt-5 mt-4 border-t border-[#ECECF5]">
-                    <Link to="/exercises">
-                      <Button variant="outline" size="sm" pill className="w-full text-xs font-semibold py-2">
-                        Start Exercise
-                      </Button>
-                    </Link>
-                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C5CFA]">
+                    {exercise.category}
+                  </span>
+                  <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mt-1 mb-1.5">
+                    {exercise.title}
+                  </h3>
+                  <p className="text-xs text-[#64748B] leading-relaxed">
+                    {exercise.description}
+                  </p>
                 </div>
-              );
-            })}
-          </div>
 
-          <div className="mt-12 text-center">
-            <Link to="/exercises">
-              <Button variant="secondary" size="md" pill className="text-sm px-8">
-                Explore All Wellness Tools →
-              </Button>
-            </Link>
-          </div>
+                <div className="pt-4 mt-3 border-t border-[#ECECF3]">
+                  <Link to="/exercises">
+                    <Button variant="outline" size="sm" pill className="w-full text-xs font-semibold py-2 border-[#E2E8F0]">
+                      Start Exercise
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link to="/exercises">
+            <Button variant="secondary" size="md" pill className="text-xs sm:text-sm px-7">
+              Explore All Wellness Tools →
+            </Button>
+          </Link>
         </div>
       </section>
 
       {/* =========================================================================
-          PRIVACY & ETHICAL GUARANTEE SECTION (#about)
+          PRIVACY & ETHICS SECTION (#about)
           ========================================================================= */}
-      <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F0EBFF] px-3.5 py-1.5 rounded-full border border-[#7C5CFA]/20">
-            Responsible AI
+      <section id="about" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F3EEFF] px-3.5 py-1 rounded-full border border-[#E9DEFF]">
+            RESPONSIBLE AI
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#11182E] mt-4 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-3.5 tracking-tight">
             Our Unwavering Commitment to Ethics & Privacy
           </h2>
-          <p className="text-sm sm:text-base text-[#64718B] mt-3">
+          <p className="text-xs sm:text-sm text-[#64748B] mt-2.5">
             We believe emotional wellness technology must be strictly safe, transparent, and respectful of your autonomy.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {ethicalGuarantees.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={idx}
-                className="bg-white rounded-3xl p-6 border border-[#ECECF5] shadow-xs hover:shadow-md transition-all duration-200"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-[#FAF9FF] text-[#7C5CFA] border border-[#ECECF5] flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-[#11182E] mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-[#64718B] leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            );
-          })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#F5EDFF] text-[#9333EA] flex items-center justify-center mb-3.5">
+              <Shield className="w-5 h-5" />
+            </div>
+            <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
+              Non-Diagnostic Assurance
+            </h3>
+            <p className="text-xs text-[#64748B] leading-relaxed">
+              CalmSense AI is an exploratory wellness companion. It never issues psychiatric clinical labels or replaces medical diagnosis.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#E8FAF4] text-[#10B981] flex items-center justify-center mb-3.5">
+              <Lock className="w-5 h-5" />
+            </div>
+            <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
+              Local-First Sensor Privacy
+            </h3>
+            <p className="text-xs text-[#64748B] leading-relaxed">
+              Audio prosody and facial cues are analyzed strictly on your local browser. Zero raw audio or video is ever saved or uploaded.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center mb-3.5">
+              <CheckCircle2 className="w-5 h-5" />
+            </div>
+            <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
+              Zero Ads & Zero Data Selling
+            </h3>
+            <p className="text-xs text-[#64748B] leading-relaxed">
+              Your journal entries and calm index belong exclusively to you. Your wellness journey is never monetized or shared.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#FFF7ED] text-[#D97706] flex items-center justify-center mb-3.5">
+              <HeartHandshake className="w-5 h-5" />
+            </div>
+            <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
+              Instant Crisis Escalation
+            </h3>
+            <p className="text-xs text-[#64748B] leading-relaxed">
+              Direct, prominent routing to the 988 Suicide & Crisis Lifeline whenever critical distress or overwhelm is flagged.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* =========================================================================
           FINAL CALL-TO-ACTION SECTION
           ========================================================================= */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-tr from-[#FAF9FF] via-white to-[#F0EBFF] border border-[#ECECF5] p-8 sm:p-14 lg:p-16 text-center shadow-lg shadow-purple-900/5">
-          {/* Subtle Ambient Decorative Glows */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#7C5CFA]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#27B8B0]/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative max-w-3xl mx-auto space-y-6">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F0EBFF] px-4 py-1.5 rounded-full border border-[#7C5CFA]/20">
-              Start Your Journey
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto">
+        <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-tr from-[#FAF9FF] via-white to-[#F0EBFF] border border-[#ECECF3] p-8 sm:p-14 text-center shadow-lg shadow-purple-950/5">
+          <div className="relative max-w-2xl mx-auto space-y-5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F3EEFF] px-3.5 py-1 rounded-full border border-[#E9DEFF]">
+              START YOUR JOURNEY
             </span>
 
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#11182E] tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
               Begin Your Path to Inner Calm Today
             </h2>
 
-            <p className="text-base sm:text-lg text-[#64718B] max-w-xl mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#64748B] max-w-lg mx-auto leading-relaxed">
               Experience proactive emotional wellness support designed to help you understand, manage, and feel better every single day.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
               <Link to="/signup">
                 <Button
                   variant="primary"
-                  size="lg"
+                  size="md"
                   pill
-                  className="text-base px-8 py-3.5 shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group"
+                  className="text-sm font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group"
                 >
                   <span>Get Started Free</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -726,28 +778,28 @@ export default function LandingPage() {
               <Link to="/dashboard">
                 <Button
                   variant="outline"
-                  size="lg"
+                  size="md"
                   pill
-                  className="text-base px-8 py-3.5 border-[#ECECF5] text-[#11182E] hover:border-[#7C5CFA] hover:text-[#7C5CFA] bg-white shadow-xs"
+                  className="text-sm font-semibold px-7 py-3 bg-white text-[#0F172A] border-[#E2E8F0] shadow-xs hover:bg-slate-50"
                 >
                   Explore Dashboard Demo
                 </Button>
               </Link>
             </div>
 
-            <div className="pt-6 text-xs text-[#64718B] flex flex-wrap items-center justify-center gap-4">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#27B8B0]" />
+            <div className="pt-4 text-[11px] text-[#64748B] flex flex-wrap items-center justify-center gap-3">
+              <span className="flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
                 No credit card required
               </span>
               <span>•</span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#27B8B0]" />
+              <span className="flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
                 100% private & non-diagnostic
               </span>
               <span>•</span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#27B8B0]" />
+              <span className="flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
                 Instant browser access
               </span>
             </div>
