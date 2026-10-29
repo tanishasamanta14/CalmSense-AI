@@ -4,38 +4,38 @@ import { Link } from 'react-router-dom';
 export default function Logo({ size = 'md', showText = true, className = '', to = '/' }) {
   const iconSizes = {
     sm: 'w-6 h-6',
-    md: 'w-8 h-8',
-    lg: 'w-10 h-10',
+    md: 'w-7 h-7 sm:w-8 sm:h-8',
+    lg: 'w-9 h-9 sm:w-10 sm:h-10',
     xl: 'w-12 h-12',
   };
 
   const textSizes = {
     sm: 'text-sm',
-    md: 'text-base',
-    lg: 'text-lg',
+    md: 'text-base sm:text-lg',
+    lg: 'text-lg sm:text-xl',
     xl: 'text-2xl',
   };
 
   const content = (
     <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      {/* Lotus Flower Logo Icon */}
+      {/* Botanical / Lotus Icon */}
       <svg
         viewBox="0 0 48 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${iconSizes[size]} shrink-0 drop-shadow-xs`}
+        className={`${iconSizes[size]} shrink-0 drop-shadow-2xs`}
       >
         <defs>
           <linearGradient id="centerPetal" x1="24" y1="6" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#6366F1" />
-            <stop offset="1" stopColor="#4F46E5" />
+            <stop stopColor="#7C5CFA" />
+            <stop offset="1" stopColor="#5B50E8" />
           </linearGradient>
           <linearGradient id="leftPetal" x1="14" y1="14" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#06B6D4" />
+            <stop stopColor="#27B8B0" />
             <stop offset="1" stopColor="#3B82F6" />
           </linearGradient>
           <linearGradient id="rightPetal" x1="34" y1="14" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#06B6D4" />
+            <stop stopColor="#27B8B0" />
             <stop offset="1" stopColor="#3B82F6" />
           </linearGradient>
           <linearGradient id="farLeftPetal" x1="6" y1="22" x2="20" y2="38" gradientUnits="userSpaceOnUse">
@@ -82,21 +82,21 @@ export default function Logo({ size = 'md', showText = true, className = '', to 
           fillOpacity="0.85"
         />
 
-        {/* Base Water Drop / Lotus Base */}
-        <ellipse cx="24" cy="40" rx="6" ry="2" fill="#4338CA" fillOpacity="0.4" />
+        {/* Base Lotus Water Drop */}
+        <ellipse cx="24" cy="40" rx="6" ry="2" fill="#7C5CFA" fillOpacity="0.3" />
       </svg>
 
-      {/* Typography */}
+      {/* Brand Text */}
       {showText && (
-        <span className={`font-bold tracking-tight text-slate-900 ${textSizes[size]}`}>
-          CalmSense <span className="text-indigo-600 font-bold">AI</span>
+        <span className={`font-extrabold tracking-tight text-[#11182E] ${textSizes[size]}`}>
+          CalmSense <span className="text-[#7C5CFA] font-bold">AI</span>
         </span>
       )}
     </div>
   );
 
   if (to) {
-    return <Link to={to} className="hover:opacity-95 transition-opacity inline-flex">{content}</Link>;
+    return <Link to={to} className="hover:opacity-90 transition-opacity inline-flex items-center">{content}</Link>;
   }
 
   return content;

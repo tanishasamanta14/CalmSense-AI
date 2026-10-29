@@ -25,14 +25,14 @@ export default function Button({
   };
 
   const variantStyles = {
-    primary: 'bg-[#5B50E8] text-white hover:bg-[#4C41DE] shadow-sm shadow-indigo-500/25 focus:ring-indigo-400',
-    indigo: 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm shadow-indigo-500/20 focus:ring-indigo-400',
-    teal: 'bg-teal-600 text-white hover:bg-teal-700 shadow-sm shadow-teal-500/20 focus:ring-teal-400',
-    secondary: 'bg-slate-100 text-slate-800 hover:bg-slate-200 focus:ring-slate-400',
-    outline: 'border border-slate-200 bg-white text-slate-700 hover:border-indigo-200 hover:bg-indigo-50/50 hover:text-indigo-600 shadow-2xs focus:ring-indigo-400',
-    ghost: 'text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 focus:ring-indigo-300',
+    primary: 'bg-gradient-to-r from-[#7C5CFA] to-[#6842ED] text-white hover:opacity-95 shadow-sm shadow-[#7C5CFA]/25 focus:ring-[#7C5CFA]',
+    lavender: 'bg-[#7C5CFA] text-white hover:bg-[#6842ED] shadow-sm shadow-[#7C5CFA]/25 focus:ring-[#7C5CFA]',
+    teal: 'bg-[#27B8B0] text-white hover:bg-[#209F98] shadow-sm shadow-[#27B8B0]/20 focus:ring-[#27B8B0]',
+    secondary: 'bg-[#FAF9FF] text-[#11182E] hover:bg-[#F0EBFF] border border-[#ECECF5] focus:ring-[#7C5CFA]',
+    outline: 'border border-[#ECECF5] bg-white text-[#11182E] hover:border-[#7C5CFA] hover:text-[#7C5CFA] hover:bg-[#F0EBFF]/30 shadow-2xs focus:ring-[#7C5CFA]',
+    ghost: 'text-[#64718B] hover:text-[#7C5CFA] hover:bg-[#F0EBFF]/50 focus:ring-[#7C5CFA]',
     danger: 'bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-400',
-    mint: 'bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-400 shadow-sm'
+    mint: 'bg-[#E1F8F2] text-[#27B8B0] hover:bg-[#D0F2E9] border border-[#27B8B0]/20'
   };
 
   return (

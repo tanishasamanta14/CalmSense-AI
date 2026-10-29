@@ -6,8 +6,8 @@ import DisclaimerBanner from '../components/common/DisclaimerBanner';
 
 export default function PublicLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-white font-sans text-slate-800">
-      <DisclaimerBanner dismissible={false} />
+    <div className="min-h-screen flex flex-col bg-white font-sans text-[#11182E]">
+      <DisclaimerBanner dismissible={true} />
       <Navbar />
       <main className="flex-1">
         <Outlet />
