@@ -242,13 +242,15 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="bg-white text-[#0F172A] relative overflow-hidden font-sans">
+    <div className="bg-[#FAF8FE] text-[#0F172A] relative overflow-hidden font-sans">
       {/* =========================================================================
           HERO SECTION — Faithful Recreation of the Visual Reference
           ========================================================================= */}
       <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto">
-        {/* Soft Organic Pastel Wave Background on the Right */}
-        <div className="absolute top-0 right-0 w-[55%] h-[92%] rounded-bl-[120px] bg-gradient-to-bl from-[#F4F0FF]/80 via-[#F7F5FE]/60 to-[#F0FCF9]/40 pointer-events-none -z-10" />
+        {/* Soft Organic Ambient Pastel Glows for Gentle Background Contrast */}
+        <div className="absolute top-0 right-0 w-[58%] h-[95%] rounded-bl-[140px] bg-gradient-to-bl from-[#EFE8FF] via-[#F4F0FE] to-[#E3F8F2]/75 pointer-events-none -z-10" />
+        <div className="absolute top-16 left-6 w-96 h-96 bg-[#EDE5FF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-48 right-1/3 w-80 h-80 bg-[#E1F8F2]/60 rounded-full blur-3xl pointer-events-none -z-10" />
 
         {/* Delicate Botanical Sprigs in Background */}
         <div className="absolute top-12 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10">
@@ -424,7 +426,7 @@ export default function LandingPage() {
       {/* =========================================================================
           HOW IT WORKS SECTION — "A Simple and Supportive Journey"
           ========================================================================= */}
-      <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8] relative">
+      <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto bg-[#F4F1FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
         {/* Subtle Botanical Leaf in Bottom-Left Corner */}
         <div className="absolute -bottom-8 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 rotate-12">
           <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
@@ -598,7 +600,7 @@ export default function LandingPage() {
       {/* =========================================================================
           WELLNESS EXERCISES PREVIEW SECTION (#resources)
           ========================================================================= */}
-      <section id="resources" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
+      <section id="resources" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto bg-[#F4F0FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488] bg-[#E6FFFA] px-3.5 py-1 rounded-full border border-[#B2F5EA]">
             INSTANT RELIEF
@@ -732,7 +734,7 @@ export default function LandingPage() {
           FINAL CALL-TO-ACTION SECTION
           ========================================================================= */}
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto">
-        <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-tr from-[#FAF9FF] via-white to-[#F0EBFF] border border-[#ECECF3] p-8 sm:p-14 text-center shadow-lg shadow-purple-950/5">
+        <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-tr from-[#EFE8FE] via-[#FAF9FE] to-[#E3F8F2] border border-[#E3DCF7] p-8 sm:p-14 text-center shadow-lg shadow-purple-950/5">
           <div className="relative max-w-2xl mx-auto space-y-5">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F3EEFF] px-3.5 py-1 rounded-full border border-[#E9DEFF]">
               START YOUR JOURNEY
