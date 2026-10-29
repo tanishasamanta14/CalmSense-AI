@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Sparkles } from 'lucide-react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Mail, Sparkles, Lock } from 'lucide-react';
 import Input from '../../components/common/Input';
 import PasswordInput from '../../components/forms/PasswordInput';
 import Button from '../../components/common/Button';
@@ -9,11 +9,15 @@ import { useAuthDemo } from '../../hooks/useAuthDemo';
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { loginDemo } = useAuthDemo();
   const [email, setEmail] = useState('alex.chen@calmsense.demo');
   const [password, setPassword] = useState('demo1234');
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+
+  const redirectTarget = location.state?.from?.pathname || '/dashboard';
+  const authMessage = location.state?.message;
 
   const validate = () => {
     const errs = {};
@@ -36,17 +40,16 @@ export default function LoginPage() {
     if (!validate()) return;
 
     setIsLoading(true);
-    // Simulate brief transition without pretending a real database exists
     setTimeout(() => {
       loginDemo(email);
       setIsLoading(false);
-      navigate('/dashboard');
-    }, 400);
+      navigate(redirectTarget, { replace: true });
+    }, 300);
   };
 
   const handleQuickDemoBypass = () => {
     loginDemo('alex.chen@calmsense.demo');
-    navigate('/dashboard');
+    navigate(redirectTarget, { replace: true });
   };
 
   return (
@@ -58,11 +61,19 @@ export default function LoginPage() {
         </p>
       </div>
 
-      <Notification
-        type="demo"
-        title="Demo Navigation Notice"
-        message="Phase 1 uses client-side mock authentication. No real Supabase database or backend is linked yet."
-      />
+      {authMessage ? (
+        <Notification
+          type="info"
+          title="Sign-In Required"
+          message={authMessage}
+        />
+      ) : (
+        <Notification
+          type="demo"
+          title="Demo Access"
+          message="Sign in below to unlock and explore the CalmSense AI dashboard and interactive tools."
+        />
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input

@@ -25,11 +25,13 @@ import {
   Cpu,
   ClipboardList,
   ChevronRight,
-  Sun
+  Sun,
+  PhoneCall
 } from 'lucide-react';
 import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
 import heroWomanImg from '../../assets/hero-woman.jpg';
+import { useAuthDemo } from '../../hooks/useAuthDemo';
 
 // Botanical Leaf Branch SVG component for serene wellness aesthetic
 function BotanicalSprig({ className = '' }) {
@@ -79,7 +81,9 @@ function BotanicalSprig({ className = '' }) {
 }
 
 export default function LandingPage() {
-  // 5 Floating Badges around the Hero Visual (matching the reference image)
+  const { isDemoAuthenticated } = useAuthDemo();
+
+  // 5 Floating Badges around the Hero Visual (all clickable)
   const floatingCards = [
     {
       id: 'anxiety',
@@ -88,7 +92,7 @@ export default function LandingPage() {
       icon: Brain,
       iconBg: 'bg-[#F5EDFF] text-[#9333EA]',
       arrowColor: 'text-[#9333EA]',
-      // Top-left of the woman - positioned clear of the top center text
+      to: '/exercises',
       className: 'top-6 -left-4 sm:-left-14 lg:-left-18'
     },
     {
@@ -98,7 +102,7 @@ export default function LandingPage() {
       icon: Leaf,
       iconBg: 'bg-[#E8FAF4] text-[#10B981]',
       arrowColor: 'text-[#10B981]',
-      // Middle-left of the woman
+      to: '/exercises',
       className: 'top-32 -left-6 sm:-left-18 lg:-left-22'
     },
     {
@@ -108,7 +112,7 @@ export default function LandingPage() {
       icon: Users,
       iconBg: 'bg-[#EFF6FF] text-[#3B82F6]',
       arrowColor: 'text-[#3B82F6]',
-      // Bottom-left of the woman
+      to: '/exercises',
       className: 'bottom-14 -left-4 sm:-left-14 lg:-left-16'
     },
     {
@@ -118,7 +122,7 @@ export default function LandingPage() {
       icon: BarChart3,
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
       arrowColor: 'text-[#8B5CF6]',
-      // Top-right of the woman
+      to: '/analytics',
       className: 'top-10 -right-2 sm:-right-10 lg:-right-14'
     },
     {
@@ -128,7 +132,7 @@ export default function LandingPage() {
       icon: Headphones,
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
       arrowColor: 'text-[#8B5CF6]',
-      // Bottom-right of the woman
+      to: '/support',
       className: 'bottom-10 -right-2 sm:-right-8 lg:-right-12'
     }
   ];
@@ -169,7 +173,7 @@ export default function LandingPage() {
     }
   ];
 
-  // 4 Connected Steps for "How It Works"
+  // 4 Connected Steps for "How It Works" (all clickable)
   const howItWorksSteps = [
     {
       step: 1,
@@ -177,7 +181,8 @@ export default function LandingPage() {
       boxBg: 'bg-[#FAF5FF] border-[#F3E8FF] text-[#9333EA]',
       icon: ClipboardList,
       title: 'Take an Assessment',
-      description: 'Share your thoughts through text or voice (optional).'
+      description: 'Share your thoughts through text or voice (optional).',
+      to: '/assessment'
     },
     {
       step: 2,
@@ -185,7 +190,8 @@ export default function LandingPage() {
       boxBg: 'bg-[#F0FDFA] border-[#CCFBF1] text-[#0D9488]',
       icon: Cpu,
       title: 'Get Insights',
-      description: 'Our AI analyzes patterns to identify early signals.'
+      description: 'Our AI analyzes patterns to identify early signals.',
+      to: '/assessment'
     },
     {
       step: 3,
@@ -193,7 +199,8 @@ export default function LandingPage() {
       boxBg: 'bg-[#F0F9FF] border-[#E0F2FE] text-[#0284C7]',
       icon: Heart,
       title: 'Receive Guidance',
-      description: 'Get personalized suggestions, exercises and resources.'
+      description: 'Get personalized suggestions, exercises and resources.',
+      to: '/exercises'
     },
     {
       step: 4,
@@ -201,7 +208,8 @@ export default function LandingPage() {
       boxBg: 'bg-[#FFFBEB] border-[#FEF3C7] text-[#D97706]',
       icon: TrendingUp,
       title: 'Track Your Progress',
-      description: 'Monitor your well-being over time and celebrate growth.'
+      description: 'Monitor your well-being over time and celebrate growth.',
+      to: '/analytics'
     }
   ];
 
@@ -213,7 +221,9 @@ export default function LandingPage() {
       duration: '3 min',
       description: 'Equalized inhale, hold, exhale, and pause. Trusted for rapid focus and physical de-escalation.',
       icon: Wind,
-      color: 'teal'
+      color: 'teal',
+      to: '/exercises/breathing',
+      btnText: 'Start Box Breathing'
     },
     {
       title: '4-7-8 Deep Relaxation',
@@ -221,7 +231,9 @@ export default function LandingPage() {
       duration: '5 min',
       description: 'Lengthened exhale technique that activates your parasympathetic rest-and-digest response.',
       icon: Heart,
-      color: 'lavender'
+      color: 'lavender',
+      to: '/exercises',
+      btnText: 'Start Exercise'
     },
     {
       title: '5-4-3-2-1 Sensory Grounding',
@@ -229,7 +241,9 @@ export default function LandingPage() {
       duration: '4 min',
       description: 'Anchor yourself in the room using 5 senses to interrupt spirals of cognitive tension.',
       icon: Compass,
-      color: 'teal'
+      color: 'teal',
+      to: '/exercises',
+      btnText: 'Start Grounding'
     },
     {
       title: 'Empathetic AI Companion',
@@ -237,7 +251,9 @@ export default function LandingPage() {
       duration: 'Open',
       description: 'Share thoughts in a private, gentle space with compassionate reframing prompts.',
       icon: MessageSquareHeart,
-      color: 'lavender'
+      color: 'lavender',
+      to: '/support',
+      btnText: 'Open AI Companion'
     }
   ];
 
@@ -264,10 +280,13 @@ export default function LandingPage() {
           {/* ----------------- LEFT HERO COLUMN ----------------- */}
           <div className="lg:col-span-6 space-y-5 lg:pr-2 z-10">
             {/* Eyebrow Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-xs font-medium tracking-wide">
+            <a
+              href="#how-it-works"
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-xs font-medium tracking-wide hover:bg-[#ECE4FE] transition-colors cursor-pointer"
+            >
               <Sun className="w-3.5 h-3.5 text-[#7C5CFA]" />
               <span>A calmer mind. A brighter you.</span>
-            </div>
+            </a>
 
             {/* Three-Line Headline with Gradient Highlight on "Manage" */}
             <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-black text-[#0F172A] tracking-tight leading-[1.08] sm:leading-[1.05]">
@@ -287,14 +306,14 @@ export default function LandingPage() {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <Link to="/signup">
+              <Link to={isDemoAuthenticated ? '/dashboard' : '/signup'}>
                 <Button
                   variant="primary"
                   size="md"
                   pill
-                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] hover:from-[#6149EE] hover:to-[#7E3FF0] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group"
+                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] hover:from-[#6149EE] hover:to-[#7E3FF0] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
                 >
-                  <span>Get Started</span>
+                  <span>{isDemoAuthenticated ? 'Go to Dashboard' : 'Get Started'}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
@@ -303,39 +322,39 @@ export default function LandingPage() {
                   variant="outline"
                   size="md"
                   pill
-                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-white hover:bg-slate-50 text-[#0F172A] border-[#E2E8F0] shadow-xs"
+                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-white hover:bg-slate-50 text-[#0F172A] border-[#E2E8F0] shadow-xs cursor-pointer"
                 >
                   Learn More
                 </Button>
               </a>
             </div>
 
-            {/* 4 Trust Indicators in a Horizontal Row */}
+            {/* 4 Trust Indicators in a Horizontal Row (Clickable to scroll to Ethics section) */}
             <div className="pt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-[#475569]">
-              <div className="flex items-center gap-2">
+              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
                 <span className="w-5 h-5 rounded-full bg-[#F3EEFF] text-[#7C5CFA] flex items-center justify-center shrink-0">
                   <Shield className="w-3 h-3" />
                 </span>
                 <span className="font-medium text-[#334155]">Private & Secure</span>
-              </div>
-              <div className="flex items-center gap-2">
+              </a>
+              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
                 <span className="w-5 h-5 rounded-full bg-[#FDF2F8] text-[#EC4899] flex items-center justify-center shrink-0">
                   <Heart className="w-3 h-3 fill-[#EC4899]" />
                 </span>
                 <span className="font-medium text-[#334155]">Supportive Guidance</span>
-              </div>
-              <div className="flex items-center gap-2">
+              </a>
+              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
                 <span className="w-5 h-5 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
                   <Users className="w-3 h-3" />
                 </span>
                 <span className="font-medium text-[#334155]">Self-Awareness</span>
-              </div>
-              <div className="flex items-center gap-2">
+              </a>
+              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
                 <span className="w-5 h-5 rounded-full bg-[#ECFDF5] text-[#10B981] flex items-center justify-center shrink-0">
                   <Leaf className="w-3 h-3" />
                 </span>
                 <span className="font-medium text-[#334155]">Built for a Healthier You</span>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -344,7 +363,7 @@ export default function LandingPage() {
             {/* Visual Container */}
             <div className="relative w-full max-w-[440px] sm:max-w-[480px] aspect-[4/3.8] sm:aspect-[4/3.6] flex items-center justify-center">
               
-              {/* Handwritten Script Note above photo: "Small Steps Brighter Days ♡" - centered clear of all cards */}
+              {/* Handwritten Script Note above photo: "Small Steps Brighter Days ♡" */}
               <div className="absolute -top-7 sm:-top-9 left-[44%] sm:left-[47%] -translate-x-1/2 z-30 select-none pointer-events-none transform -rotate-2 text-center whitespace-nowrap">
                 <p className="font-serif italic text-base sm:text-lg font-extrabold bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent leading-tight drop-shadow-xs">
                   Small Steps
@@ -367,23 +386,28 @@ export default function LandingPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-purple-950/20 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              {/* 5 Floating Rounded White Information Cards matching the visual reference */}
+              {/* 5 Floating Rounded White Information Cards (All Clickable Links) */}
               {floatingCards.map((card) => {
                 const IconComponent = card.icon;
                 return (
-                  <div
+                  <Link
                     key={card.id}
-                    className={`absolute ${card.className} z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#ECECF3] shadow-lg shadow-purple-950/5 flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/30 select-none min-w-[170px] sm:min-w-[190px]`}
+                    to={card.to}
+                    className={`absolute ${card.className} z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#ECECF3] shadow-lg shadow-purple-950/5 flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/40 select-none min-w-[170px] sm:min-w-[190px] cursor-pointer group`}
                   >
-                    <div className={`w-8 h-8 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0`}>
+                    <div className={`w-8 h-8 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
                       <IconComponent className="w-4 h-4" />
                     </div>
                     <div className="text-left flex-1 leading-tight pr-1">
-                      <div className="text-xs font-bold text-[#0F172A] tracking-tight">{card.title}</div>
-                      <div className="text-[10px] text-[#64748B] font-medium mt-0.5">{card.subtitle}</div>
+                      <div className="text-xs font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors tracking-tight">
+                        {card.title}
+                      </div>
+                      <div className="text-[10px] text-[#64748B] font-medium mt-0.5">
+                        {card.subtitle}
+                      </div>
                     </div>
-                    <ChevronRight className={`w-3.5 h-3.5 ${card.arrowColor} shrink-0`} />
-                  </div>
+                    <ChevronRight className={`w-3.5 h-3.5 ${card.arrowColor} group-hover:translate-x-0.5 transition-transform shrink-0`} />
+                  </Link>
                 );
               })}
             </div>
@@ -391,14 +415,14 @@ export default function LandingPage() {
         </div>
 
         {/* =========================================================================
-            FEATURE ROW — 4 Equal White Cards (Directly Below Hero)
+            FEATURE ROW — 4 Equal White Cards (Directly Below Hero, all clickable)
             ========================================================================= */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {featureRowCards.map((card, idx) => {
             const Icon = card.icon;
             return (
-              <Link key={idx} to={card.to} className="group block">
-                <div className="h-full bg-white rounded-[22px] p-5 sm:p-6 border border-[#ECECF3] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between hover:border-[#7C5CFA]/30 relative">
+              <Link key={idx} to={card.to} className="group block cursor-pointer">
+                <div className="h-full bg-white rounded-[22px] p-5 sm:p-6 border border-[#ECECF3] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between hover:border-[#7C5CFA]/40 relative">
                   <div>
                     <div className={`w-11 h-11 rounded-2xl ${card.iconBg} flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform duration-200`}>
                       <Icon className="w-5 h-5" />
@@ -412,7 +436,7 @@ export default function LandingPage() {
                   </div>
 
                   <div className="pt-4 mt-2 flex justify-end">
-                    <span className={`w-7 h-7 rounded-full ${card.arrowBg} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                    <span className={`w-7 h-7 rounded-full ${card.arrowBg} flex items-center justify-center group-hover:scale-110 group-hover:translate-x-0.5 transition-transform`}>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -452,33 +476,40 @@ export default function LandingPage() {
           </p>
         </div>
 
-        {/* 4 Connected Step Cards in a Horizontal Flow */}
+        {/* 4 Connected Step Cards in a Horizontal Flow (All Clickable) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative">
-          {howItWorksSteps.map((step, idx) => {
+          {howItWorksSteps.map((step) => {
             const StepIcon = step.icon;
             return (
-              <React.Fragment key={step.step}>
-                <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between relative group">
-                  <div>
-                    {/* Top Row: Number Badge & Icon Box */}
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className={`w-6 h-6 rounded-full ${step.badgeBg} text-xs font-bold flex items-center justify-center shrink-0`}>
-                        {step.step}
-                      </span>
-                      <div className={`p-2.5 rounded-2xl border ${step.boxBg} flex items-center justify-center shrink-0`}>
-                        <StepIcon className="w-5 h-5" />
-                      </div>
+              <Link
+                key={step.step}
+                to={step.to}
+                className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:shadow-md hover:border-[#7C5CFA]/40 transition-all duration-200 flex flex-col justify-between relative group cursor-pointer"
+              >
+                <div>
+                  {/* Top Row: Number Badge & Icon Box */}
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className={`w-6 h-6 rounded-full ${step.badgeBg} text-xs font-bold flex items-center justify-center shrink-0`}>
+                      {step.step}
+                    </span>
+                    <div className={`p-2.5 rounded-2xl border ${step.boxBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform`}>
+                      <StepIcon className="w-5 h-5" />
                     </div>
-
-                    <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
-                      {step.title}
-                    </h3>
-                    <p className="text-xs text-[#64748B] leading-relaxed">
-                      {step.description}
-                    </p>
                   </div>
+
+                  <h3 className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors mb-1.5">
+                    {step.title}
+                  </h3>
+                  <p className="text-xs text-[#64748B] leading-relaxed">
+                    {step.description}
+                  </p>
                 </div>
-              </React.Fragment>
+
+                <div className="pt-4 mt-2 flex items-center text-[11px] font-semibold text-[#7C5CFA] group-hover:translate-x-1 transition-transform">
+                  <span>Explore step</span>
+                  <ArrowRight className="w-3 h-3 ml-1" />
+                </div>
+              </Link>
             );
           })}
         </div>
@@ -502,46 +533,52 @@ export default function LandingPage() {
             </p>
 
             <div className="space-y-4 pt-1">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-xl bg-[#F5EDFF] text-[#9333EA] flex items-center justify-center shrink-0 mt-0.5">
+              <Link to="/assessment/voice" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
+                <div className="w-8 h-8 rounded-xl bg-[#F5EDFF] text-[#9333EA] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                   <Mic className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A]">Voice Cadence & Prosody</h4>
+                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors">
+                    Voice Cadence & Prosody
+                  </h4>
                   <p className="text-xs text-[#64748B] mt-0.5">
                     Client-side analysis of speech rhythm, vocal pitch, and pause duration during natural vocal reflections.
                   </p>
                 </div>
-              </div>
+              </Link>
 
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-xl bg-[#E8FAF4] text-[#10B981] flex items-center justify-center shrink-0 mt-0.5">
+              <Link to="/assessment/text" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
+                <div className="w-8 h-8 rounded-xl bg-[#E8FAF4] text-[#10B981] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                   <PenTool className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A]">Mindful Text Analysis</h4>
+                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#10B981] transition-colors">
+                    Mindful Text Analysis
+                  </h4>
                   <p className="text-xs text-[#64748B] mt-0.5">
                     Unpacks cognitive overwhelm in your journal to promote healthy reframing and self-compassion.
                   </p>
                 </div>
-              </div>
+              </Link>
 
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0 mt-0.5">
+              <Link to="/assessment" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
+                <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                   <Eye className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A]">Optional Facial Ease Cues</h4>
+                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#3B82F6] transition-colors">
+                    Optional Facial Ease Cues
+                  </h4>
                   <p className="text-xs text-[#64748B] mt-0.5">
                     Notice furrowed brow and jaw tension with zero raw video stored or transmitted anywhere off-device.
                   </p>
                 </div>
-              </div>
+              </Link>
             </div>
 
             <div className="pt-2">
               <Link to="/assessment">
-                <Button variant="primary" size="sm" pill className="text-xs sm:text-sm px-6 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6]">
+                <Button variant="primary" size="sm" pill className="text-xs sm:text-sm px-6 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] cursor-pointer">
                   Try Sample Check-In
                 </Button>
               </Link>
@@ -585,12 +622,19 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              {/* AI Companion Insight */}
-              <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#ECECF3] flex items-start gap-3">
-                <MessageSquareHeart className="w-5 h-5 text-[#7C5CFA] shrink-0 mt-0.5" />
-                <p className="text-xs text-[#64748B] leading-relaxed">
-                  <strong className="text-[#0F172A] font-semibold">CalmSense Reflection:</strong> "Your vocal cadence today reflects relaxed pauses and grounded breath support. Keep prioritizing brief micro-breaks between tasks."
-                </p>
+              {/* AI Companion Insight & Action Button */}
+              <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#ECECF3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <MessageSquareHeart className="w-5 h-5 text-[#7C5CFA] shrink-0 mt-0.5" />
+                  <p className="text-xs text-[#64748B] leading-relaxed">
+                    <strong className="text-[#0F172A] font-semibold">CalmSense Reflection:</strong> "Your vocal cadence today reflects relaxed pauses and grounded breath support."
+                  </p>
+                </div>
+                <Link to="/assessment" className="shrink-0">
+                  <Button variant="outline" size="sm" pill className="text-xs border-[#7C5CFA] text-[#7C5CFA] hover:bg-[#F3EEFF] whitespace-nowrap cursor-pointer">
+                    Live Demo →
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
@@ -643,9 +687,9 @@ export default function LandingPage() {
                 </div>
 
                 <div className="pt-4 mt-3 border-t border-[#ECECF3]">
-                  <Link to="/exercises">
-                    <Button variant="outline" size="sm" pill className="w-full text-xs font-semibold py-2 border-[#E2E8F0]">
-                      Start Exercise
+                  <Link to={exercise.to}>
+                    <Button variant="outline" size="sm" pill className="w-full text-xs font-semibold py-2 border-[#E2E8F0] hover:border-[#7C5CFA] hover:text-[#7C5CFA] cursor-pointer">
+                      {exercise.btnText}
                     </Button>
                   </Link>
                 </div>
@@ -656,7 +700,7 @@ export default function LandingPage() {
 
         <div className="mt-10 text-center">
           <Link to="/exercises">
-            <Button variant="secondary" size="md" pill className="text-xs sm:text-sm px-7">
+            <Button variant="secondary" size="md" pill className="text-xs sm:text-sm px-7 cursor-pointer">
               Explore All Wellness Tools →
             </Button>
           </Link>
@@ -680,7 +724,7 @@ export default function LandingPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs">
+          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:border-[#7C5CFA]/30 transition-colors">
             <div className="w-10 h-10 rounded-2xl bg-[#F5EDFF] text-[#9333EA] flex items-center justify-center mb-3.5">
               <Shield className="w-5 h-5" />
             </div>
@@ -692,7 +736,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs">
+          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:border-[#10B981]/30 transition-colors">
             <div className="w-10 h-10 rounded-2xl bg-[#E8FAF4] text-[#10B981] flex items-center justify-center mb-3.5">
               <Lock className="w-5 h-5" />
             </div>
@@ -704,7 +748,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs">
+          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:border-[#3B82F6]/30 transition-colors">
             <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center mb-3.5">
               <CheckCircle2 className="w-5 h-5" />
             </div>
@@ -716,16 +760,27 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFF7ED] text-[#D97706] flex items-center justify-center mb-3.5">
-              <HeartHandshake className="w-5 h-5" />
+          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:border-rose-200 transition-colors flex flex-col justify-between">
+            <div>
+              <div className="w-10 h-10 rounded-2xl bg-[#FFF7ED] text-[#D97706] flex items-center justify-center mb-3.5">
+                <HeartHandshake className="w-5 h-5" />
+              </div>
+              <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
+                Instant Crisis Escalation
+              </h3>
+              <p className="text-xs text-[#64748B] leading-relaxed">
+                Direct, prominent routing to the 988 Suicide & Crisis Lifeline whenever critical distress or overwhelm is flagged.
+              </p>
             </div>
-            <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
-              Instant Crisis Escalation
-            </h3>
-            <p className="text-xs text-[#64748B] leading-relaxed">
-              Direct, prominent routing to the 988 Suicide & Crisis Lifeline whenever critical distress or overwhelm is flagged.
-            </p>
+            <div className="pt-3 mt-2 border-t border-slate-100">
+              <a
+                href="tel:988"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C5CFA] hover:text-[#6842ED] cursor-pointer"
+              >
+                <PhoneCall className="w-3.5 h-3.5" />
+                <span>Call or Text 988 Lifeline</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -749,14 +804,14 @@ export default function LandingPage() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-              <Link to="/signup">
+              <Link to={isDemoAuthenticated ? '/dashboard' : '/signup'}>
                 <Button
                   variant="primary"
                   size="md"
                   pill
-                  className="text-sm font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group"
+                  className="text-sm font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
                 >
-                  <span>Get Started Free</span>
+                  <span>{isDemoAuthenticated ? 'Open Dashboard' : 'Get Started Free'}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
@@ -765,7 +820,7 @@ export default function LandingPage() {
                   variant="outline"
                   size="md"
                   pill
-                  className="text-sm font-semibold px-7 py-3 bg-white text-[#0F172A] border-[#E2E8F0] shadow-xs hover:bg-slate-50"
+                  className="text-sm font-semibold px-7 py-3 bg-white text-[#0F172A] border-[#E2E8F0] shadow-xs hover:bg-slate-50 cursor-pointer"
                 >
                   Explore Dashboard Demo
                 </Button>
