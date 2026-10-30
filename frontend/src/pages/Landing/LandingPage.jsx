@@ -33,6 +33,15 @@ import Card from '../../components/common/Card';
 import heroWomanImg from '../../assets/hero-woman.jpg';
 import { useAuthDemo } from '../../hooks/useAuthDemo';
 
+// New Additive Landing Page Modular Sections
+import WatchStorySection from '../../components/landing/WatchStorySection';
+import UniqueFeaturesSection from '../../components/landing/UniqueFeaturesSection';
+import TestimonialsSection from '../../components/landing/TestimonialsSection';
+import FeedbackSection from '../../components/landing/FeedbackSection';
+import AICompanionSection from '../../components/landing/AICompanionSection';
+import FAQSection from '../../components/landing/FAQSection';
+import FinalCTASection from '../../components/landing/FinalCTASection';
+
 // Botanical Leaf Branch SVG component for serene wellness aesthetic
 function BotanicalSprig({ className = '' }) {
   return (
@@ -516,6 +525,16 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
+          NEW SECTION 1: WATCH OUR STORY
+          ========================================================================= */}
+      <WatchStorySection />
+
+      {/* =========================================================================
+          NEW SECTION 2: WHAT MAKES CALMSENSE AI UNIQUE?
+          ========================================================================= */}
+      <UniqueFeaturesSection />
+
+      {/* =========================================================================
           BENEFITS & CAPABILITIES SECTION (#features)
           ========================================================================= */}
       <section id="features" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
@@ -708,6 +727,21 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
+          NEW SECTION 3: REAL STORIES, REAL IMPACT (TESTIMONIALS)
+          ========================================================================= */}
+      <TestimonialsSection />
+
+      {/* =========================================================================
+          NEW SECTION 4: SOMEONE SAYS... FEEDBACK CAROUSEL
+          ========================================================================= */}
+      <FeedbackSection />
+
+      {/* =========================================================================
+          NEW SECTION 5: CHAT WITH YOUR AI COMPANION
+          ========================================================================= */}
+      <AICompanionSection />
+
+      {/* =========================================================================
           PRIVACY & ETHICS SECTION (#about)
           ========================================================================= */}
       <section id="about" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
@@ -786,66 +820,14 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          FINAL CALL-TO-ACTION SECTION
+          NEW SECTION 6: FREQUENTLY ASKED QUESTIONS (ACCORDION)
           ========================================================================= */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto">
-        <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-tr from-[#EFE8FE] via-[#FAF9FE] to-[#E3F8F2] border border-[#E3DCF7] p-8 sm:p-14 text-center shadow-lg shadow-purple-950/5">
-          <div className="relative max-w-2xl mx-auto space-y-5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F3EEFF] px-3.5 py-1 rounded-full border border-[#E9DEFF]">
-              START YOUR JOURNEY
-            </span>
+      <FAQSection />
 
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
-              Begin Your Path to Inner Calm Today
-            </h2>
-
-            <p className="text-xs sm:text-sm text-[#64748B] max-w-lg mx-auto leading-relaxed">
-              Experience proactive emotional wellness support designed to help you understand, manage, and feel better every single day.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-              <Link to={isDemoAuthenticated ? '/dashboard' : '/signup'}>
-                <Button
-                  variant="primary"
-                  size="md"
-                  pill
-                  className="text-sm font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
-                >
-                  <span>{isDemoAuthenticated ? 'Open Dashboard' : 'Get Started Free'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
-              <Link to="/dashboard">
-                <Button
-                  variant="outline"
-                  size="md"
-                  pill
-                  className="text-sm font-semibold px-7 py-3 bg-white text-[#0F172A] border-[#E2E8F0] shadow-xs hover:bg-slate-50 cursor-pointer"
-                >
-                  Explore Dashboard Demo
-                </Button>
-              </Link>
-            </div>
-
-            <div className="pt-4 text-[11px] text-[#64748B] flex flex-wrap items-center justify-center gap-3">
-              <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-                No credit card required
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-                100% private & non-diagnostic
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-                Instant browser access
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* =========================================================================
+          NEW SECTION 7: FINAL CALL TO ACTION
+          ========================================================================= */}
+      <FinalCTASection />
     </div>
   );
 }
