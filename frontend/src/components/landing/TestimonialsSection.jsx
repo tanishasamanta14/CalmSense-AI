@@ -24,7 +24,7 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section id="stories" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
+    <section id="stories" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
       {/* Heading & Subtitle */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
         <div className="max-w-2xl">
@@ -34,10 +34,7 @@ export default function TestimonialsSection() {
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-            Real Stories, Real{' '}
-            <span className="bg-gradient-to-r from-[#7C5CFA] to-[#0D9488] bg-clip-text text-transparent">
-              Impact
-            </span>
+            Real Stories, Real <span className="bg-gradient-to-r from-[#7C5CFA] to-[#0D9488] bg-clip-text text-transparent">Impact</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#64748B] mt-2">
             Hear about the experiences of people exploring their well-being journey.

@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#7C5CFA] shrink-0" />
             <span>
-              <strong className="text-[#11182E] font-semibold">Important Notice:</strong> CalmSense AI is an exploratory behavioral reflection platform. It does not provide medical diagnoses or replace clinical therapy.
+              <strong className="text-[#11182E] font-semibold">Important Notice:</strong>{' '}CalmSense AI is an exploratory behavioral reflection platform. It does not provide medical diagnoses or replace clinical therapy.
             </span>
           </div>
           <div className="flex items-center gap-1.5 font-medium text-[#11182E]">
@@ -120,7 +120,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-[#ECECF5] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#64718B]">
-          <p>© 2026 CalmSense AI. Phase 1 Frontend UI/UX Foundation.</p>
+          <p>&copy; 2026 CalmSense AI. Phase 1 Frontend UI/UX Foundation.</p>
           <p className="flex items-center gap-1 text-[#64718B]">
             Designed with care for peaceful digital spaces{' '}
             <Heart className="w-3.5 h-3.5 text-[#7C5CFA] fill-[#7C5CFA]" />

@@ -50,8 +50,8 @@ export default function AICompanionSection() {
   ];
 
   return (
-    <section id="companion" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <section id="companion" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Left Column: Heading, Highlights & CTA */}
         <div className="lg:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-[11px] font-bold uppercase tracking-wider">
@@ -60,10 +60,7 @@ export default function AICompanionSection() {
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
-            Chat with Your{' '}
-            <span className="bg-gradient-to-r from-[#7C5CFA] via-[#EC4899] to-[#0D9488] bg-clip-text text-transparent">
-              AI Companion
-            </span>
+            Chat with Your <span className="bg-gradient-to-r from-[#7C5CFA] via-[#EC4899] to-[#0D9488] bg-clip-text text-transparent">AI Companion</span>
           </h2>
 
           <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed max-w-lg">

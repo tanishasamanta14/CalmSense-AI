@@ -54,7 +54,7 @@ export default function FinalCTASection() {
   const { isDemoAuthenticated } = useAuthDemo();
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-tr from-[#EFE8FE] via-[#FAF9FE] to-[#E3F8F2] border border-[#E3DCF7] p-8 sm:p-14 lg:p-16 text-center shadow-lg shadow-purple-950/5">
         {/* Subtle Decorative Botanical Sprigs */}
         <div className="absolute -top-6 -left-6 w-32 h-44 opacity-60 hidden sm:block pointer-events-none -rotate-12">
@@ -71,10 +71,7 @@ export default function FinalCTASection() {
           </div>
 
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
-            Start Your Journey to a{' '}
-            <span className="bg-gradient-to-r from-[#7C5CFA] via-[#38BDF8] to-[#27B8B0] bg-clip-text text-transparent">
-              Calmer, Brighter You
-            </span>
+            Start Your Journey to a <span className="bg-gradient-to-r from-[#7C5CFA] via-[#38BDF8] to-[#27B8B0] bg-clip-text text-transparent">Calmer, Brighter You</span>
           </h2>
 
           <p className="text-xs sm:text-base text-[#64748B] max-w-lg mx-auto leading-relaxed">
@@ -108,19 +105,19 @@ export default function FinalCTASection() {
 
           {/* Trust Indicators */}
           <div className="pt-4 text-[11px] text-[#64748B] flex flex-wrap items-center justify-center gap-3">
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-              No credit card required
+              <span>No credit card required</span>
             </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
+            <span className="text-slate-300 font-bold mx-1 select-none" aria-hidden="true">&bull;</span>
+            <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-              100% private & non-diagnostic
+              <span>100% private & non-diagnostic</span>
             </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
+            <span className="text-slate-300 font-bold mx-1 select-none" aria-hidden="true">&bull;</span>
+            <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-              Instant browser access
+              <span>Instant browser access</span>
             </span>
           </div>
         </div>

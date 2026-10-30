@@ -51,24 +51,21 @@ const featureIcons = {
 
 export default function UniqueFeaturesSection() {
   return (
-    <section id="unique" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
+    <section id="unique" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F3EEFF] px-3.5 py-1 rounded-full border border-[#E9DEFF]">
           OUR DISTINCTION
         </span>
         <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-3.5 tracking-tight">
-          What Makes CalmSense AI{' '}
-          <span className="bg-gradient-to-r from-[#7C5CFA] via-[#38BDF8] to-[#27B8B0] bg-clip-text text-transparent">
-            Unique?
-          </span>
+          What Makes CalmSense AI <span className="bg-gradient-to-r from-[#7C5CFA] via-[#38BDF8] to-[#27B8B0] bg-clip-text text-transparent">Unique?</span>
         </h2>
         <p className="text-xs sm:text-sm text-[#64748B] mt-2.5 max-w-xl mx-auto">
           A thoughtful, privacy-first approach to emotional self-awareness and well-being.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Side: 6 Feature Cards Grid */}
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           {uniqueFeatures.map((feature) => {

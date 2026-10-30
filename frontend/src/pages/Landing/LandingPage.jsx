@@ -271,7 +271,7 @@ export default function LandingPage() {
       {/* =========================================================================
           HERO SECTION — Faithful Recreation of the Visual Reference
           ========================================================================= */}
-      <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto">
+      <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {/* Soft Organic Ambient Pastel Glows for Gentle Background Contrast */}
         <div className="absolute top-0 right-0 w-[58%] h-[95%] rounded-bl-[140px] bg-gradient-to-bl from-[#EFE8FF] via-[#F4F0FE] to-[#E3F8F2]/75 pointer-events-none -z-10" />
         <div className="absolute top-16 left-6 w-96 h-96 bg-[#EDE5FF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
@@ -459,7 +459,7 @@ export default function LandingPage() {
       {/* =========================================================================
           HOW IT WORKS SECTION — "A Simple and Supportive Journey"
           ========================================================================= */}
-      <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto bg-[#F4F1FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
+      <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F4F1FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
         {/* Subtle Botanical Leaf in Bottom-Left Corner */}
         <div className="absolute -bottom-8 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 rotate-12">
           <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
@@ -474,11 +474,7 @@ export default function LandingPage() {
             HOW IT WORKS
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-3.5 tracking-tight">
-            A Simple and{' '}
-            <span className="bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] bg-clip-text text-transparent">
-              Supportive
-            </span>{' '}
-            Journey
+            A Simple and <span className="bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] bg-clip-text text-transparent">Supportive</span> Journey
           </h2>
           <p className="text-xs sm:text-sm text-[#64748B] mt-2.5 max-w-xl mx-auto">
             From self-assessment to personalized guidance — designed to help you understand yourself better.
@@ -537,8 +533,8 @@ export default function LandingPage() {
       {/* =========================================================================
           BENEFITS & CAPABILITIES SECTION (#features)
           ========================================================================= */}
-      <section id="features" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <section id="features" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Core Value Proposition */}
           <div className="lg:col-span-5 space-y-5">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488] bg-[#E6FFFA] px-3.5 py-1 rounded-full border border-[#B2F5EA]">
@@ -663,7 +659,7 @@ export default function LandingPage() {
       {/* =========================================================================
           WELLNESS EXERCISES PREVIEW SECTION (#resources)
           ========================================================================= */}
-      <section id="resources" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto bg-[#F4F0FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
+      <section id="resources" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F4F0FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488] bg-[#E6FFFA] px-3.5 py-1 rounded-full border border-[#B2F5EA]">
             INSTANT RELIEF
@@ -744,7 +740,7 @@ export default function LandingPage() {
       {/* =========================================================================
           PRIVACY & ETHICS SECTION (#about)
           ========================================================================= */}
-      <section id="about" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto border-t border-[#F1F1F8]">
+      <section id="about" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F3EEFF] px-3.5 py-1 rounded-full border border-[#E9DEFF]">
             RESPONSIBLE AI

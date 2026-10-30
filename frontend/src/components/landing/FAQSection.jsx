@@ -11,27 +11,25 @@ export default function FAQSection() {
   };
 
   return (
-    <section id="faq" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1000px] mx-auto border-t border-[#F1F1F8]">
-      {/* Heading */}
-      <div className="text-center mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-[11px] font-bold uppercase tracking-wider mb-3">
-          <HelpCircle className="w-3.5 h-3.5 text-[#7C5CFA]" />
-          <span>GOT QUESTIONS?</span>
+    <section id="faq" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
+      <div className="max-w-4xl mx-auto">
+        {/* Heading */}
+        <div className="text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-[11px] font-bold uppercase tracking-wider mb-3">
+            <HelpCircle className="w-3.5 h-3.5 text-[#7C5CFA]" />
+            <span>GOT QUESTIONS?</span>
+          </div>
+
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+            Frequently Asked <span className="bg-gradient-to-r from-[#7C5CFA] to-[#0D9488] bg-clip-text text-transparent">Questions</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-[#64748B] mt-2 max-w-xl mx-auto">
+            Everything you need to know about CalmSense AI, our non-diagnostic approach, and how we protect your privacy.
+          </p>
         </div>
 
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-          Frequently Asked{' '}
-          <span className="bg-gradient-to-r from-[#7C5CFA] to-[#0D9488] bg-clip-text text-transparent">
-            Questions
-          </span>
-        </h2>
-        <p className="text-xs sm:text-sm text-[#64748B] mt-2 max-w-xl mx-auto">
-          Everything you need to know about CalmSense AI, our non-diagnostic approach, and how we protect your privacy.
-        </p>
-      </div>
-
-      {/* Accordion List */}
-      <div className="space-y-3.5">
+        {/* Accordion List */}
+        <div className="space-y-3.5">
         {faqItems.map((item, index) => {
           const isOpen = openId === item.id;
           return (
@@ -89,6 +87,7 @@ export default function FAQSection() {
         <span>
           Still have questions? Feel free to try our self-guided check-ins with complete data privacy.
         </span>
+      </div>
       </div>
     </section>
   );

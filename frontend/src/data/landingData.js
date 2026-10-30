@@ -104,7 +104,7 @@ export const sampleTestimonials = [
     role: 'Graduate Student & Researcher',
     routine: 'Uses Text Journaling & Somatic Anchors',
     quote:
-      'I appreciate the complete absence of clinical clinical labels. It is not trying to diagnose me—it just helps me notice when my cognitive pacing is running too fast.',
+      'I appreciate the complete absence of clinical labels. It is not trying to diagnose me—it just helps me notice when my cognitive pacing is running too fast.',
     rating: 5,
     tag: 'Cognitive Ease',
     initials: 'DK',
