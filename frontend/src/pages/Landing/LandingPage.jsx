@@ -40,7 +40,6 @@ import TestimonialsSection from '../../components/landing/TestimonialsSection';
 import FeedbackSection from '../../components/landing/FeedbackSection';
 import AICompanionSection from '../../components/landing/AICompanionSection';
 import FAQSection from '../../components/landing/FAQSection';
-import FinalCTASection from '../../components/landing/FinalCTASection';
 
 // Botanical Leaf Branch SVG component for serene wellness aesthetic
 function BotanicalSprig({ className = '' }) {
@@ -819,11 +818,6 @@ export default function LandingPage() {
           NEW SECTION 6: FREQUENTLY ASKED QUESTIONS (ACCORDION)
           ========================================================================= */}
       <FAQSection />
-
-      {/* =========================================================================
-          NEW SECTION 7: FINAL CALL TO ACTION
-          ========================================================================= */}
-      <FinalCTASection />
     </div>
   );
 }
