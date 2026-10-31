@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
-import heroWomanImg from '../../assets/hero-woman.jpg';
+import heroWomanLandscapeImg from '../../assets/hero-woman-landscape.jpg';
 import { useAuthDemo } from '../../hooks/useAuthDemo';
 
 // New Additive Landing Page Modular Sections
@@ -166,7 +166,7 @@ export default function LandingPage() {
       arrowColor: 'text-slate-400',
       hasArrow: true,
       to: '/exercises',
-      className: 'top-4 -left-6 sm:-left-12 lg:-left-16'
+      className: 'top-[43px] -left-3 sm:-left-[21px] sm:w-[146px]'
     },
     {
       id: 'confident',
@@ -176,7 +176,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#E8FAF4] text-[#10B981]',
       hasArrow: false,
       to: '/exercises',
-      className: 'top-[38%] -left-8 sm:-left-14 lg:-left-20'
+      className: 'top-[136px] -left-3 sm:-left-[18px] sm:w-[143px]'
     },
     {
       id: 'social',
@@ -186,7 +186,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#EFF6FF] text-[#3B82F6]',
       hasArrow: false,
       to: '/exercises',
-      className: 'bottom-4 -left-6 sm:-left-12 lg:-left-16'
+      className: 'top-[223px] -left-6 sm:-left-[55px] sm:w-[180px]'
     },
     {
       id: 'progress',
@@ -196,7 +196,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
       hasArrow: false,
       to: '/analytics',
-      className: 'top-[22%] -right-4 sm:-right-8 lg:-right-12'
+      className: 'top-[113px] -right-2 sm:-right-[10px] sm:w-[156px]'
     },
     {
       id: 'support',
@@ -206,7 +206,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
       hasArrow: false,
       to: '/support',
-      className: 'bottom-6 -right-4 sm:-right-8 lg:-right-12'
+      className: 'top-[213px] right-1 sm:right-[3px] sm:w-[156px]'
     }
   ];
 
@@ -335,39 +335,39 @@ export default function LandingPage() {
       {/* =========================================================================
           HERO SECTION — Faithful Recreation of the Visual Reference
           ========================================================================= */}
-      <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="relative pt-1 pb-6 px-4 max-w-[960px] mx-auto">
         {/* Soft Organic Ambient Pastel Glows for Gentle Background Contrast */}
         <div className="absolute top-0 right-0 w-[58%] h-[95%] rounded-bl-[140px] bg-gradient-to-bl from-[#EFE8FF] via-[#F4F0FE] to-[#E3F8F2]/75 pointer-events-none -z-10" />
-        <div className="absolute top-16 left-6 w-96 h-96 bg-[#EDE5FF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
-        <div className="absolute top-48 right-1/3 w-80 h-80 bg-[#E1F8F2]/60 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-12 left-6 w-80 h-80 bg-[#EDE5FF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-36 right-1/3 w-72 h-72 bg-[#E1F8F2]/60 rounded-full blur-3xl pointer-events-none -z-10" />
 
         {/* Delicate Botanical Branches in Background */}
-        <div className="absolute top-28 -left-4 sm:left-0 w-32 h-48 opacity-75 hidden sm:block pointer-events-none -z-10 rotate-12">
+        <div className="absolute top-20 -left-6 sm:-left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 rotate-12">
           <BotanicalBranch className="w-full h-full text-[#27B8B0]" />
         </div>
-        <div className="absolute top-4 right-[44%] w-32 h-48 opacity-70 hidden lg:block pointer-events-none -z-10 rotate-45">
+        <div className="absolute top-2 right-[45%] w-28 h-44 opacity-70 hidden lg:block pointer-events-none -z-10 rotate-45">
           <BotanicalBranch className="w-full h-full text-[#27B8B0]" />
         </div>
 
         {/* Delicate Decorative Sparkle Stars */}
-        <SparkleStar className="absolute top-10 left-12 w-4 h-4 hidden sm:block opacity-60" color="#C084FC" />
-        <SparkleStar className="absolute top-48 left-[45%] w-3.5 h-3.5 hidden lg:block opacity-50" color="#2DD4BF" />
-        <SparkleStar className="absolute top-6 right-10 w-4 h-4 hidden sm:block opacity-50" color="#C084FC" />
+        <SparkleStar className="absolute top-6 left-10 w-3.5 h-3.5 hidden sm:block opacity-60" color="#C084FC" />
+        <SparkleStar className="absolute top-40 left-[44%] w-3 h-3 hidden lg:block opacity-50" color="#2DD4BF" />
+        <SparkleStar className="absolute top-4 right-8 w-3.5 h-3.5 hidden sm:block opacity-50" color="#C084FC" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-2 sm:pt-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-start">
           {/* ----------------- LEFT HERO COLUMN ----------------- */}
-          <div className="lg:col-span-6 space-y-5 lg:pr-2 z-10">
+          <div className="lg:col-span-6 z-10 lg:pl-10 pt-1">
             {/* Eyebrow Pill Badge */}
             <a
               href="#how-it-works"
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-xs font-medium tracking-wide hover:bg-[#ECE4FE] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-[11px] font-medium tracking-wide hover:bg-[#ECE4FE] transition-colors cursor-pointer mb-2"
             >
-              <Sun className="w-3.5 h-3.5 text-[#7C5CFA]" />
+              <Sun className="w-3 h-3 text-[#7C5CFA]" />
               <span>A calmer mind. A brighter you.</span>
             </a>
 
             {/* Three-Line Headline with Gradient Highlight on "Manage" and Curved Underline Flourish */}
-            <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-black text-[#0F172A] tracking-tight leading-[1.08] sm:leading-[1.05]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[45px] font-black text-[#0F172A] tracking-tight leading-[1.03]">
               Understand
               <br />
               <span className="relative inline-block py-0.5">
@@ -379,7 +379,7 @@ export default function LandingPage() {
                   viewBox="0 0 130 22"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="absolute -bottom-1 left-[58%] w-28 sm:w-36 pointer-events-none select-none z-10"
+                  className="absolute -bottom-1.5 left-[58%] w-32 pointer-events-none select-none z-10"
                   aria-hidden="true"
                 >
                   <path
@@ -396,59 +396,61 @@ export default function LandingPage() {
               <span className="text-[#0F172A]">Feel Better</span>
             </h1>
 
-            {/* Supporting Copy */}
-            <p className="text-sm sm:text-base text-[#475569] max-w-lg leading-relaxed pt-1">
-              AI-powered early detection of anxiety-related behavioral signals with personalized support, practical tools and a kind, non-judgmental space for your mental well-being.
+            {/* Supporting Copy with Exact 3-line rhythm */}
+            <p className="text-xs sm:text-[13px] text-[#475569] max-w-[400px] leading-[1.55] mt-2.5 mb-3.5">
+              AI-powered early detection of anxiety-related behavioral<br className="hidden sm:inline" />
+              signals with personalized support, practical tools and a kind,<br className="hidden sm:inline" />
+              non-judgmental space for your mental well-being.
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex items-center gap-3 mb-3">
               <Link to={isDemoAuthenticated ? '/dashboard' : '/signup'}>
                 <Button
                   variant="primary"
-                  size="md"
+                  size="sm"
                   pill
-                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] hover:from-[#6149EE] hover:to-[#7E3FF0] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
+                  className="text-xs sm:text-sm font-semibold px-5 py-2.5 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] hover:from-[#6149EE] hover:to-[#7E3FF0] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
                 >
                   <span>{isDemoAuthenticated ? 'Go to Dashboard' : 'Get Started'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Button>
               </Link>
               <a href="#how-it-works">
                 <Button
                   variant="outline"
-                  size="md"
+                  size="sm"
                   pill
-                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-white hover:bg-slate-50 text-[#0F172A] border-[#E2E8F0] shadow-xs cursor-pointer"
+                  className="text-xs sm:text-sm font-semibold px-5 py-2.5 bg-white hover:bg-slate-50 text-[#0F172A] border-[#E2E8F0] shadow-xs cursor-pointer"
                 >
                   Learn More
                 </Button>
               </a>
             </div>
 
-            {/* 4 Trust Indicators in a Horizontal Row (Clickable to scroll to Ethics section) */}
-            <div className="pt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-[#475569]">
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
-                <span className="w-5 h-5 rounded-full bg-[#F3EEFF] text-[#7C5CFA] flex items-center justify-center shrink-0">
-                  <Shield className="w-3 h-3" />
+            {/* 4 Trust Indicators in a Single Horizontal Row */}
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-[11px] text-[#334155]">
+              <a href="#about" className="flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer">
+                <span className="w-4 h-4 rounded-full bg-[#F3EEFF] text-[#7C5CFA] flex items-center justify-center shrink-0">
+                  <Shield className="w-2.5 h-2.5" />
                 </span>
                 <span className="font-medium text-[#334155]">Private & Secure</span>
               </a>
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
-                <span className="w-5 h-5 rounded-full bg-[#FDF2F8] text-[#EC4899] flex items-center justify-center shrink-0">
-                  <Heart className="w-3 h-3 fill-[#EC4899]" />
+              <a href="#about" className="flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer">
+                <span className="w-4 h-4 rounded-full bg-[#FDF2F8] text-[#EC4899] flex items-center justify-center shrink-0">
+                  <Heart className="w-2.5 h-2.5 fill-[#EC4899]" />
                 </span>
                 <span className="font-medium text-[#334155]">Supportive Guidance</span>
               </a>
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
-                <span className="w-5 h-5 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
-                  <Users className="w-3 h-3" />
+              <a href="#about" className="flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer">
+                <span className="w-4 h-4 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
+                  <Users className="w-2.5 h-2.5" />
                 </span>
                 <span className="font-medium text-[#334155]">Self-Awareness</span>
               </a>
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
-                <span className="w-5 h-5 rounded-full bg-[#ECFDF5] text-[#10B981] flex items-center justify-center shrink-0">
-                  <Leaf className="w-3 h-3" />
+              <a href="#about" className="flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer">
+                <span className="w-4 h-4 rounded-full bg-[#ECFDF5] text-[#10B981] flex items-center justify-center shrink-0">
+                  <Leaf className="w-2.5 h-2.5" />
                 </span>
                 <span className="font-medium text-[#334155]">Built for a Healthier You</span>
               </a>
@@ -456,29 +458,29 @@ export default function LandingPage() {
           </div>
 
           {/* ----------------- RIGHT HERO COLUMN (PHOTO + FLOATING CARDS) ----------------- */}
-          <div className="lg:col-span-6 relative flex items-start justify-center pt-8 sm:pt-4 lg:pt-0">
-            {/* Visual Container */}
-            <div className="relative w-full max-w-[510px] aspect-[16/11] flex items-center justify-center">
+          <div className="lg:col-span-6 relative flex items-start justify-end pt-0">
+            {/* Fixed Dimensional Visual Container matching Reference */}
+            <div className="relative w-[500px] h-[325px] shrink-0">
               
-              {/* Handwritten Script Note above photo: "Small Steps Brighter Days ♡" */}
-              <div className="absolute top-2 right-4 sm:right-8 z-30 select-none pointer-events-none transform rotate-3 text-center">
-                <p className="font-['Caveat',cursive] text-xl sm:text-2xl font-bold text-[#8B5CF6] leading-none drop-shadow-xs">
+              {/* Handwritten Script Note inside photo: "Small Steps Brighter Days ♡" */}
+              <div className="absolute top-[13px] right-[60px] z-20 pointer-events-none select-none text-center transform rotate-1">
+                <p className="font-['Caveat',cursive] text-2xl font-bold text-[#8B5CF6] leading-none drop-shadow-xs">
                   Small Steps
                 </p>
-                <p className="font-['Caveat',cursive] text-xl sm:text-2xl font-bold text-[#8B5CF6] leading-none mt-1 drop-shadow-xs">
+                <p className="font-['Caveat',cursive] text-2xl font-bold text-[#8B5CF6] leading-none mt-0.5 drop-shadow-xs">
                   Brighter Days
                 </p>
-                <span className="font-['Caveat',cursive] text-lg sm:text-xl text-[#8B5CF6] block leading-none mt-0.5 font-bold">
+                <span className="font-['Caveat',cursive] text-xl text-[#8B5CF6] block leading-none mt-0.5 font-bold">
                   ♡
                 </span>
               </div>
 
               {/* Main Lifestyle Photo (Relaxed woman in lavender sweater with natural greenery) */}
-              <div className="w-full h-full rounded-[36px] overflow-hidden relative shadow-xl shadow-purple-900/10 border-4 border-white bg-slate-100">
+              <div className="w-full h-full rounded-[44px] overflow-hidden relative shadow-xl shadow-purple-900/10 border-4 border-white bg-slate-100">
                 <img
-                  src={heroWomanImg}
+                  src={heroWomanLandscapeImg}
                   alt="Relaxed woman in cozy lavender sweater enjoying peaceful mindfulness with indoor plants"
-                  className="w-full h-full object-cover object-[center_28%] filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
 
                 {/* Gentle bottom-up gradient wash for warmth */}
@@ -492,21 +494,21 @@ export default function LandingPage() {
                   <Link
                     key={card.id}
                     to={card.to}
-                    className={`absolute ${card.className} z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#ECECF3] shadow-md shadow-purple-950/5 flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/40 select-none min-w-[165px] sm:min-w-[185px] cursor-pointer group`}
+                    className={`absolute ${card.className} z-20 bg-white px-2.5 py-1.5 rounded-2xl border border-[#ECECF3] shadow-md shadow-purple-950/5 flex items-center gap-2 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/40 select-none cursor-pointer group`}
                   >
-                    <div className={`w-8 h-8 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
-                      <IconComponent className="w-4 h-4" />
+                    <div className={`w-6 h-6 rounded-lg ${card.iconBg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
+                      <IconComponent className="w-3.5 h-3.5" />
                     </div>
                     <div className="text-left flex-1 leading-tight pr-1">
-                      <div className="text-xs font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors tracking-tight">
+                      <div className="text-[11px] font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors tracking-tight whitespace-nowrap">
                         {card.title}
                       </div>
-                      <div className="text-[10px] text-[#64748B] font-medium mt-0.5">
+                      <div className="text-[9px] text-[#64748B] font-medium mt-0.5 whitespace-nowrap">
                         {card.subtitle}
                       </div>
                     </div>
                     {card.hasArrow && (
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                      <ChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
                     )}
                   </Link>
                 );
@@ -518,25 +520,25 @@ export default function LandingPage() {
         {/* =========================================================================
             FEATURE ROW — 4 Equal White Cards (Horizontal Layout matching reference)
             ========================================================================= */}
-        <div className="mt-14 sm:mt-18 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="mt-6 sm:mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full">
           {featureRowCards.map((card, idx) => {
             const Icon = card.icon;
             return (
               <Link key={idx} to={card.to} className="group block cursor-pointer">
-                <div className="h-full bg-white rounded-[24px] p-5 border border-[#E8E7F3] shadow-xs hover:shadow-md transition-all duration-200 flex items-start gap-3.5 hover:border-[#7C5CFA]/40 relative min-h-[120px]">
-                  <div className={`w-12 h-12 rounded-2xl ${card.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200`}>
+                <div className="h-[102px] bg-white rounded-[22px] p-3.5 border border-[#ECEBF5] shadow-xs hover:shadow-md transition-all duration-200 flex items-center gap-3 hover:border-[#7C5CFA]/40 relative">
+                  <div className={`w-11 h-11 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200`}>
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0 pr-6">
-                    <h3 className="text-sm font-bold text-[#11182E] group-hover:text-[#7C5CFA] transition-colors mb-1">
+                    <h3 className="text-xs sm:text-[13px] font-bold text-[#11182E] group-hover:text-[#7C5CFA] transition-colors mb-0.5 leading-tight">
                       {card.title}
                     </h3>
-                    <p className="text-xs text-[#64748B] leading-relaxed">
+                    <p className="text-[11px] text-[#64748B] leading-tight line-clamp-2">
                       {card.description}
                     </p>
                   </div>
 
-                  <div className="absolute bottom-3.5 right-3.5">
+                  <div className="absolute bottom-3 right-3">
                     <span className={`w-6 h-6 rounded-full ${card.arrowBg} flex items-center justify-center group-hover:scale-110 group-hover:translate-x-0.5 transition-transform`}>
                       <ArrowRight className="w-3 h-3" />
                     </span>
@@ -551,7 +553,7 @@ export default function LandingPage() {
       {/* =========================================================================
           HOW IT WORKS SECTION — "A Simple and Supportive Journey"
           ========================================================================= */}
-      <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F4F1FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
+      <section id="how-it-works" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1040px] mx-auto relative">
         {/* Subtle Botanical Leaf in Bottom-Left and Bottom-Right Corners */}
         <div className="absolute -bottom-8 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 rotate-12">
           <BotanicalBranch className="w-full h-full text-[#27B8B0]" />
@@ -561,19 +563,19 @@ export default function LandingPage() {
         </div>
 
         {/* Decorative Dotted Wavy Accent Curve */}
-        <div className="mb-6">
+        <div className="mb-4">
           <DottedWavyAccent />
         </div>
 
         {/* Section Heading matching reference */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#6366F1] bg-[#EEF2FF] px-3.5 py-1 rounded-full border border-[#E0E7FF]">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F0EBFE] px-3.5 py-1 rounded-full border border-[#E4DAFC]">
             HOW IT WORKS
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-3.5 tracking-tight">
-            A Simple and <span className="bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] bg-clip-text text-transparent">Supportive</span> Journey
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-2.5 tracking-tight">
+            A Simple and <span className="bg-gradient-to-r from-[#8B5CF6] via-[#38BDF8] to-[#14B8A6] bg-clip-text text-transparent">Supportive</span> Journey
           </h2>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-2.5 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-[#64748B] mt-1.5 max-w-xl mx-auto">
             From self-assessment to personalized guidance — designed to help you understand yourself better.
           </p>
         </div>
