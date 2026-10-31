@@ -145,38 +145,54 @@ export default function LandingPage() {
     }
   ];
 
-  // 4 Feature Row Cards immediately below hero
+  // 4 Feature Row Cards immediately below hero with soft pastel gradients
   const featureRowCards = [
     {
       title: 'Early Signal Analysis',
       description: 'Get insights from text, voice and behavioral patterns.',
       icon: Brain,
-      iconBg: 'bg-[#F7F2FF] text-[#9333EA]',
-      arrowBg: 'bg-[#F5EDFF] text-[#9333EA]',
+      cardBg: 'bg-gradient-to-br from-[#FFFFFF] via-[#FAF6FE] to-[#F2EAFD]',
+      borderColor: 'border-[#EADBFC] hover:border-[#C084FC]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(124,92,250,0.06)] hover:shadow-[0_12px_28px_rgba(124,92,250,0.14)]',
+      iconBg: 'bg-gradient-to-br from-[#F5EEFF] to-[#E9DAFF] text-[#9333EA] border border-[#E9DEFF]',
+      arrowBg: 'bg-[#EFE5FD] text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white',
+      accentGlow: 'from-purple-200/30 to-transparent',
       to: '/assessment'
     },
     {
       title: 'Personalized Support',
       description: 'Receive tailored suggestions and coping tools.',
       icon: Heart,
-      iconBg: 'bg-[#EBFBF7] text-[#0D9488]',
-      arrowBg: 'bg-[#E8FAF4] text-[#0D9488]',
+      cardBg: 'bg-gradient-to-br from-[#FFFFFF] via-[#F2FBF8] to-[#E5F7F1]',
+      borderColor: 'border-[#CCEFE3] hover:border-[#2DD4BF]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(13,148,136,0.06)] hover:shadow-[0_12px_28px_rgba(13,148,136,0.14)]',
+      iconBg: 'bg-gradient-to-br from-[#E6FAF2] to-[#CCF3E5] text-[#0D9488] border border-[#B8EED8]',
+      arrowBg: 'bg-[#DDF4EC] text-[#0D9488] group-hover:bg-[#0D9488] group-hover:text-white',
+      accentGlow: 'from-teal-200/30 to-transparent',
       to: '/exercises'
     },
     {
       title: 'Track Progress',
       description: 'Monitor your well-being over time.',
       icon: BarChart3,
-      iconBg: 'bg-[#EDF5FF] text-[#2563EB]',
-      arrowBg: 'bg-[#EFF6FF] text-[#2563EB]',
+      cardBg: 'bg-gradient-to-br from-[#FFFFFF] via-[#F3F8FE] to-[#E7F0FD]',
+      borderColor: 'border-[#D4E4FC] hover:border-[#60A5FA]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(37,99,235,0.06)] hover:shadow-[0_12px_28px_rgba(37,99,235,0.14)]',
+      iconBg: 'bg-gradient-to-br from-[#EBF3FF] to-[#D6E6FE] text-[#2563EB] border border-[#C6DCFD]',
+      arrowBg: 'bg-[#DEECFD] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white',
+      accentGlow: 'from-blue-200/30 to-transparent',
       to: '/analytics'
     },
     {
       title: 'Evidence-Inspired Tools',
       description: 'Practice mindfulness, breathing and grounding exercises.',
       icon: Leaf,
-      iconBg: 'bg-[#FFF7ED] text-[#D97706]',
-      arrowBg: 'bg-[#FEF3C7] text-[#D97706]',
+      cardBg: 'bg-gradient-to-br from-[#FFFFFF] via-[#FFFBF2] to-[#FEF3DC]',
+      borderColor: 'border-[#FDE5B5] hover:border-[#F59E0B]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(217,119,6,0.06)] hover:shadow-[0_12px_28px_rgba(217,119,6,0.14)]',
+      iconBg: 'bg-gradient-to-br from-[#FEF4E2] to-[#FDE8C2] text-[#D97706] border border-[#FCDDA3]',
+      arrowBg: 'bg-[#FDEED0] text-[#D97706] group-hover:bg-[#D97706] group-hover:text-white',
+      accentGlow: 'from-amber-200/30 to-transparent',
       to: '/exercises'
     }
   ];
@@ -423,35 +439,53 @@ export default function LandingPage() {
         </div>
 
         {/* =========================================================================
-            FEATURE ROW — 4 Equal White Cards (Directly Below Hero, all clickable)
+            FEATURE ROW — 4 Equal Gradient Cards (Directly Below Hero, all clickable)
             ========================================================================= */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {featureRowCards.map((card, idx) => {
-            const Icon = card.icon;
-            return (
-              <Link key={idx} to={card.to} className="group block cursor-pointer">
-                <div className="h-full bg-white rounded-[22px] p-5 sm:p-6 border border-[#ECECF3] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between hover:border-[#7C5CFA]/40 relative">
-                  <div>
-                    <div className={`w-11 h-11 rounded-2xl ${card.iconBg} flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform duration-200`}>
+        <div className="mt-12 sm:mt-16 relative">
+          {/* Subtle Decorative Ambient Glow Behind Cards */}
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-100/40 via-teal-100/30 to-amber-100/30 blur-2xl -z-10 rounded-3xl pointer-events-none" />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {featureRowCards.map((card, idx) => {
+              const Icon = card.icon;
+              return (
+                <Link key={idx} to={card.to} className="group block cursor-pointer">
+                  <div
+                    className={`h-full ${card.cardBg} rounded-[24px] p-5 sm:p-5.5 border ${card.borderColor} ${card.shadowColor} transition-all duration-300 ease-out flex items-start gap-4 hover:-translate-y-1 relative overflow-hidden min-h-[116px]`}
+                  >
+                    {/* Soft corner gradient accent glow inside card */}
+                    <div className={`absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl ${card.accentGlow} rounded-bl-full pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity duration-300`} />
+
+                    {/* Icon Container */}
+                    <div
+                      className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${card.iconBg} flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-300 relative z-10`}
+                    >
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors mb-1.5">
-                      {card.title}
-                    </h3>
-                    <p className="text-xs text-[#64748B] leading-relaxed">
-                      {card.description}
-                    </p>
-                  </div>
 
-                  <div className="pt-4 mt-2 flex justify-end">
-                    <span className={`w-7 h-7 rounded-full ${card.arrowBg} flex items-center justify-center group-hover:scale-110 group-hover:translate-x-0.5 transition-transform`}>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
+                    {/* Content Block */}
+                    <div className="flex-1 min-w-0 pr-6 relative z-10">
+                      <h3 className="text-sm sm:text-[15px] font-bold text-[#0F172A] group-hover:text-[#6D44ED] transition-colors leading-snug mb-1">
+                        {card.title}
+                      </h3>
+                      <p className="text-xs text-[#64748B] leading-relaxed">
+                        {card.description}
+                      </p>
+                    </div>
+
+                    {/* Bottom-Right Small Circular Arrow Button */}
+                    <div className="absolute bottom-4 right-4 z-10">
+                      <span
+                        className={`w-6 h-6 sm:w-6.5 sm:h-6.5 rounded-full ${card.arrowBg} flex items-center justify-center shadow-2xs group-hover:scale-110 transition-all duration-300`}
+                      >
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-300" />
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            );
-          })}
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
