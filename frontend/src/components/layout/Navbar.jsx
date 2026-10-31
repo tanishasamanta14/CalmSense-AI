@@ -90,7 +90,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-40 bg-gradient-to-r from-[#F6F1FE]/95 via-[#FAF8FE]/95 to-[#EBF8F4]/95 backdrop-blur-md border-b-2 border-[#D1C0F4] shadow-[0_4px_20px_rgba(124,92,250,0.08)] transition-all">
+      <nav className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#ECEBF5] shadow-xs transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           {/* Brand Logo with Botanical / Lotus Emblem */}
           <Logo size="md" to="/" />
@@ -117,7 +117,7 @@ export default function Navbar() {
                 >
                   {link.name}
                   {isActive && (
-                    <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-[#7C5CFA] rounded-full" />
+                    <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-[#8B5CF6] rounded-full" />
                   )}
                 </a>
               );
@@ -130,7 +130,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setSearchModalOpen(true)}
-              className="p-2 text-[#475569] hover:text-[#7C5CFA] rounded-full hover:bg-white/80 border border-transparent hover:border-[#E0D5F7] transition-all cursor-pointer"
+              className="p-2 text-[#475569] hover:text-[#7C5CFA] rounded-full hover:bg-slate-50 border border-transparent hover:border-[#E0D5F7] transition-all cursor-pointer"
               title="Quick Search Tools & Exercises"
               aria-label="Search tools"
             >

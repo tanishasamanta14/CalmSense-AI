@@ -41,49 +41,113 @@ import FeedbackSection from '../../components/landing/FeedbackSection';
 import AICompanionSection from '../../components/landing/AICompanionSection';
 import FAQSection from '../../components/landing/FAQSection';
 
-// Botanical Leaf Branch SVG component for serene wellness aesthetic
-function BotanicalSprig({ className = '' }) {
+// Delicate Line-Art Botanical Branch SVG matching the reference design
+function BotanicalBranch({ className = '', style = {} }) {
   return (
     <svg
-      viewBox="0 0 120 180"
+      viewBox="0 0 160 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`pointer-events-none select-none text-[#27B8B0] ${className}`}
+      style={style}
+      aria-hidden="true"
+    >
+      {/* Central arching stem */}
+      <path
+        d="M20 210 C35 160 70 100 125 25"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      {/* Leaf 1 (bottom left) */}
+      <path
+        d="M32 178 C12 170 8 148 24 145 C42 142 46 166 32 178 Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.08"
+        opacity="0.7"
+      />
+      <path d="M28 165 C34 160 38 152 40 148" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.45" />
+
+      {/* Leaf 2 (bottom right) */}
+      <path
+        d="M48 148 C72 135 76 114 58 110 C40 106 36 128 48 148 Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.08"
+        opacity="0.7"
+      />
+      <path d="M45 132 C52 126 58 120 60 116" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.45" />
+
+      {/* Leaf 3 (mid left) */}
+      <path
+        d="M62 115 C42 102 38 82 54 78 C70 74 74 96 62 115 Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.08"
+        opacity="0.7"
+      />
+      <path d="M57 100 C62 94 66 88 68 84" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.45" />
+
+      {/* Leaf 4 (mid right) */}
+      <path
+        d="M78 82 C102 68 104 48 88 44 C72 40 70 62 78 82 Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.08"
+        opacity="0.7"
+      />
+      <path d="M76 66 C82 60 88 54 90 50" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.45" />
+
+      {/* Leaf 5 (top bud) */}
+      <path
+        d="M102 50 C122 34 122 14 108 12 C94 10 90 32 102 50 Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.08"
+        opacity="0.75"
+      />
+      <path d="M101 36 C106 28 110 22 112 18" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
+    </svg>
+  );
+}
+
+// Delicate 4-point sparkle star
+function SparkleStar({ className = '', color = '#C084FC' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill={color} className={`pointer-events-none select-none ${className}`} aria-hidden="true">
+      <path d="M12 0 C12 7 17 12 24 12 C17 12 12 17 12 24 C12 17 7 12 0 12 C7 12 12 7 12 0 Z" />
+    </svg>
+  );
+}
+
+// Delicate looping dotted curve with accent dots
+function DottedWavyAccent({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 900 60"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`pointer-events-none select-none w-full max-w-5xl mx-auto ${className}`}
       aria-hidden="true"
     >
       <path
-        d="M20 170 C30 130 55 90 95 30"
-        stroke="currentColor"
-        strokeWidth="2.2"
+        d="M 20 30 C 180 55, 320 12, 450 32 C 580 52, 720 12, 880 30"
+        stroke="#D8B4FE"
+        strokeWidth="1.6"
+        strokeDasharray="4 6"
         strokeLinecap="round"
-        opacity="0.5"
+        opacity="0.6"
       />
-      {/* Leaves along the branch */}
-      <path
-        d="M32 145 C15 138 12 122 25 120 C38 118 42 135 32 145 Z"
-        fill="currentColor"
-        opacity="0.35"
-      />
-      <path
-        d="M45 120 C62 110 65 95 52 92 C38 90 35 106 45 120 Z"
-        fill="currentColor"
-        opacity="0.35"
-      />
-      <path
-        d="M58 92 C42 82 40 68 52 64 C65 62 68 78 58 92 Z"
-        fill="currentColor"
-        opacity="0.35"
-      />
-      <path
-        d="M72 65 C88 54 90 40 78 38 C65 36 62 52 72 65 Z"
-        fill="currentColor"
-        opacity="0.35"
-      />
-      <path
-        d="M95 30 C105 18 102 6 92 10 C82 14 85 28 95 30 Z"
-        fill="currentColor"
-        opacity="0.4"
-      />
+      <circle cx="120" cy="42" r="3" fill="#C084FC" opacity="0.7" />
+      <circle cx="450" cy="32" r="3" fill="#2DD4BF" opacity="0.7" />
+      <circle cx="760" cy="20" r="3" fill="#A855F7" opacity="0.7" />
     </svg>
   );
 }
@@ -91,7 +155,7 @@ function BotanicalSprig({ className = '' }) {
 export default function LandingPage() {
   const { isDemoAuthenticated } = useAuthDemo();
 
-  // 5 Floating Badges around the Hero Visual (all clickable)
+  // 5 Floating Badges around the Hero Visual matching reference positions
   const floatingCards = [
     {
       id: 'anxiety',
@@ -99,9 +163,10 @@ export default function LandingPage() {
       subtitle: 'Build inner calm',
       icon: Brain,
       iconBg: 'bg-[#F5EDFF] text-[#9333EA]',
-      arrowColor: 'text-[#9333EA]',
+      arrowColor: 'text-slate-400',
+      hasArrow: true,
       to: '/exercises',
-      className: 'top-6 -left-4 sm:-left-14 lg:-left-18'
+      className: 'top-3 -left-4 sm:-left-12 lg:-left-16'
     },
     {
       id: 'confident',
@@ -109,9 +174,9 @@ export default function LandingPage() {
       subtitle: 'In everyday situations',
       icon: Leaf,
       iconBg: 'bg-[#E8FAF4] text-[#10B981]',
-      arrowColor: 'text-[#10B981]',
+      hasArrow: false,
       to: '/exercises',
-      className: 'top-32 -left-6 sm:-left-18 lg:-left-22'
+      className: 'top-[36%] -left-6 sm:-left-14 lg:-left-20'
     },
     {
       id: 'social',
@@ -119,9 +184,9 @@ export default function LandingPage() {
       subtitle: 'Practice at your pace',
       icon: Users,
       iconBg: 'bg-[#EFF6FF] text-[#3B82F6]',
-      arrowColor: 'text-[#3B82F6]',
+      hasArrow: false,
       to: '/exercises',
-      className: 'bottom-14 -left-4 sm:-left-14 lg:-left-16'
+      className: 'bottom-3 -left-4 sm:-left-12 lg:-left-16'
     },
     {
       id: 'progress',
@@ -129,9 +194,9 @@ export default function LandingPage() {
       subtitle: 'See your growth over time',
       icon: BarChart3,
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
-      arrowColor: 'text-[#8B5CF6]',
+      hasArrow: false,
       to: '/analytics',
-      className: 'top-10 -right-2 sm:-right-10 lg:-right-14'
+      className: 'top-[22%] -right-4 sm:-right-10 lg:-right-14'
     },
     {
       id: 'support',
@@ -139,19 +204,19 @@ export default function LandingPage() {
       subtitle: 'A safe space to talk',
       icon: Headphones,
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
-      arrowColor: 'text-[#8B5CF6]',
+      hasArrow: false,
       to: '/support',
-      className: 'bottom-10 -right-2 sm:-right-8 lg:-right-12'
+      className: 'bottom-4 -right-2 sm:-right-8 lg:-right-12'
     }
   ];
 
-  // 4 Feature Row Cards immediately below hero
+  // 4 Feature Row Cards immediately below hero (horizontal layout)
   const featureRowCards = [
     {
       title: 'Early Signal Analysis',
       description: 'Get insights from text, voice and behavioral patterns.',
       icon: Brain,
-      iconBg: 'bg-[#F7F2FF] text-[#9333EA]',
+      iconBg: 'bg-[#F5EDFF] text-[#9333EA]',
       arrowBg: 'bg-[#F5EDFF] text-[#9333EA]',
       to: '/assessment'
     },
@@ -159,7 +224,7 @@ export default function LandingPage() {
       title: 'Personalized Support',
       description: 'Receive tailored suggestions and coping tools.',
       icon: Heart,
-      iconBg: 'bg-[#EBFBF7] text-[#0D9488]',
+      iconBg: 'bg-[#E8FAF4] text-[#0D9488]',
       arrowBg: 'bg-[#E8FAF4] text-[#0D9488]',
       to: '/exercises'
     },
@@ -168,7 +233,7 @@ export default function LandingPage() {
       description: 'Monitor your well-being over time.',
       icon: BarChart3,
       iconBg: 'bg-[#EDF5FF] text-[#2563EB]',
-      arrowBg: 'bg-[#EFF6FF] text-[#2563EB]',
+      arrowBg: 'bg-[#EDF5FF] text-[#2563EB]',
       to: '/analytics'
     },
     {
@@ -276,13 +341,18 @@ export default function LandingPage() {
         <div className="absolute top-16 left-6 w-96 h-96 bg-[#EDE5FF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="absolute top-48 right-1/3 w-80 h-80 bg-[#E1F8F2]/60 rounded-full blur-3xl pointer-events-none -z-10" />
 
-        {/* Delicate Botanical Sprigs in Background */}
-        <div className="absolute top-12 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10">
-          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+        {/* Delicate Botanical Branches in Background */}
+        <div className="absolute top-28 -left-4 sm:left-0 w-32 h-48 opacity-75 hidden sm:block pointer-events-none -z-10 rotate-12">
+          <BotanicalBranch className="w-full h-full text-[#27B8B0]" />
         </div>
-        <div className="absolute top-4 right-[46%] w-24 h-40 opacity-60 hidden lg:block pointer-events-none -z-10 rotate-45">
-          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+        <div className="absolute top-4 right-[44%] w-32 h-48 opacity-70 hidden lg:block pointer-events-none -z-10 rotate-45">
+          <BotanicalBranch className="w-full h-full text-[#27B8B0]" />
         </div>
+
+        {/* Delicate Decorative Sparkle Stars */}
+        <SparkleStar className="absolute top-10 left-12 w-4 h-4 hidden sm:block opacity-60" color="#C084FC" />
+        <SparkleStar className="absolute top-48 left-[45%] w-3.5 h-3.5 hidden lg:block opacity-50" color="#2DD4BF" />
+        <SparkleStar className="absolute top-6 right-10 w-4 h-4 hidden sm:block opacity-50" color="#C084FC" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* ----------------- LEFT HERO COLUMN ----------------- */}
@@ -296,12 +366,31 @@ export default function LandingPage() {
               <span>A calmer mind. A brighter you.</span>
             </a>
 
-            {/* Three-Line Headline with Gradient Highlight on "Manage" */}
+            {/* Three-Line Headline with Gradient Highlight on "Manage" and Curved Underline Flourish */}
             <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-black text-[#0F172A] tracking-tight leading-[1.08] sm:leading-[1.05]">
               Understand
               <br />
-              <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent inline-block py-0.5">
-                Manage
+              <span className="relative inline-block py-0.5">
+                <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent">
+                  Manage
+                </span>
+                {/* Curved hand-drawn lavender underline flourish */}
+                <svg
+                  viewBox="0 0 130 22"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="absolute -bottom-1 left-[58%] w-28 sm:w-36 pointer-events-none select-none z-10"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 4 16 C 24 15 48 12 74 10 C 96 9 114 6 126 4"
+                    stroke="#C084FC"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="opacity-95"
+                  />
+                </svg>
               </span>
               <br />
               <span className="text-[#0F172A]">Feel Better</span>
@@ -369,29 +458,31 @@ export default function LandingPage() {
           {/* ----------------- RIGHT HERO COLUMN (PHOTO + FLOATING CARDS) ----------------- */}
           <div className="lg:col-span-6 relative flex items-center justify-center pt-8 sm:pt-4 lg:pt-0">
             {/* Visual Container */}
-            <div className="relative w-full max-w-[440px] sm:max-w-[480px] aspect-[4/3.8] sm:aspect-[4/3.6] flex items-center justify-center">
+            <div className="relative w-full max-w-[500px] aspect-[4/2.9] sm:aspect-[4/2.8] flex items-center justify-center">
               
               {/* Handwritten Script Note above photo: "Small Steps Brighter Days ♡" */}
-              <div className="absolute -top-7 sm:-top-9 left-[44%] sm:left-[47%] -translate-x-1/2 z-30 select-none pointer-events-none transform -rotate-2 text-center whitespace-nowrap">
-                <p className="font-serif italic text-base sm:text-lg font-extrabold bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent leading-tight drop-shadow-xs">
+              <div className="absolute top-2 right-4 sm:right-8 z-30 select-none pointer-events-none transform rotate-3 text-center">
+                <p className="font-['Caveat',cursive] text-xl sm:text-2xl font-bold text-[#8B5CF6] leading-none drop-shadow-xs">
                   Small Steps
                 </p>
-                <p className="font-serif italic text-base sm:text-lg font-extrabold bg-gradient-to-r from-[#7C3AED] via-[#9333EA] to-[#DB2777] bg-clip-text text-transparent leading-tight flex items-center justify-center gap-1.5 drop-shadow-xs">
-                  Brighter Days{' '}
-                  <Heart className="w-3.5 h-3.5 text-[#DB2777] inline fill-[#DB2777]" />
+                <p className="font-['Caveat',cursive] text-xl sm:text-2xl font-bold text-[#8B5CF6] leading-none mt-1 drop-shadow-xs">
+                  Brighter Days
                 </p>
+                <span className="font-['Caveat',cursive] text-lg sm:text-xl text-[#8B5CF6] block leading-none mt-0.5 font-bold">
+                  ♡
+                </span>
               </div>
 
               {/* Main Lifestyle Photo (Relaxed woman in lavender sweater with natural greenery) */}
-              <div className="w-[84%] sm:w-[82%] h-[92%] rounded-[36px] overflow-hidden relative shadow-xl shadow-purple-900/8 border-4 border-white bg-slate-100">
+              <div className="w-full h-full rounded-[36px] overflow-hidden relative shadow-xl shadow-purple-900/10 border-4 border-white bg-slate-100">
                 <img
                   src={heroWomanImg}
                   alt="Relaxed woman in cozy lavender sweater enjoying peaceful mindfulness with indoor plants"
-                  className="w-full h-full object-cover object-center filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
+                  className="w-full h-full object-cover object-[center_32%] filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
                 />
 
                 {/* Gentle bottom-up gradient wash for warmth */}
-                <div className="absolute inset-0 bg-gradient-to-t from-purple-950/20 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-purple-950/15 via-transparent to-transparent pointer-events-none" />
               </div>
 
               {/* 5 Floating Rounded White Information Cards (All Clickable Links) */}
@@ -401,7 +492,7 @@ export default function LandingPage() {
                   <Link
                     key={card.id}
                     to={card.to}
-                    className={`absolute ${card.className} z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#ECECF3] shadow-lg shadow-purple-950/5 flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/40 select-none min-w-[170px] sm:min-w-[190px] cursor-pointer group`}
+                    className={`absolute ${card.className} z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#ECECF3] shadow-md shadow-purple-950/5 flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/40 select-none min-w-[165px] sm:min-w-[185px] cursor-pointer group`}
                   >
                     <div className={`w-8 h-8 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
                       <IconComponent className="w-4 h-4" />
@@ -414,7 +505,9 @@ export default function LandingPage() {
                         {card.subtitle}
                       </div>
                     </div>
-                    <ChevronRight className={`w-3.5 h-3.5 ${card.arrowColor} group-hover:translate-x-0.5 transition-transform shrink-0`} />
+                    {card.hasArrow && (
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                    )}
                   </Link>
                 );
               })}
@@ -423,19 +516,19 @@ export default function LandingPage() {
         </div>
 
         {/* =========================================================================
-            FEATURE ROW — 4 Equal White Cards (Directly Below Hero, all clickable)
+            FEATURE ROW — 4 Equal White Cards (Horizontal Layout matching reference)
             ========================================================================= */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="mt-14 sm:mt-18 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {featureRowCards.map((card, idx) => {
             const Icon = card.icon;
             return (
               <Link key={idx} to={card.to} className="group block cursor-pointer">
-                <div className="h-full bg-white rounded-[22px] p-5 sm:p-6 border border-[#ECECF3] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between hover:border-[#7C5CFA]/40 relative">
-                  <div>
-                    <div className={`w-11 h-11 rounded-2xl ${card.iconBg} flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform duration-200`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors mb-1.5">
+                <div className="h-full bg-white rounded-[24px] p-5 border border-[#E8E7F3] shadow-xs hover:shadow-md transition-all duration-200 flex items-start gap-3.5 hover:border-[#7C5CFA]/40 relative min-h-[120px]">
+                  <div className={`w-12 h-12 rounded-2xl ${card.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1 min-w-0 pr-6">
+                    <h3 className="text-sm font-bold text-[#11182E] group-hover:text-[#7C5CFA] transition-colors mb-1">
                       {card.title}
                     </h3>
                     <p className="text-xs text-[#64748B] leading-relaxed">
@@ -443,9 +536,9 @@ export default function LandingPage() {
                     </p>
                   </div>
 
-                  <div className="pt-4 mt-2 flex justify-end">
-                    <span className={`w-7 h-7 rounded-full ${card.arrowBg} flex items-center justify-center group-hover:scale-110 group-hover:translate-x-0.5 transition-transform`}>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                  <div className="absolute bottom-3.5 right-3.5">
+                    <span className={`w-6 h-6 rounded-full ${card.arrowBg} flex items-center justify-center group-hover:scale-110 group-hover:translate-x-0.5 transition-transform`}>
+                      <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
@@ -459,12 +552,17 @@ export default function LandingPage() {
           HOW IT WORKS SECTION — "A Simple and Supportive Journey"
           ========================================================================= */}
       <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F4F1FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
-        {/* Subtle Botanical Leaf in Bottom-Left Corner */}
+        {/* Subtle Botanical Leaf in Bottom-Left and Bottom-Right Corners */}
         <div className="absolute -bottom-8 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 rotate-12">
-          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+          <BotanicalBranch className="w-full h-full text-[#27B8B0]" />
         </div>
         <div className="absolute -bottom-8 right-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 -rotate-12 scale-x-[-1]">
-          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+          <BotanicalBranch className="w-full h-full text-[#27B8B0]" />
+        </div>
+
+        {/* Decorative Dotted Wavy Accent Curve */}
+        <div className="mb-6">
+          <DottedWavyAccent />
         </div>
 
         {/* Section Heading matching reference */}
