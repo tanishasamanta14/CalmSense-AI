@@ -8,7 +8,7 @@ export default function DisclaimerBanner({ dismissible = true, compact = false }
 
   if (compact) {
     return (
-      <div className="bg-[#EFE8FE] border-b border-[#E2D5FC] px-4 py-1 text-[11px] text-[#334155] flex items-center justify-between h-6">
+      <div className="bg-[#EFE8FE] border-b border-[#E2D5FC] px-4 py-1.5 text-[11px] text-[#334155] flex items-center justify-between">
         <div className="flex items-center gap-2 max-w-7xl mx-auto w-full">
           <ShieldCheck className="w-3.5 h-3.5 text-[#7C5CFA] shrink-0" />
           <span className="truncate">
@@ -20,13 +20,13 @@ export default function DisclaimerBanner({ dismissible = true, compact = false }
   }
 
   return (
-    <div className="bg-[#F2EDFD] border-b border-[#E7DEFA] px-4 h-6 text-xs text-[#475569] transition-all relative flex items-center">
-      <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-2">
-        <div className="flex-1 flex items-center justify-center gap-1.5 min-w-0 text-center">
-          <ShieldCheck className="w-3 h-3 text-[#7C5CFA] shrink-0" />
-          <p className="text-[10px] sm:text-[11px] leading-none whitespace-nowrap truncate">
-            <strong className="font-semibold text-[#6E56F8]">Important Non-Diagnostic Notice:</strong>{' '}
-            <span className="text-[#475569]">
+    <div className="bg-[#EDE5FE] border-b border-[#E0D3FA] px-4 py-2 text-xs text-[#334155] transition-all">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <ShieldCheck className="w-4 h-4 text-[#7C5CFA] shrink-0" />
+          <p className="text-[11px] sm:text-xs leading-normal truncate sm:whitespace-normal">
+            <strong className="font-bold text-[#6D44ED]">Important Non-Diagnostic Notice:</strong>{' '}
+            <span className="text-[#334155]">
               CalmSense AI provides exploratory behavioral self-awareness cues and supportive wellness interventions. It is not a medical diagnostic device and does not treat psychiatric conditions.
             </span>
           </p>
@@ -39,7 +39,7 @@ export default function DisclaimerBanner({ dismissible = true, compact = false }
             title="Dismiss notice"
             aria-label="Dismiss announcement banner"
           >
-            <X className="w-3 h-3" />
+            <X className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
