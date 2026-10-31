@@ -166,7 +166,7 @@ export default function LandingPage() {
       arrowColor: 'text-slate-400',
       hasArrow: true,
       to: '/exercises',
-      className: 'top-3 -left-4 sm:-left-12 lg:-left-16'
+      className: 'top-4 -left-6 sm:-left-12 lg:-left-16'
     },
     {
       id: 'confident',
@@ -176,7 +176,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#E8FAF4] text-[#10B981]',
       hasArrow: false,
       to: '/exercises',
-      className: 'top-[36%] -left-6 sm:-left-14 lg:-left-20'
+      className: 'top-[38%] -left-8 sm:-left-14 lg:-left-20'
     },
     {
       id: 'social',
@@ -186,7 +186,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#EFF6FF] text-[#3B82F6]',
       hasArrow: false,
       to: '/exercises',
-      className: 'bottom-3 -left-4 sm:-left-12 lg:-left-16'
+      className: 'bottom-4 -left-6 sm:-left-12 lg:-left-16'
     },
     {
       id: 'progress',
@@ -196,7 +196,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
       hasArrow: false,
       to: '/analytics',
-      className: 'top-[22%] -right-4 sm:-right-10 lg:-right-14'
+      className: 'top-[22%] -right-4 sm:-right-8 lg:-right-12'
     },
     {
       id: 'support',
@@ -206,7 +206,7 @@ export default function LandingPage() {
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
       hasArrow: false,
       to: '/support',
-      className: 'bottom-4 -right-2 sm:-right-8 lg:-right-12'
+      className: 'bottom-6 -right-4 sm:-right-8 lg:-right-12'
     }
   ];
 
@@ -354,7 +354,7 @@ export default function LandingPage() {
         <SparkleStar className="absolute top-48 left-[45%] w-3.5 h-3.5 hidden lg:block opacity-50" color="#2DD4BF" />
         <SparkleStar className="absolute top-6 right-10 w-4 h-4 hidden sm:block opacity-50" color="#C084FC" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-2 sm:pt-4">
           {/* ----------------- LEFT HERO COLUMN ----------------- */}
           <div className="lg:col-span-6 space-y-5 lg:pr-2 z-10">
             {/* Eyebrow Pill Badge */}
@@ -456,9 +456,9 @@ export default function LandingPage() {
           </div>
 
           {/* ----------------- RIGHT HERO COLUMN (PHOTO + FLOATING CARDS) ----------------- */}
-          <div className="lg:col-span-6 relative flex items-center justify-center pt-8 sm:pt-4 lg:pt-0">
+          <div className="lg:col-span-6 relative flex items-start justify-center pt-8 sm:pt-4 lg:pt-0">
             {/* Visual Container */}
-            <div className="relative w-full max-w-[500px] aspect-[4/2.9] sm:aspect-[4/2.8] flex items-center justify-center">
+            <div className="relative w-full max-w-[510px] aspect-[16/11] flex items-center justify-center">
               
               {/* Handwritten Script Note above photo: "Small Steps Brighter Days ♡" */}
               <div className="absolute top-2 right-4 sm:right-8 z-30 select-none pointer-events-none transform rotate-3 text-center">
@@ -478,7 +478,7 @@ export default function LandingPage() {
                 <img
                   src={heroWomanImg}
                   alt="Relaxed woman in cozy lavender sweater enjoying peaceful mindfulness with indoor plants"
-                  className="w-full h-full object-cover object-[center_32%] filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
+                  className="w-full h-full object-cover object-[center_28%] filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
                 />
 
                 {/* Gentle bottom-up gradient wash for warmth */}
