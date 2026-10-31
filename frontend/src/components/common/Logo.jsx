@@ -18,77 +18,74 @@ export default function Logo({ size = 'md', showText = true, className = '', to 
 
   const content = (
     <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      {/* Botanical / Lotus Icon */}
+      {/* Botanical Lotus Emblem matching design reference */}
       <svg
-        viewBox="0 0 48 48"
+        viewBox="0 0 36 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${iconSizes[size]} shrink-0 drop-shadow-2xs`}
+        className={`${iconSizes[size]} shrink-0 drop-shadow-xs`}
+        aria-hidden="true"
       >
-        <defs>
-          <linearGradient id="centerPetal" x1="24" y1="6" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#7C5CFA" />
-            <stop offset="1" stopColor="#5B50E8" />
-          </linearGradient>
-          <linearGradient id="leftPetal" x1="14" y1="14" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#27B8B0" />
-            <stop offset="1" stopColor="#3B82F6" />
-          </linearGradient>
-          <linearGradient id="rightPetal" x1="34" y1="14" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#27B8B0" />
-            <stop offset="1" stopColor="#3B82F6" />
-          </linearGradient>
-          <linearGradient id="farLeftPetal" x1="6" y1="22" x2="20" y2="38" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#38BDF8" />
-            <stop offset="1" stopColor="#0284C7" />
-          </linearGradient>
-          <linearGradient id="farRightPetal" x1="42" y1="22" x2="28" y2="38" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#38BDF8" />
-            <stop offset="1" stopColor="#0284C7" />
-          </linearGradient>
-        </defs>
-
-        {/* Center Main Petal */}
+        {/* Center Petal */}
         <path
-          d="M24 6C24 6 19 18 19 28C19 33.5 21.2 38 24 39C26.8 38 29 33.5 29 28C29 18 24 6 24 6Z"
-          fill="url(#centerPetal)"
+          d="M18 3 C15 9 15 18 18 24 C21 18 21 9 18 3 Z"
+          fill="#5EEAD4"
+          fillOpacity="0.35"
+          stroke="#0D9488"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
         />
-
         {/* Inner Left Petal */}
         <path
-          d="M23 16C23 16 13 22 13 30C13 35 17 38.5 21 39C22.2 35 22.8 28 23 16Z"
-          fill="url(#leftPetal)"
-          fillOpacity="0.95"
+          d="M16 10 C10.5 14 9.5 20 14 25 C15.5 21 16 16 16 10 Z"
+          fill="#5EEAD4"
+          fillOpacity="0.3"
+          stroke="#0D9488"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
         />
-
         {/* Inner Right Petal */}
         <path
-          d="M25 16C25 16 35 22 35 30C35 35 31 38.5 27 39C25.8 35 25.2 28 25 16Z"
-          fill="url(#rightPetal)"
-          fillOpacity="0.95"
+          d="M20 10 C25.5 14 26.5 20 22 25 C20.5 21 20 16 20 10 Z"
+          fill="#5EEAD4"
+          fillOpacity="0.3"
+          stroke="#0D9488"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
         />
-
         {/* Outer Left Petal */}
         <path
-          d="M17 26C17 26 8 30 8 35C8 37.5 12 40 18 39.5C18.2 36 17.8 31 17 26Z"
-          fill="url(#farLeftPetal)"
-          fillOpacity="0.85"
+          d="M13 17 C6.5 19 4.5 24 10 27 C12 24 12.5 21 13 17 Z"
+          fill="#5EEAD4"
+          fillOpacity="0.25"
+          stroke="#0D9488"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
         />
-
         {/* Outer Right Petal */}
         <path
-          d="M31 26C31 26 40 30 40 35C40 37.5 36 40 30 39.5C29.8 36 30.2 31 31 26Z"
-          fill="url(#farRightPetal)"
-          fillOpacity="0.85"
+          d="M23 17 C29.5 19 31.5 24 26 27 C24 24 23.5 21 23 17 Z"
+          fill="#5EEAD4"
+          fillOpacity="0.25"
+          stroke="#0D9488"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
         />
-
-        {/* Base Lotus Water Drop */}
-        <ellipse cx="24" cy="40" rx="6" ry="2" fill="#7C5CFA" fillOpacity="0.3" />
+        {/* Base Cradle Petal */}
+        <path
+          d="M7 24.5 C13 29.5 23 29.5 29 24.5 C24 28.5 12 28.5 7 24.5 Z"
+          fill="#0D9488"
+          fillOpacity="0.8"
+          stroke="#0D9488"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
 
       {/* Brand Text */}
       {showText && (
-        <span className={`font-extrabold tracking-tight text-[#11182E] ${textSizes[size]}`}>
+        <span className={`font-extrabold tracking-tight text-[#0F172A] ${textSizes[size]}`}>
           CalmSense <span className="text-[#7C5CFA] font-bold">AI</span>
         </span>
       )}

@@ -41,53 +41,91 @@ import FeedbackSection from '../../components/landing/FeedbackSection';
 import AICompanionSection from '../../components/landing/AICompanionSection';
 import FAQSection from '../../components/landing/FAQSection';
 
-// Botanical Leaf Branch SVG component for serene wellness aesthetic
+// Botanical Leaf Branch SVG component matching design reference
 function BotanicalSprig({ className = '' }) {
   return (
     <svg
-      viewBox="0 0 120 180"
+      viewBox="0 0 140 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`pointer-events-none select-none text-[#27B8B0] ${className}`}
+      className={`pointer-events-none select-none ${className}`}
       aria-hidden="true"
     >
+      {/* Delicate Curved Stem */}
       <path
-        d="M20 170 C30 130 55 90 95 30"
+        d="M25 210 C35 155 60 100 100 18"
         stroke="currentColor"
-        strokeWidth="2.2"
+        strokeWidth="2"
         strokeLinecap="round"
-        opacity="0.5"
+        opacity="0.8"
       />
-      {/* Leaves along the branch */}
+      {/* Leaf 1 (bottom left) */}
       <path
-        d="M32 145 C15 138 12 122 25 120 C38 118 42 135 32 145 Z"
+        d="M36 175 C18 165 12 146 26 140 C42 134 48 158 36 175 Z"
         fill="currentColor"
-        opacity="0.35"
+        fillOpacity="0.22"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
       />
+      <path d="M36 175 C29 161 22 152 20 146" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+
+      {/* Leaf 2 (bottom right) */}
       <path
-        d="M45 120 C62 110 65 95 52 92 C38 90 35 106 45 120 Z"
+        d="M48 145 C66 133 72 116 56 110 C40 106 36 126 48 145 Z"
         fill="currentColor"
-        opacity="0.35"
+        fillOpacity="0.22"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
       />
+      <path d="M48 145 C54 133 59 124 58 117" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+
+      {/* Leaf 3 (mid left) */}
       <path
-        d="M58 92 C42 82 40 68 52 64 C65 62 68 78 58 92 Z"
+        d="M60 115 C42 101 38 84 52 80 C66 76 70 96 60 115 Z"
         fill="currentColor"
-        opacity="0.35"
+        fillOpacity="0.22"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
       />
+      <path d="M60 115 C51 103 46 94 46 88" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+
+      {/* Leaf 4 (mid right) */}
       <path
-        d="M72 65 C88 54 90 40 78 38 C65 36 62 52 72 65 Z"
+        d="M74 85 C92 73 95 56 81 51 C67 48 65 67 74 85 Z"
         fill="currentColor"
-        opacity="0.35"
+        fillOpacity="0.22"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
       />
+      <path d="M74 85 C81 73 86 64 84 58" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+
+      {/* Leaf 5 (top left) */}
       <path
-        d="M95 30 C105 18 102 6 92 10 C82 14 85 28 95 30 Z"
+        d="M84 56 C70 42 70 28 82 26 C94 25 94 42 84 56 Z"
         fill="currentColor"
-        opacity="0.4"
+        fillOpacity="0.22"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M84 56 C79 44 76 35 77 30" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+
+      {/* Leaf 6 (terminal tip) */}
+      <path
+        d="M100 18 C108 8 106 -1 96 2 C86 5 91 16 100 18 Z"
+        fill="currentColor"
+        fillOpacity="0.28"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
       />
     </svg>
   );
 }
-
 export default function LandingPage() {
   const { isDemoAuthenticated } = useAuthDemo();
 
@@ -99,9 +137,10 @@ export default function LandingPage() {
       subtitle: 'Build inner calm',
       icon: Brain,
       iconBg: 'bg-[#F5EDFF] text-[#9333EA]',
+      hasArrow: true,
       arrowColor: 'text-[#9333EA]',
       to: '/exercises',
-      className: 'top-6 -left-4 sm:-left-14 lg:-left-18'
+      className: 'top-4 -left-4 sm:-left-12 lg:-left-16'
     },
     {
       id: 'confident',
@@ -109,9 +148,10 @@ export default function LandingPage() {
       subtitle: 'In everyday situations',
       icon: Leaf,
       iconBg: 'bg-[#E8FAF4] text-[#10B981]',
+      hasArrow: false,
       arrowColor: 'text-[#10B981]',
       to: '/exercises',
-      className: 'top-32 -left-6 sm:-left-18 lg:-left-22'
+      className: 'top-28 sm:top-32 -left-6 sm:-left-16 lg:-left-20'
     },
     {
       id: 'social',
@@ -119,9 +159,10 @@ export default function LandingPage() {
       subtitle: 'Practice at your pace',
       icon: Users,
       iconBg: 'bg-[#EFF6FF] text-[#3B82F6]',
+      hasArrow: false,
       arrowColor: 'text-[#3B82F6]',
       to: '/exercises',
-      className: 'bottom-14 -left-4 sm:-left-14 lg:-left-16'
+      className: 'bottom-10 sm:bottom-12 -left-4 sm:-left-12 lg:-left-16'
     },
     {
       id: 'progress',
@@ -129,9 +170,10 @@ export default function LandingPage() {
       subtitle: 'See your growth over time',
       icon: BarChart3,
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
+      hasArrow: false,
       arrowColor: 'text-[#8B5CF6]',
       to: '/analytics',
-      className: 'top-10 -right-2 sm:-right-10 lg:-right-14'
+      className: 'top-12 -right-2 sm:-right-8 lg:-right-12'
     },
     {
       id: 'support',
@@ -139,9 +181,10 @@ export default function LandingPage() {
       subtitle: 'A safe space to talk',
       icon: Headphones,
       iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
+      hasArrow: true,
       arrowColor: 'text-[#8B5CF6]',
       to: '/support',
-      className: 'bottom-10 -right-2 sm:-right-8 lg:-right-12'
+      className: 'bottom-10 -right-2 sm:-right-6 lg:-right-10'
     }
   ];
 
@@ -292,12 +335,22 @@ export default function LandingPage() {
         <div className="absolute top-16 left-6 w-96 h-96 bg-[#EDE5FF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="absolute top-48 right-1/3 w-80 h-80 bg-[#E1F8F2]/60 rounded-full blur-3xl pointer-events-none -z-10" />
 
-        {/* Delicate Botanical Sprigs in Background */}
-        <div className="absolute top-12 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10">
-          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+        {/* Botanical Sprigs in Hero matching reference */}
+        {/* 1. Top Left Corner Arching Branch */}
+        <div className="absolute -top-4 sm:top-2 -left-4 sm:left-0 w-32 sm:w-48 h-56 sm:h-72 pointer-events-none select-none z-0 text-[#27B8B0] opacity-85 rotate-[15deg]">
+          <BotanicalSprig className="w-full h-full" />
         </div>
-        <div className="absolute top-4 right-[46%] w-24 h-40 opacity-60 hidden lg:block pointer-events-none -z-10 rotate-45">
-          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+        {/* 2. Center Tall Botanical Branch Rising Behind Photo Card */}
+        <div className="absolute top-6 right-[44%] lg:right-[43%] w-28 sm:w-36 h-64 sm:h-80 pointer-events-none select-none z-0 text-[#27B8B0] opacity-85 rotate-[8deg]">
+          <BotanicalSprig className="w-full h-full" />
+        </div>
+        {/* 3. Mid-Left Delicate Leaf Branch beside Buttons */}
+        <div className="absolute top-80 -left-6 sm:left-2 w-24 sm:w-32 h-44 sm:h-56 pointer-events-none select-none z-0 text-[#27B8B0] opacity-75 rotate-[-20deg]">
+          <BotanicalSprig className="w-full h-full" />
+        </div>
+        {/* 4. Top Right Corner Soft Leaf Branch */}
+        <div className="absolute top-2 right-2 sm:right-8 w-24 sm:w-32 h-44 pointer-events-none select-none z-0 text-[#27B8B0] opacity-60 rotate-45">
+          <BotanicalSprig className="w-full h-full" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -316,8 +369,25 @@ export default function LandingPage() {
             <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-black text-[#0F172A] tracking-tight leading-[1.08] sm:leading-[1.05]">
               Understand
               <br />
-              <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent inline-block py-0.5">
-                Manage
+              <span className="relative inline-block py-0.5">
+                <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent">
+                  Manage
+                </span>
+                {/* Hand-Drawn Soft Purple Brush Underline matching reference */}
+                <svg
+                  className="absolute -bottom-1 sm:-bottom-1.5 left-0 w-full h-3 sm:h-3.5 text-[#C084FC] pointer-events-none select-none"
+                  viewBox="0 0 200 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M3 8 C50 12 110 9 160 5 C175 4 190 5 197 6"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    opacity="0.85"
+                  />
+                </svg>
               </span>
               <br />
               <span className="text-[#0F172A]">Feel Better</span>
@@ -353,27 +423,27 @@ export default function LandingPage() {
               </a>
             </div>
 
-            {/* 4 Trust Indicators in a Horizontal Row (Clickable to scroll to Ethics section) */}
-            <div className="pt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-[#475569]">
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
+            {/* 4 Trust Indicators in a Clean Horizontal Row */}
+            <div className="pt-4 flex flex-wrap lg:flex-nowrap items-center gap-x-5 gap-y-2.5 text-xs text-[#475569]">
+              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap">
                 <span className="w-5 h-5 rounded-full bg-[#F3EEFF] text-[#7C5CFA] flex items-center justify-center shrink-0">
                   <Shield className="w-3 h-3" />
                 </span>
                 <span className="font-medium text-[#334155]">Private & Secure</span>
               </a>
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
+              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap">
                 <span className="w-5 h-5 rounded-full bg-[#FDF2F8] text-[#EC4899] flex items-center justify-center shrink-0">
                   <Heart className="w-3 h-3 fill-[#EC4899]" />
                 </span>
                 <span className="font-medium text-[#334155]">Supportive Guidance</span>
               </a>
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
+              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap">
                 <span className="w-5 h-5 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
                   <Users className="w-3 h-3" />
                 </span>
                 <span className="font-medium text-[#334155]">Self-Awareness</span>
               </a>
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
+              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap">
                 <span className="w-5 h-5 rounded-full bg-[#ECFDF5] text-[#10B981] flex items-center justify-center shrink-0">
                   <Leaf className="w-3 h-3" />
                 </span>
@@ -387,15 +457,17 @@ export default function LandingPage() {
             {/* Visual Container */}
             <div className="relative w-full max-w-[440px] sm:max-w-[480px] aspect-[4/3.8] sm:aspect-[4/3.6] flex items-center justify-center">
               
-              {/* Handwritten Script Note above photo: "Small Steps Brighter Days ♡" */}
-              <div className="absolute -top-7 sm:-top-9 left-[44%] sm:left-[47%] -translate-x-1/2 z-30 select-none pointer-events-none transform -rotate-2 text-center whitespace-nowrap">
-                <p className="font-serif italic text-base sm:text-lg font-extrabold bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent leading-tight drop-shadow-xs">
+              {/* Handwritten Script Note on top-right of photo: "Small Steps Brighter Days ♡" */}
+              <div className="absolute top-3.5 sm:top-5 right-6 sm:right-10 z-20 select-none pointer-events-none transform -rotate-1 text-center whitespace-nowrap">
+                <p className="font-serif italic text-base sm:text-lg font-bold bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent leading-tight drop-shadow-2xs">
                   Small Steps
                 </p>
-                <p className="font-serif italic text-base sm:text-lg font-extrabold bg-gradient-to-r from-[#7C3AED] via-[#9333EA] to-[#DB2777] bg-clip-text text-transparent leading-tight flex items-center justify-center gap-1.5 drop-shadow-xs">
-                  Brighter Days{' '}
-                  <Heart className="w-3.5 h-3.5 text-[#DB2777] inline fill-[#DB2777]" />
+                <p className="font-serif italic text-base sm:text-lg font-bold bg-gradient-to-r from-[#7C3AED] via-[#9333EA] to-[#DB2777] bg-clip-text text-transparent leading-tight drop-shadow-2xs">
+                  Brighter Days
                 </p>
+                <div className="flex justify-center mt-0.5">
+                  <Heart className="w-3.5 h-3.5 text-[#A855F7] stroke-[1.8] fill-none" />
+                </div>
               </div>
 
               {/* Main Lifestyle Photo (Relaxed woman in lavender sweater with natural greenery) */}
@@ -430,7 +502,9 @@ export default function LandingPage() {
                         {card.subtitle}
                       </div>
                     </div>
-                    <ChevronRight className={`w-3.5 h-3.5 ${card.arrowColor} group-hover:translate-x-0.5 transition-transform shrink-0`} />
+                    {card.hasArrow && (
+                      <ChevronRight className={`w-3.5 h-3.5 ${card.arrowColor} group-hover:translate-x-0.5 transition-transform shrink-0`} />
+                    )}
                   </Link>
                 );
               })}
@@ -492,13 +566,30 @@ export default function LandingPage() {
       {/* =========================================================================
           HOW IT WORKS SECTION — "A Simple and Supportive Journey"
           ========================================================================= */}
-      <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F4F1FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
-        {/* Subtle Botanical Leaf in Bottom-Left Corner */}
-        <div className="absolute -bottom-8 left-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 rotate-12">
-          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+      <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F4F1FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative overflow-hidden">
+        {/* Subtle Botanical Leaf in Bottom-Left and Bottom-Right Corners */}
+        <div className="absolute -bottom-6 left-0 sm:left-4 w-32 sm:w-44 h-52 sm:h-64 pointer-events-none select-none z-0 text-[#27B8B0] opacity-85 rotate-12">
+          <BotanicalSprig className="w-full h-full" />
         </div>
-        <div className="absolute -bottom-8 right-2 w-28 h-44 opacity-75 hidden sm:block pointer-events-none -z-10 -rotate-12 scale-x-[-1]">
-          <BotanicalSprig className="w-full h-full text-[#27B8B0]" />
+        <div className="absolute -bottom-6 right-0 sm:right-4 w-32 sm:w-44 h-52 sm:h-64 pointer-events-none select-none z-0 text-[#27B8B0] opacity-85 -rotate-12 scale-x-[-1]">
+          <BotanicalSprig className="w-full h-full" />
+        </div>
+
+        {/* Delicate Dotted Curve Connecting Journey */}
+        <div className="w-full max-w-3xl mx-auto mb-6 flex items-center justify-center pointer-events-none select-none opacity-60">
+          <svg viewBox="0 0 700 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-6">
+            <path
+              d="M10 14 C120 4 230 20 350 12 C470 4 580 20 690 12"
+              stroke="#A855F7"
+              strokeWidth="1.5"
+              strokeDasharray="4 6"
+              strokeLinecap="round"
+              opacity="0.4"
+            />
+            <circle cx="175" cy="11" r="3" fill="#A855F7" opacity="0.6" />
+            <circle cx="350" cy="12" r="3.5" fill="#14B8A6" opacity="0.7" />
+            <circle cx="525" cy="11" r="3" fill="#A855F7" opacity="0.6" />
+          </svg>
         </div>
 
         {/* Section Heading matching reference */}

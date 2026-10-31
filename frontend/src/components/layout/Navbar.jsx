@@ -90,8 +90,8 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-40 bg-gradient-to-r from-[#F6F1FE]/95 via-[#FAF8FE]/95 to-[#EBF8F4]/95 backdrop-blur-md border-b-2 border-[#D1C0F4] shadow-[0_4px_20px_rgba(124,92,250,0.08)] transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+      <nav className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#ECEBF5] shadow-xs transition-all">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between">
           {/* Brand Logo with Botanical / Lotus Emblem */}
           <Logo size="md" to="/" />
 
