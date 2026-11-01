@@ -373,21 +373,6 @@ export default function LandingPage() {
             {/* Visual Container */}
             <div className="relative w-full max-w-[440px] sm:max-w-[480px] aspect-[4/3.8] sm:aspect-[4/3.6] flex items-center justify-center">
               
-              {/* Handwritten Script Note on top-right of photo: "Small Steps Brighter Days ♡" */}
-              <div className="absolute top-2 sm:top-3.5 right-6 sm:right-10 z-30 select-none pointer-events-none transform -rotate-1 text-center whitespace-nowrap">
-                {/* Soft ambient light halo to guarantee 100% crystal-clear legibility over photo foliage */}
-                <div className="absolute -inset-2.5 bg-white/75 rounded-2xl blur-sm -z-10 pointer-events-none" />
-                <p className="font-serif italic text-base sm:text-lg font-extrabold text-[#7C3AED] leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,1)]">
-                  Small Steps
-                </p>
-                <p className="font-serif italic text-base sm:text-lg font-extrabold text-[#9333EA] leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,1)]">
-                  Brighter Days
-                </p>
-                <div className="flex justify-center mt-0.5">
-                  <Heart className="w-4 h-4 text-[#A855F7] stroke-[2.2] fill-[#F5EDFF] drop-shadow-[0_1px_3px_rgba(255,255,255,1)]" />
-                </div>
-              </div>
-
               {/* Main Lifestyle Photo (Relaxed woman in lavender sweater with natural greenery) */}
               <div className="w-[84%] sm:w-[82%] h-[92%] rounded-[36px] overflow-hidden relative shadow-xl shadow-purple-900/8 border-4 border-white bg-slate-100">
                 <img
@@ -395,6 +380,21 @@ export default function LandingPage() {
                   alt="Relaxed woman in cozy lavender sweater enjoying peaceful mindfulness with indoor plants"
                   className="w-full h-full object-cover object-center filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
                 />
+
+                {/* Handwritten Script Note securely placed INSIDE the top-right of photo frame */}
+                <div className="absolute top-3.5 sm:top-4 right-4 sm:right-6 z-20 select-none pointer-events-none transform -rotate-1 text-center whitespace-nowrap">
+                  {/* Soft ambient light halo to guarantee 100% crystal-clear legibility over photo foliage */}
+                  <div className="absolute -inset-2.5 bg-white/75 rounded-2xl blur-sm -z-10 pointer-events-none" />
+                  <p className="font-serif italic text-base sm:text-lg font-extrabold text-[#7C3AED] leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,1)]">
+                    Small Steps
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg font-extrabold text-[#9333EA] leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,1)]">
+                    Brighter Days
+                  </p>
+                  <div className="flex justify-center mt-0.5">
+                    <Heart className="w-4 h-4 text-[#A855F7] stroke-[2.2] fill-[#F5EDFF] drop-shadow-[0_1px_3px_rgba(255,255,255,1)]" />
+                  </div>
+                </div>
 
                 {/* Gentle bottom-up gradient wash for warmth */}
                 <div className="absolute inset-0 bg-gradient-to-t from-purple-950/20 via-transparent to-transparent pointer-events-none" />
