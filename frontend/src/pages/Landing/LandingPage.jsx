@@ -381,18 +381,18 @@ export default function LandingPage() {
                   className="w-full h-full object-cover object-center filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
                 />
 
-                {/* Handwritten Script Note securely placed INSIDE the top-right of photo frame */}
-                <div className="absolute top-3.5 sm:top-4 right-4 sm:right-6 z-20 select-none pointer-events-none transform -rotate-1 text-center whitespace-nowrap">
-                  {/* Soft ambient light halo to guarantee 100% crystal-clear legibility over photo foliage */}
-                  <div className="absolute -inset-2.5 bg-white/75 rounded-2xl blur-sm -z-10 pointer-events-none" />
-                  <p className="font-serif italic text-base sm:text-lg font-extrabold text-[#7C3AED] leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,1)]">
-                    Small Steps
+                {/* Decorative Text Overlay: "Small Steps, Brighter Days" with outlined heart */}
+                <div className="absolute top-3.5 sm:top-4 right-4 sm:right-6 z-20 select-none pointer-events-none text-center whitespace-nowrap">
+                  {/* Subtle soft backdrop glow for optimal legibility over foliage */}
+                  <div className="absolute -inset-2.5 bg-white/70 rounded-2xl blur-sm -z-10 pointer-events-none" />
+                  <p className="font-serif-elegant text-lg sm:text-xl lg:text-[22px] font-semibold text-[#8B5CF6] leading-[1.18] tracking-normal drop-shadow-[0_0_8px_rgba(139,92,246,0.35)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
+                    Small Steps,
                   </p>
-                  <p className="font-serif italic text-base sm:text-lg font-extrabold text-[#9333EA] leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,1)]">
+                  <p className="font-serif-elegant text-lg sm:text-xl lg:text-[22px] font-semibold text-[#8B5CF6] leading-[1.18] tracking-normal drop-shadow-[0_0_8px_rgba(139,92,246,0.35)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
                     Brighter Days
                   </p>
-                  <div className="flex justify-center mt-0.5">
-                    <Heart className="w-4 h-4 text-[#A855F7] stroke-[2.2] fill-[#F5EDFF] drop-shadow-[0_1px_3px_rgba(255,255,255,1)]" />
+                  <div className="flex justify-center mt-1">
+                    <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8B5CF6] stroke-[1.8] fill-none drop-shadow-[0_0_6px_rgba(139,92,246,0.35)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]" />
                   </div>
                 </div>
 
