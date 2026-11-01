@@ -28,7 +28,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
           {/* Brand Column */}
           <div className="md:col-span-2 space-y-4">
-            <Logo size="md" to="/" />
+            <Logo size="md" variant="full" to="/" />
             <p className="text-xs text-[#64718B] max-w-sm leading-relaxed">
               Empowering self-awareness and emotional equilibrium through non-invasive behavioral signal reflection, gentle grounding protocols, and private, client-side exploration.
             </p>

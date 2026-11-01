@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
+import Logo from '../../components/common/Logo';
 import heroWomanImg from '../../assets/hero-woman.jpg';
 import { useAuthDemo } from '../../hooks/useAuthDemo';
 
@@ -277,7 +278,7 @@ export default function LandingPage() {
               href="#how-it-works"
               className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-xs font-medium tracking-wide hover:bg-[#ECE4FE] transition-colors cursor-pointer"
             >
-              <Sun className="w-3.5 h-3.5 text-[#7C5CFA]" />
+              <Logo size="xs" variant="emblem" to={null} className="w-4 h-4 shrink-0" />
               <span>A calmer mind. A brighter you.</span>
             </a>
 
@@ -802,7 +803,10 @@ export default function LandingPage() {
           PRIVACY & ETHICS SECTION (#about)
           ========================================================================= */}
       <section id="about" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 flex flex-col items-center">
+          <div className="mb-5">
+            <Logo size="md" variant="full" to={null} />
+          </div>
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F3EEFF] px-3.5 py-1 rounded-full border border-[#E9DEFF]">
             RESPONSIBLE AI
           </span>

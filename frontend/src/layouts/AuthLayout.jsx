@@ -29,10 +29,7 @@ export default function AuthLayout() {
         <div className="w-full max-w-md bg-white rounded-3xl border border-indigo-50 shadow-xl shadow-indigo-900/5 p-6 sm:p-8">
           {/* Logo Header */}
           <div className="text-center mb-6 flex flex-col items-center justify-center">
-            <Logo size="lg" to="/" />
-            <p className="text-xs text-slate-500 mt-2">
-              Mindful Behavioral Signal Awareness
-            </p>
+            <Logo size="md" variant="full" to="/" />
           </div>
 
           <Outlet />
