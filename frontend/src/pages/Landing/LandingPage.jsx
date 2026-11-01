@@ -91,7 +91,7 @@ export default function LandingPage() {
       hasArrow: false,
       arrowColor: 'text-[#8B5CF6]',
       to: '/analytics',
-      className: 'top-12 -right-2 sm:-right-8 lg:-right-12'
+      className: 'top-24 sm:top-28 lg:top-32 -right-2 sm:-right-8 lg:-right-12'
     },
     {
       id: 'support',
@@ -102,7 +102,7 @@ export default function LandingPage() {
       hasArrow: true,
       arrowColor: 'text-[#8B5CF6]',
       to: '/support',
-      className: 'bottom-10 -right-2 sm:-right-6 lg:-right-10'
+      className: 'bottom-8 sm:bottom-10 -right-2 sm:-right-6 lg:-right-10'
     }
   ];
 
@@ -374,15 +374,17 @@ export default function LandingPage() {
             <div className="relative w-full max-w-[440px] sm:max-w-[480px] aspect-[4/3.8] sm:aspect-[4/3.6] flex items-center justify-center">
               
               {/* Handwritten Script Note on top-right of photo: "Small Steps Brighter Days ♡" */}
-              <div className="absolute top-3.5 sm:top-5 right-6 sm:right-10 z-20 select-none pointer-events-none transform -rotate-1 text-center whitespace-nowrap">
-                <p className="font-serif italic text-base sm:text-lg font-bold bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent leading-tight drop-shadow-2xs">
+              <div className="absolute top-2 sm:top-3.5 right-6 sm:right-10 z-30 select-none pointer-events-none transform -rotate-1 text-center whitespace-nowrap">
+                {/* Soft ambient light halo to guarantee 100% crystal-clear legibility over photo foliage */}
+                <div className="absolute -inset-2.5 bg-white/75 rounded-2xl blur-sm -z-10 pointer-events-none" />
+                <p className="font-serif italic text-base sm:text-lg font-extrabold text-[#7C3AED] leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,1)]">
                   Small Steps
                 </p>
-                <p className="font-serif italic text-base sm:text-lg font-bold bg-gradient-to-r from-[#7C3AED] via-[#9333EA] to-[#DB2777] bg-clip-text text-transparent leading-tight drop-shadow-2xs">
+                <p className="font-serif italic text-base sm:text-lg font-extrabold text-[#9333EA] leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,1)]">
                   Brighter Days
                 </p>
                 <div className="flex justify-center mt-0.5">
-                  <Heart className="w-3.5 h-3.5 text-[#A855F7] stroke-[1.8] fill-none" />
+                  <Heart className="w-4 h-4 text-[#A855F7] stroke-[2.2] fill-[#F5EDFF] drop-shadow-[0_1px_3px_rgba(255,255,255,1)]" />
                 </div>
               </div>
 
