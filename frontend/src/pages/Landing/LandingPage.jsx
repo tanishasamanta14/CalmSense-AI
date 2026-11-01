@@ -24,6 +24,9 @@ import {
   BarChart3,
   Cpu,
   ClipboardList,
+  LineChart,
+  BrainCircuit,
+  ClipboardCheck,
   ChevronRight,
   Sun,
   PhoneCall
@@ -40,80 +43,6 @@ import TestimonialsSection from '../../components/landing/TestimonialsSection';
 import FeedbackSection from '../../components/landing/FeedbackSection';
 import AICompanionSection from '../../components/landing/AICompanionSection';
 import FAQSection from '../../components/landing/FAQSection';
-
-// Botanical Leaf Branch SVG component for section corners
-function BotanicalSprig({ className = '' }) {
-  return (
-    <svg
-      viewBox="0 0 140 220"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`pointer-events-none select-none ${className}`}
-      aria-hidden="true"
-    >
-      <path
-        d="M25 210 C35 155 60 100 100 18"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        opacity="0.75"
-      />
-      <path
-        d="M36 175 C18 165 12 146 26 140 C42 134 48 158 36 175 Z"
-        fill="currentColor"
-        fillOpacity="0.2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M36 175 C29 161 22 152 20 146" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
-      <path
-        d="M48 145 C66 133 72 116 56 110 C40 106 36 126 48 145 Z"
-        fill="currentColor"
-        fillOpacity="0.2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M48 145 C54 133 59 124 58 117" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
-      <path
-        d="M60 115 C42 101 38 84 52 80 C66 76 70 96 60 115 Z"
-        fill="currentColor"
-        fillOpacity="0.2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M60 115 C51 103 46 94 46 88" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
-      <path
-        d="M74 85 C92 73 95 56 81 51 C67 48 65 67 74 85 Z"
-        fill="currentColor"
-        fillOpacity="0.2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M74 85 C81 73 86 64 84 58" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
-      <path
-        d="M84 56 C70 42 70 28 82 26 C94 25 94 42 84 56 Z"
-        fill="currentColor"
-        fillOpacity="0.2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M84 56 C79 44 76 35 77 30" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
-      <path
-        d="M100 18 C108 8 106 -1 96 2 C86 5 91 16 100 18 Z"
-        fill="currentColor"
-        fillOpacity="0.25"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export default function LandingPage() {
   const { isDemoAuthenticated } = useAuthDemo();
@@ -229,56 +158,56 @@ export default function LandingPage() {
     }
   ];
 
-  // 4 Connected Steps for "How It Works" matching design reference
+  // 4 Connected Steps for "How It Works" with professional icons & bold styling
   const howItWorksSteps = [
     {
       step: 1,
-      badgeBg: 'bg-[#F3E8FF] text-[#9333EA]',
-      iconBoxBg: 'bg-[#FAF5FF] border-[#E9DEFF] text-[#9333EA]',
+      stepPill: 'bg-[#F3E8FF] text-[#7C3AED] border-[#E9DEFF]',
+      iconBoxBg: 'bg-gradient-to-br from-[#F5EDFF] to-[#EADBFC] border border-[#D8B4FE] text-[#7C3AED]',
       cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FAF7FE] to-[#F5EDFD]',
       borderColor: 'border border-[#EADBFC] hover:border-[#C084FC]',
-      shadowColor: 'shadow-[0_4px_20px_rgba(147,51,234,0.05)] hover:shadow-[0_12px_28px_rgba(147,51,234,0.12)]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(147,51,234,0.06)] hover:shadow-[0_12px_28px_rgba(147,51,234,0.14)]',
       waveColor: 'from-[#C084FC]/25 to-transparent',
-      icon: ClipboardList,
+      icon: ClipboardCheck,
       title: 'Take an Assessment',
       description: 'Share your thoughts through text or voice (optional).',
       to: '/assessment'
     },
     {
       step: 2,
-      badgeBg: 'bg-[#CCFBF1] text-[#0D9488]',
-      iconBoxBg: 'bg-[#F0FDFA] border-[#99F6E4] text-[#0D9488]',
+      stepPill: 'bg-[#CCFBF1] text-[#0D9488] border-[#99F6E4]',
+      iconBoxBg: 'bg-gradient-to-br from-[#E6FAF2] to-[#CCFBF1] border border-[#5EEAD4] text-[#0D9488]',
       cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#F1FBF8] to-[#E6F8F2]',
       borderColor: 'border-2 border-[#2DD4BF] hover:border-[#14B8A6]',
       shadowColor: 'shadow-[0_6px_24px_rgba(45,212,191,0.14)] hover:shadow-[0_14px_30px_rgba(45,212,191,0.22)]',
       waveColor: 'from-[#2DD4BF]/30 to-transparent',
-      icon: Cpu,
+      icon: BrainCircuit,
       title: 'Get Insights',
       description: 'Our AI analyzes patterns to identify early signals.',
       to: '/assessment'
     },
     {
       step: 3,
-      badgeBg: 'bg-[#E0F2FE] text-[#0284C7]',
-      iconBoxBg: 'bg-[#F0F9FF] border-[#BAE6FD] text-[#0284C7]',
+      stepPill: 'bg-[#E0F2FE] text-[#0284C7] border-[#BAE6FD]',
+      iconBoxBg: 'bg-gradient-to-br from-[#EBF5FF] to-[#E0F2FE] border border-[#93C5FD] text-[#0284C7]',
       cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#F2F8FE] to-[#E7F2FD]',
       borderColor: 'border border-[#D4E4FC] hover:border-[#60A5FA]',
-      shadowColor: 'shadow-[0_4px_20px_rgba(2,132,199,0.05)] hover:shadow-[0_12px_28px_rgba(2,132,199,0.12)]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(2,132,199,0.06)] hover:shadow-[0_12px_28px_rgba(2,132,199,0.14)]',
       waveColor: 'from-[#38BDF8]/25 to-transparent',
-      icon: Heart,
+      icon: HeartHandshake,
       title: 'Receive Guidance',
       description: 'Get personalized suggestions, exercises and resources.',
       to: '/exercises'
     },
     {
       step: 4,
-      badgeBg: 'bg-[#FEF3C7] text-[#D97706]',
-      iconBoxBg: 'bg-[#FFFBEB] border-[#FDE68A] text-[#D97706]',
+      stepPill: 'bg-[#FEF3C7] text-[#D97706] border-[#FDE68A]',
+      iconBoxBg: 'bg-gradient-to-br from-[#FEF9EE] to-[#FEF3C7] border border-[#FCD34D] text-[#D97706]',
       cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FFFDF5] to-[#FEF4E2]',
       borderColor: 'border border-[#FDE5B5] hover:border-[#F59E0B]',
-      shadowColor: 'shadow-[0_4px_20px_rgba(217,119,6,0.05)] hover:shadow-[0_12px_28px_rgba(217,119,6,0.12)]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(217,119,6,0.06)] hover:shadow-[0_12px_28px_rgba(217,119,6,0.14)]',
       waveColor: 'from-[#FBBF24]/30 to-transparent',
-      icon: TrendingUp,
+      icon: LineChart,
       title: 'Track Your Progress',
       description: 'Monitor your well-being over time and celebrate growth.',
       to: '/analytics'
@@ -557,27 +486,19 @@ export default function LandingPage() {
         id="how-it-works"
         className="py-14 sm:py-18 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto bg-gradient-to-b from-[#F8F5FE] via-[#FCFAFF] to-[#F5F1FA] rounded-[36px] my-10 border border-[#EBDFF8] relative overflow-hidden shadow-xs"
       >
-        {/* Soft Organic Pastel Ambient Glows in Background */}
+        {/* Soft Organic Pastel Ambient Glows in Background (No Leaves) */}
         <div className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/60 via-[#F5EFFE]/30 to-transparent pointer-events-none -z-10" />
         <div className="absolute -bottom-12 -left-12 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6F9F5]/40 to-transparent pointer-events-none -z-10" />
 
-        {/* Subtle Botanical Leaf Illustrations in Top-Left and Bottom-Right Corners */}
-        <div className="absolute -top-2 left-1 sm:left-3 w-28 sm:w-36 h-44 sm:h-56 pointer-events-none select-none z-0 text-[#27B8B0] opacity-75 rotate-[12deg]">
-          <BotanicalSprig className="w-full h-full" />
-        </div>
-        <div className="absolute -bottom-2 right-1 sm:right-3 w-28 sm:w-36 h-44 sm:h-56 pointer-events-none select-none z-0 text-[#27B8B0] opacity-75 -rotate-[15deg] scale-x-[-1]">
-          <BotanicalSprig className="w-full h-full" />
-        </div>
-
-        {/* Section Heading matching reference */}
+        {/* Section Heading with High Contrast Bold Typography */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 relative z-10">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#6366F1] bg-[#ECEBFE] px-3.5 py-1 rounded-full border border-[#DEDCFC] shadow-2xs">
+          <span className="text-xs font-black uppercase tracking-widest text-[#5B50E8] bg-[#EDE9FE] px-4 py-1.5 rounded-full border border-[#DDD6FE] shadow-2xs">
             HOW IT WORKS
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-3.5 tracking-tight">
-            A Simple and <span className="bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#14B8A6] bg-clip-text text-transparent">Supportive</span> Journey
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#0A0F29] mt-3.5 tracking-tight leading-tight">
+            A Simple and <span className="bg-gradient-to-r from-[#7C3AED] via-[#6366F1] to-[#0D9488] bg-clip-text text-transparent">Supportive</span> Journey
           </h2>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-2.5 max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#334155] font-semibold mt-3 max-w-xl mx-auto leading-relaxed">
             From self-assessment to personalized guidance — designed to help you understand yourself better.
           </p>
         </div>
@@ -613,7 +534,7 @@ export default function LandingPage() {
                 className="group block h-full cursor-pointer"
               >
                 <div
-                  className={`h-full ${step.cardBg} rounded-[26px] p-6 sm:p-7 border ${step.borderColor} ${step.shadowColor} transition-all duration-300 ease-out flex flex-col justify-between hover:-translate-y-1 relative overflow-hidden min-h-[260px] sm:min-h-[280px]`}
+                  className={`h-full ${step.cardBg} rounded-[26px] p-6 sm:p-7 border ${step.borderColor} ${step.shadowColor} transition-all duration-300 ease-out flex flex-col justify-between hover:-translate-y-1 relative overflow-hidden min-h-[270px] sm:min-h-[290px]`}
                 >
                   {/* Decorative Soft Gradient Wave in bottom-right corner */}
                   <div
@@ -621,35 +542,35 @@ export default function LandingPage() {
                   />
 
                   <div className="relative z-10">
-                    {/* Top Row: Number Badge beside Icon Box */}
-                    <div className="flex items-center gap-3.5 mb-5">
-                      <span
-                        className={`w-6 h-6 rounded-full ${step.badgeBg} text-xs font-bold flex items-center justify-center shrink-0 shadow-2xs`}
-                      >
-                        {step.step}
-                      </span>
+                    {/* Top Row: Professional Icon Container with Step Badge */}
+                    <div className="flex items-center justify-between mb-5">
                       <div
-                        className={`w-12 h-12 rounded-2xl border ${step.iconBoxBg} flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-300`}
+                        className={`w-13 h-13 sm:w-14 sm:h-14 rounded-2xl border ${step.iconBoxBg} flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-300`}
                       >
-                        <StepIcon className="w-5 h-5" />
+                        <StepIcon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2.2} />
                       </div>
+                      <span
+                        className={`text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${step.stepPill} shadow-2xs`}
+                      >
+                        Step 0{step.step}
+                      </span>
                     </div>
 
-                    {/* Card Title */}
-                    <h3 className="text-base sm:text-[17px] font-bold text-[#0F172A] group-hover:text-[#6D44ED] transition-colors mb-2 leading-snug">
+                    {/* Bold High-Contrast Card Title */}
+                    <h3 className="text-lg sm:text-[19px] font-black text-[#0A0F29] group-hover:text-[#6D44ED] transition-colors mb-2 leading-snug tracking-tight">
                       {step.title}
                     </h3>
 
-                    {/* Card Description */}
-                    <p className="text-xs sm:text-[13px] text-[#64748B] leading-relaxed">
+                    {/* Bold High-Contrast Card Description */}
+                    <p className="text-sm text-[#334155] font-semibold leading-relaxed">
                       {step.description}
                     </p>
                   </div>
 
                   {/* Bottom Action Link */}
-                  <div className="pt-4 mt-auto relative z-10 flex items-center text-xs sm:text-[13px] font-semibold text-[#7C5CFA] group-hover:text-[#6D44ED] transition-colors">
+                  <div className="pt-5 mt-auto relative z-10 flex items-center text-sm font-black text-[#7C5CFA] group-hover:text-[#5B3EE8] transition-colors">
                     <span>Explore step</span>
-                    <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1.5 stroke-[2.5]" />
                   </div>
                 </div>
               </Link>
