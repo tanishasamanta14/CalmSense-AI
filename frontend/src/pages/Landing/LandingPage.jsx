@@ -106,18 +106,18 @@ export default function LandingPage() {
     }
   ];
 
-  // 4 Feature Row Cards immediately below hero with soft pastel gradients
+  // 4 Feature Row Cards immediately below hero with soft pastel gradients & bold styling
   const featureRowCards = [
     {
       title: 'Early Signal Analysis',
       description: 'Get insights from text, voice and behavioral patterns.',
       icon: Brain,
       cardBg: 'bg-gradient-to-br from-[#FFFFFF] via-[#FAF6FE] to-[#F2EAFD]',
-      borderColor: 'border-[#EADBFC] hover:border-[#C084FC]',
-      shadowColor: 'shadow-[0_4px_20px_rgba(124,92,250,0.06)] hover:shadow-[0_12px_28px_rgba(124,92,250,0.14)]',
-      iconBg: 'bg-gradient-to-br from-[#F5EEFF] to-[#E9DAFF] text-[#9333EA] border border-[#E9DEFF]',
+      borderColor: 'border border-[#D8B4FE] hover:border-[#9333EA]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(124,92,250,0.08)] hover:shadow-[0_12px_28px_rgba(124,92,250,0.16)]',
+      iconBg: 'bg-gradient-to-br from-[#F5EEFF] to-[#E9DAFF] text-[#9333EA] border border-[#D8B4FE]',
       arrowBg: 'bg-[#EFE5FD] text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white',
-      accentGlow: 'from-purple-200/30 to-transparent',
+      accentGlow: 'from-purple-200/40 to-transparent',
       to: '/assessment'
     },
     {
@@ -125,11 +125,11 @@ export default function LandingPage() {
       description: 'Receive tailored suggestions and coping tools.',
       icon: Heart,
       cardBg: 'bg-gradient-to-br from-[#FFFFFF] via-[#F2FBF8] to-[#E5F7F1]',
-      borderColor: 'border-[#CCEFE3] hover:border-[#2DD4BF]',
-      shadowColor: 'shadow-[0_4px_20px_rgba(13,148,136,0.06)] hover:shadow-[0_12px_28px_rgba(13,148,136,0.14)]',
-      iconBg: 'bg-gradient-to-br from-[#E6FAF2] to-[#CCF3E5] text-[#0D9488] border border-[#B8EED8]',
+      borderColor: 'border border-[#5EEAD4] hover:border-[#0D9488]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(13,148,136,0.08)] hover:shadow-[0_12px_28px_rgba(13,148,136,0.16)]',
+      iconBg: 'bg-gradient-to-br from-[#E6FAF2] to-[#CCF3E5] text-[#0D9488] border border-[#5EEAD4]',
       arrowBg: 'bg-[#DDF4EC] text-[#0D9488] group-hover:bg-[#0D9488] group-hover:text-white',
-      accentGlow: 'from-teal-200/30 to-transparent',
+      accentGlow: 'from-teal-200/40 to-transparent',
       to: '/exercises'
     },
     {
@@ -137,11 +137,11 @@ export default function LandingPage() {
       description: 'Monitor your well-being over time.',
       icon: BarChart3,
       cardBg: 'bg-gradient-to-br from-[#FFFFFF] via-[#F3F8FE] to-[#E7F0FD]',
-      borderColor: 'border-[#D4E4FC] hover:border-[#60A5FA]',
-      shadowColor: 'shadow-[0_4px_20px_rgba(37,99,235,0.06)] hover:shadow-[0_12px_28px_rgba(37,99,235,0.14)]',
-      iconBg: 'bg-gradient-to-br from-[#EBF3FF] to-[#D6E6FE] text-[#2563EB] border border-[#C6DCFD]',
+      borderColor: 'border border-[#93C5FD] hover:border-[#2563EB]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(37,99,235,0.08)] hover:shadow-[0_12px_28px_rgba(37,99,235,0.16)]',
+      iconBg: 'bg-gradient-to-br from-[#EBF3FF] to-[#D6E6FE] text-[#2563EB] border border-[#93C5FD]',
       arrowBg: 'bg-[#DEECFD] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white',
-      accentGlow: 'from-blue-200/30 to-transparent',
+      accentGlow: 'from-blue-200/40 to-transparent',
       to: '/analytics'
     },
     {
@@ -149,11 +149,11 @@ export default function LandingPage() {
       description: 'Practice mindfulness, breathing and grounding exercises.',
       icon: Leaf,
       cardBg: 'bg-gradient-to-br from-[#FFFFFF] via-[#FFFBF2] to-[#FEF3DC]',
-      borderColor: 'border-[#FDE5B5] hover:border-[#F59E0B]',
-      shadowColor: 'shadow-[0_4px_20px_rgba(217,119,6,0.06)] hover:shadow-[0_12px_28px_rgba(217,119,6,0.14)]',
-      iconBg: 'bg-gradient-to-br from-[#FEF4E2] to-[#FDE8C2] text-[#D97706] border border-[#FCDDA3]',
+      borderColor: 'border border-[#FCD34D] hover:border-[#D97706]',
+      shadowColor: 'shadow-[0_4px_20px_rgba(217,119,6,0.08)] hover:shadow-[0_12px_28px_rgba(217,119,6,0.16)]',
+      iconBg: 'bg-gradient-to-br from-[#FEF4E2] to-[#FDE8C2] text-[#D97706] border border-[#FCD34D]',
       arrowBg: 'bg-[#FDEED0] text-[#D97706] group-hover:bg-[#D97706] group-hover:text-white',
-      accentGlow: 'from-amber-200/30 to-transparent',
+      accentGlow: 'from-amber-200/40 to-transparent',
       to: '/exercises'
     }
   ];
@@ -450,15 +450,15 @@ export default function LandingPage() {
                     <div
                       className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${card.iconBg} flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-300 relative z-10`}
                     >
-                      <Icon className="w-5 h-5" />
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2.4} />
                     </div>
 
-                    {/* Content Block */}
+                    {/* Content Block with Bold Eye-Visible Typography */}
                     <div className="flex-1 min-w-0 pr-6 relative z-10">
-                      <h3 className="text-sm sm:text-[15px] font-bold text-[#0F172A] group-hover:text-[#6D44ED] transition-colors leading-snug mb-1">
+                      <h3 className="text-base sm:text-[17px] font-black text-[#0A0F29] group-hover:text-[#6D44ED] transition-colors leading-snug mb-1.5 tracking-tight">
                         {card.title}
                       </h3>
-                      <p className="text-xs text-[#64748B] leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-[#1E293B] font-bold leading-relaxed">
                         {card.description}
                       </p>
                     </div>
@@ -466,9 +466,9 @@ export default function LandingPage() {
                     {/* Bottom-Right Small Circular Arrow Button */}
                     <div className="absolute bottom-4 right-4 z-10">
                       <span
-                        className={`w-6 h-6 sm:w-6.5 sm:h-6.5 rounded-full ${card.arrowBg} flex items-center justify-center shadow-2xs group-hover:scale-110 transition-all duration-300`}
+                        className={`w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full ${card.arrowBg} flex items-center justify-center shadow-2xs group-hover:scale-110 transition-all duration-300`}
                       >
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-300" />
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300 stroke-[2.5]" />
                       </span>
                     </div>
                   </div>
