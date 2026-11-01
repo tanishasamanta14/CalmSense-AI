@@ -41,91 +41,6 @@ import FeedbackSection from '../../components/landing/FeedbackSection';
 import AICompanionSection from '../../components/landing/AICompanionSection';
 import FAQSection from '../../components/landing/FAQSection';
 
-// Botanical Leaf Branch SVG component matching design reference
-function BotanicalSprig({ className = '' }) {
-  return (
-    <svg
-      viewBox="0 0 140 220"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`pointer-events-none select-none ${className}`}
-      aria-hidden="true"
-    >
-      {/* Delicate Curved Stem */}
-      <path
-        d="M25 210 C35 155 60 100 100 18"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity="0.8"
-      />
-      {/* Leaf 1 (bottom left) */}
-      <path
-        d="M36 175 C18 165 12 146 26 140 C42 134 48 158 36 175 Z"
-        fill="currentColor"
-        fillOpacity="0.22"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path d="M36 175 C29 161 22 152 20 146" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-
-      {/* Leaf 2 (bottom right) */}
-      <path
-        d="M48 145 C66 133 72 116 56 110 C40 106 36 126 48 145 Z"
-        fill="currentColor"
-        fillOpacity="0.22"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path d="M48 145 C54 133 59 124 58 117" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-
-      {/* Leaf 3 (mid left) */}
-      <path
-        d="M60 115 C42 101 38 84 52 80 C66 76 70 96 60 115 Z"
-        fill="currentColor"
-        fillOpacity="0.22"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path d="M60 115 C51 103 46 94 46 88" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-
-      {/* Leaf 4 (mid right) */}
-      <path
-        d="M74 85 C92 73 95 56 81 51 C67 48 65 67 74 85 Z"
-        fill="currentColor"
-        fillOpacity="0.22"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path d="M74 85 C81 73 86 64 84 58" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-
-      {/* Leaf 5 (top left) */}
-      <path
-        d="M84 56 C70 42 70 28 82 26 C94 25 94 42 84 56 Z"
-        fill="currentColor"
-        fillOpacity="0.22"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path d="M84 56 C79 44 76 35 77 30" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-
-      {/* Leaf 6 (terminal tip) */}
-      <path
-        d="M100 18 C108 8 106 -1 96 2 C86 5 91 16 100 18 Z"
-        fill="currentColor"
-        fillOpacity="0.28"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 export default function LandingPage() {
   const { isDemoAuthenticated } = useAuthDemo();
 
@@ -334,24 +249,6 @@ export default function LandingPage() {
         <div className="absolute top-0 right-0 w-[58%] h-[95%] rounded-bl-[140px] bg-gradient-to-bl from-[#EFE8FF] via-[#F4F0FE] to-[#E3F8F2]/75 pointer-events-none -z-10" />
         <div className="absolute top-16 left-6 w-96 h-96 bg-[#EDE5FF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="absolute top-48 right-1/3 w-80 h-80 bg-[#E1F8F2]/60 rounded-full blur-3xl pointer-events-none -z-10" />
-
-        {/* Botanical Sprigs in Hero matching reference */}
-        {/* 1. Top Left Corner Arching Branch */}
-        <div className="absolute -top-4 sm:top-2 -left-4 sm:left-0 w-32 sm:w-48 h-56 sm:h-72 pointer-events-none select-none z-0 text-[#27B8B0] opacity-85 rotate-[15deg]">
-          <BotanicalSprig className="w-full h-full" />
-        </div>
-        {/* 2. Center Tall Botanical Branch Rising Behind Photo Card */}
-        <div className="absolute top-6 right-[44%] lg:right-[43%] w-28 sm:w-36 h-64 sm:h-80 pointer-events-none select-none z-0 text-[#27B8B0] opacity-85 rotate-[8deg]">
-          <BotanicalSprig className="w-full h-full" />
-        </div>
-        {/* 3. Mid-Left Delicate Leaf Branch beside Buttons */}
-        <div className="absolute top-80 -left-6 sm:left-2 w-24 sm:w-32 h-44 sm:h-56 pointer-events-none select-none z-0 text-[#27B8B0] opacity-75 rotate-[-20deg]">
-          <BotanicalSprig className="w-full h-full" />
-        </div>
-        {/* 4. Top Right Corner Soft Leaf Branch */}
-        <div className="absolute top-2 right-2 sm:right-8 w-24 sm:w-32 h-44 pointer-events-none select-none z-0 text-[#27B8B0] opacity-60 rotate-45">
-          <BotanicalSprig className="w-full h-full" />
-        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* ----------------- LEFT HERO COLUMN ----------------- */}
@@ -567,13 +464,6 @@ export default function LandingPage() {
           HOW IT WORKS SECTION — "A Simple and Supportive Journey"
           ========================================================================= */}
       <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F4F1FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative overflow-hidden">
-        {/* Subtle Botanical Leaf in Bottom-Left and Bottom-Right Corners */}
-        <div className="absolute -bottom-6 left-0 sm:left-4 w-32 sm:w-44 h-52 sm:h-64 pointer-events-none select-none z-0 text-[#27B8B0] opacity-85 rotate-12">
-          <BotanicalSprig className="w-full h-full" />
-        </div>
-        <div className="absolute -bottom-6 right-0 sm:right-4 w-32 sm:w-44 h-52 sm:h-64 pointer-events-none select-none z-0 text-[#27B8B0] opacity-85 -rotate-12 scale-x-[-1]">
-          <BotanicalSprig className="w-full h-full" />
-        </div>
 
         {/* Delicate Dotted Curve Connecting Journey */}
         <div className="w-full max-w-3xl mx-auto mb-6 flex items-center justify-center pointer-events-none select-none opacity-60">
