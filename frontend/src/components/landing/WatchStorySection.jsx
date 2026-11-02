@@ -22,18 +22,22 @@ import PhilosophyDetailModal from './PhilosophyDetailModal';
  * - "Watch Our Story" meditation video preview card with functional video modal player.
  *
  * Right Column:
- * - "Supportive Philosophy" section with three individually clickable, interactive cards:
- *   1. Gentle Signal Awareness -> Opens Signal Awareness modal (cognitive, physical, behavioral cues + interactive check-in)
- *   2. Immediate Somatic Interventions -> Opens Somatic Interventions modal (interactive box breathing pacer + 5-4-3-2-1 grounding)
- *   3. Private & Autonomous -> Opens Privacy & Data Ethics modal (verified client-side data protection + user sovereignty)
+ * - "Supportive Philosophy" section with three informational cards:
+ *   1. Gentle Signal Awareness -> Opens clean informational panel explaining early cognitive/physical/behavioral cue recognition
+ *   2. Immediate Somatic Interventions -> Opens clean informational panel explaining box breathing, 5-4-3-2-1 sensory grounding, and somatic re-centering
+ *   3. Private & Autonomous -> Opens clean informational panel explaining privacy-first design, client-side reflection, user control, and non-diagnostic framework
+ *
+ * Interaction Rule:
+ * - Clicking a card opens ONLY that card's corresponding informational modal.
+ * - Clicking another card opens ONLY that newly selected panel.
+ * - No timers, no pause controls, no carousels, and no functional exercise loops.
  */
 export default function WatchStorySection() {
   // Video Modal State
   const [videoModalOpen, setVideoModalOpen] = useState(false);
 
-  // Philosophy Detail Modal State
-  const [philosophyModalOpen, setPhilosophyModalOpen] = useState(false);
-  const [selectedPillarId, setSelectedPillarId] = useState('signal-awareness');
+  // Selected Philosophy Pillar (null when closed, or the active pillar object)
+  const [selectedPillar, setSelectedPillar] = useState(null);
 
   const handleOpenVideoModal = () => {
     setVideoModalOpen(true);
@@ -43,16 +47,15 @@ export default function WatchStorySection() {
     setVideoModalOpen(false);
   };
 
-  const handleOpenPillar = (pillarId) => {
-    setSelectedPillarId(pillarId);
-    setPhilosophyModalOpen(true);
+  const handleSelectPillar = (pillar) => {
+    setSelectedPillar(pillar);
   };
 
-  const handleClosePhilosophyModal = () => {
-    setPhilosophyModalOpen(false);
+  const handleClosePillarModal = () => {
+    setSelectedPillar(null);
   };
 
-  // Three philosophy pillars exactly matching the visual reference & enhanced with individual interactivity:
+  // Three philosophy pillars exactly matching the visual reference & informational requirements:
   const philosophyPillars = [
     {
       id: 'signal-awareness',
@@ -245,7 +248,7 @@ export default function WatchStorySection() {
         </div>
 
         {/* =========================================================================
-            RIGHT COLUMN — Supportive Philosophy & 3 Interactive Cards
+            RIGHT COLUMN — Supportive Philosophy & 3 Informational Cards
             ========================================================================= */}
         <div className="lg:col-span-6 space-y-4">
           {/* Small Mint Pill Label: "Supportive Philosophy" */}
@@ -269,11 +272,11 @@ export default function WatchStorySection() {
             </p>
           </div>
 
-          {/* Three Individually Clickable & Interactive Philosophy Cards */}
+          {/* Three Individually Clickable Informational Philosophy Cards */}
           <div className="space-y-3 sm:space-y-3.5 pt-1">
             {philosophyPillars.map((pillar) => {
               const PillarIcon = pillar.icon;
-              const isSelected = philosophyModalOpen && selectedPillarId === pillar.id;
+              const isSelected = selectedPillar && selectedPillar.id === pillar.id;
 
               return (
                 <div
@@ -282,12 +285,12 @@ export default function WatchStorySection() {
                   tabIndex={0}
                   aria-haspopup="dialog"
                   aria-expanded={isSelected}
-                  aria-label={`Open interactive guide for ${pillar.title}`}
-                  onClick={() => handleOpenPillar(pillar.id)}
+                  aria-label={`Open information panel for ${pillar.title}`}
+                  onClick={() => handleSelectPillar(pillar)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      handleOpenPillar(pillar.id);
+                      handleSelectPillar(pillar);
                     }
                   }}
                   className={`group rounded-2xl sm:rounded-[22px] p-4 sm:p-4.5 border transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-3.5 sm:gap-4 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
@@ -310,7 +313,7 @@ export default function WatchStorySection() {
                         {pillar.title}
                       </h4>
                       <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[10px] text-[#8B5CF6] font-semibold hidden sm:inline-block">
-                        • Click to explore
+                        • Click for details
                       </span>
                     </div>
                     <p className="text-xs text-[#64748B] leading-relaxed mt-0.5 font-normal">
@@ -321,7 +324,7 @@ export default function WatchStorySection() {
                   {/* Circular Arrow Button */}
                   <div
                     className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full ${pillar.arrowContainer} flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:scale-105 shadow-2xs`}
-                    title={`Explore ${pillar.title}`}
+                    title={`View details for ${pillar.title}`}
                   >
                     <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
                   </div>
@@ -350,11 +353,11 @@ export default function WatchStorySection() {
         title="Watch Our Story — CalmSense AI"
       />
 
-      {/* Accessible & Fully Functional Philosophy Detail Modal */}
+      {/* Clean, Focused Informational Modal — Displays ONLY the selected card's panel */}
       <PhilosophyDetailModal
-        isOpen={philosophyModalOpen}
-        onClose={handleClosePhilosophyModal}
-        initialPillarId={selectedPillarId}
+        isOpen={Boolean(selectedPillar)}
+        onClose={handleClosePillarModal}
+        pillar={selectedPillar}
       />
     </section>
   );
