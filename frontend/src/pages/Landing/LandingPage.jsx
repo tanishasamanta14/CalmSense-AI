@@ -44,6 +44,7 @@ import TestimonialsSection from '../../components/landing/TestimonialsSection';
 import FeedbackSection from '../../components/landing/FeedbackSection';
 import AICompanionSection from '../../components/landing/AICompanionSection';
 import FAQSection from '../../components/landing/FAQSection';
+import FeatureHighlightsSection from '../../components/landing/FeatureHighlightsSection';
 
 export default function LandingPage() {
   const { isDemoAuthenticated } = useAuthDemo();
@@ -340,33 +341,7 @@ export default function LandingPage() {
               </a>
             </div>
 
-            {/* 4 Trust Indicators in a Clean Horizontal Row */}
-            <div className="pt-4 flex flex-wrap lg:flex-nowrap items-center gap-x-5 gap-y-2.5 text-xs text-[#475569]">
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap">
-                <span className="w-5 h-5 rounded-full bg-[#F3EEFF] text-[#7C5CFA] flex items-center justify-center shrink-0">
-                  <Shield className="w-3 h-3" />
-                </span>
-                <span className="font-medium text-[#334155]">Private & Secure</span>
-              </a>
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap">
-                <span className="w-5 h-5 rounded-full bg-[#FDF2F8] text-[#EC4899] flex items-center justify-center shrink-0">
-                  <Heart className="w-3 h-3 fill-[#EC4899]" />
-                </span>
-                <span className="font-medium text-[#334155]">Supportive Guidance</span>
-              </a>
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap">
-                <span className="w-5 h-5 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
-                  <Users className="w-3 h-3" />
-                </span>
-                <span className="font-medium text-[#334155]">Self-Awareness</span>
-              </a>
-              <a href="#about" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap">
-                <span className="w-5 h-5 rounded-full bg-[#ECFDF5] text-[#10B981] flex items-center justify-center shrink-0">
-                  <Leaf className="w-3 h-3" />
-                </span>
-                <span className="font-medium text-[#334155]">Built for a Healthier You</span>
-              </a>
-            </div>
+
           </div>
 
           {/* ----------------- RIGHT HERO COLUMN (PHOTO + FLOATING CARDS) ----------------- */}
@@ -430,6 +405,9 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
+
+        {/* Feature Highlights Section (4 pastel pills with icons and botanical accents) */}
+        <FeatureHighlightsSection />
 
         {/* =========================================================================
             FEATURE ROW — 4 Equal Gradient Cards (Directly Below Hero, all clickable)
