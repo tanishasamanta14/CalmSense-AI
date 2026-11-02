@@ -13,24 +13,49 @@ import {
 } from 'lucide-react';
 import { storyData } from '../../data/landingData';
 import VideoPlayerModal from './VideoPlayerModal';
+import PhilosophyDetailModal from './PhilosophyDetailModal';
 
+/**
+ * WatchStorySection Component
+ *
+ * Left Column:
+ * - "Watch Our Story" meditation video preview card with functional video modal player.
+ *
+ * Right Column:
+ * - "Supportive Philosophy" section with three individually clickable, interactive cards:
+ *   1. Gentle Signal Awareness -> Opens Signal Awareness modal (cognitive, physical, behavioral cues + interactive check-in)
+ *   2. Immediate Somatic Interventions -> Opens Somatic Interventions modal (interactive box breathing pacer + 5-4-3-2-1 grounding)
+ *   3. Private & Autonomous -> Opens Privacy & Data Ethics modal (verified client-side data protection + user sovereignty)
+ */
 export default function WatchStorySection() {
-  const [modalOpen, setModalOpen] = useState(false);
+  // Video Modal State
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
 
-  const handleOpenModal = () => {
-    setModalOpen(true);
+  // Philosophy Detail Modal State
+  const [philosophyModalOpen, setPhilosophyModalOpen] = useState(false);
+  const [selectedPillarId, setSelectedPillarId] = useState('signal-awareness');
+
+  const handleOpenVideoModal = () => {
+    setVideoModalOpen(true);
   };
 
-  const handleCloseModal = () => {
-    setModalOpen(false);
+  const handleCloseVideoModal = () => {
+    setVideoModalOpen(false);
   };
 
-  // Three philosophy pillars exactly matching the visual reference:
-  // 1. Purple Brain icon
-  // 2. Mint Wind icon
-  // 3. Pink ShieldCheck icon
+  const handleOpenPillar = (pillarId) => {
+    setSelectedPillarId(pillarId);
+    setPhilosophyModalOpen(true);
+  };
+
+  const handleClosePhilosophyModal = () => {
+    setPhilosophyModalOpen(false);
+  };
+
+  // Three philosophy pillars exactly matching the visual reference & enhanced with individual interactivity:
   const philosophyPillars = [
     {
+      id: 'signal-awareness',
       title: 'Gentle Signal Awareness',
       description:
         'Learning to recognize physical and cognitive cues before tension turns into chronic overwhelm.',
@@ -38,8 +63,13 @@ export default function WatchStorySection() {
       iconContainer: 'bg-[#F5EDFF] text-[#8B5CF6]',
       arrowContainer:
         'bg-[#F5EDFF] text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white',
+      hoverStyles:
+        'hover:border-[#C4B5FD] hover:bg-gradient-to-r hover:from-white hover:via-[#FAF7FF] hover:to-white hover:shadow-[0_8px_25px_rgba(139,92,246,0.12)]',
+      activeStyles:
+        'ring-2 ring-[#8B5CF6]/50 border-[#C4B5FD] bg-gradient-to-r from-white via-[#FAF7FF] to-white shadow-[0_8px_25px_rgba(139,92,246,0.14)]',
     },
     {
+      id: 'somatic-interventions',
       title: 'Immediate Somatic Interventions',
       description:
         'Interactive, evidence-inspired box breathing and 5–4–3–2–1 sensory anchoring to restore equilibrium.',
@@ -47,8 +77,13 @@ export default function WatchStorySection() {
       iconContainer: 'bg-[#E6F9F3] text-[#10B981]',
       arrowContainer:
         'bg-[#E6F9F3] text-[#10B981] group-hover:bg-[#10B981] group-hover:text-white',
+      hoverStyles:
+        'hover:border-[#6EE7B7] hover:bg-gradient-to-r hover:from-white hover:via-[#F0FDF8] hover:to-white hover:shadow-[0_8px_25px_rgba(16,185,129,0.12)]',
+      activeStyles:
+        'ring-2 ring-[#10B981]/50 border-[#6EE7B7] bg-gradient-to-r from-white via-[#F0FDF8] to-white shadow-[0_8px_25px_rgba(16,185,129,0.14)]',
     },
     {
+      id: 'private-autonomous',
       title: 'Private & Autonomous',
       description:
         'Zero data monetization. Client-side prosody exploration that respects your personal boundaries.',
@@ -56,6 +91,10 @@ export default function WatchStorySection() {
       iconContainer: 'bg-[#FFF0F3] text-[#F43F5E]',
       arrowContainer:
         'bg-[#FFF0F3] text-[#F43F5E] group-hover:bg-[#F43F5E] group-hover:text-white',
+      hoverStyles:
+        'hover:border-[#FDA4AF] hover:bg-gradient-to-r hover:from-white hover:via-[#FFF5F7] hover:to-white hover:shadow-[0_8px_25px_rgba(244,63,94,0.12)]',
+      activeStyles:
+        'ring-2 ring-[#F43F5E]/50 border-[#FDA4AF] bg-gradient-to-r from-white via-[#FFF5F7] to-white shadow-[0_8px_25px_rgba(244,63,94,0.14)]',
     },
   ];
 
@@ -141,7 +180,7 @@ export default function WatchStorySection() {
 
           {/* Rounded Meditation Video Preview Card */}
           <div
-            onClick={handleOpenModal}
+            onClick={handleOpenVideoModal}
             className="relative rounded-[24px] sm:rounded-[28px] overflow-hidden bg-slate-900 border border-white/60 shadow-[0_15px_40px_rgba(124,92,250,0.18)] group aspect-[16/9.6] max-w-xl mt-4 cursor-pointer select-none transition-transform duration-300 hover:scale-[1.01]"
           >
             {/* Sunset Mountain Meditation Image */}
@@ -165,7 +204,7 @@ export default function WatchStorySection() {
             {/* Circular Purple Play Button with Subtle Glow */}
             <button
               type="button"
-              onClick={handleOpenModal}
+              onClick={handleOpenVideoModal}
               className="absolute inset-0 m-auto w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center p-2.5 transition-transform duration-300 group-hover:scale-105 active:scale-95 cursor-pointer z-20"
               aria-label="Play CalmSense AI Story Video"
             >
@@ -206,7 +245,7 @@ export default function WatchStorySection() {
         </div>
 
         {/* =========================================================================
-            RIGHT COLUMN — Supportive Philosophy & 3 Cards
+            RIGHT COLUMN — Supportive Philosophy & 3 Interactive Cards
             ========================================================================= */}
         <div className="lg:col-span-6 space-y-4">
           {/* Small Mint Pill Label: "Supportive Philosophy" */}
@@ -230,14 +269,32 @@ export default function WatchStorySection() {
             </p>
           </div>
 
-          {/* Three Philosophy Cards */}
+          {/* Three Individually Clickable & Interactive Philosophy Cards */}
           <div className="space-y-3 sm:space-y-3.5 pt-1">
-            {philosophyPillars.map((pillar, idx) => {
+            {philosophyPillars.map((pillar) => {
               const PillarIcon = pillar.icon;
+              const isSelected = philosophyModalOpen && selectedPillarId === pillar.id;
+
               return (
                 <div
-                  key={idx}
-                  className="group bg-white rounded-2xl sm:rounded-[22px] p-4 sm:p-4.5 border border-[#ECECF3] shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-3.5 sm:gap-4 cursor-default"
+                  key={pillar.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-haspopup="dialog"
+                  aria-expanded={isSelected}
+                  aria-label={`Open interactive guide for ${pillar.title}`}
+                  onClick={() => handleOpenPillar(pillar.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleOpenPillar(pillar.id);
+                    }
+                  }}
+                  className={`group rounded-2xl sm:rounded-[22px] p-4 sm:p-4.5 border transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-3.5 sm:gap-4 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
+                    isSelected
+                      ? pillar.activeStyles
+                      : `bg-white border-[#ECECF3] shadow-[0_2px_12px_rgba(15,23,42,0.03)] ${pillar.hoverStyles}`
+                  }`}
                 >
                   {/* Pastel Icon Container */}
                   <div
@@ -248,9 +305,14 @@ export default function WatchStorySection() {
 
                   {/* Title & Description */}
                   <div className="flex-1 min-w-0 pr-1">
-                    <h4 className="text-sm sm:text-[15px] font-bold text-[#0F172A] group-hover:text-[#7C3AED] transition-colors tracking-tight">
-                      {pillar.title}
-                    </h4>
+                    <div className="flex items-center gap-2">
+                      <h4 className="text-sm sm:text-[15px] font-bold text-[#0F172A] group-hover:text-[#7C3AED] transition-colors tracking-tight">
+                        {pillar.title}
+                      </h4>
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[10px] text-[#8B5CF6] font-semibold hidden sm:inline-block">
+                        • Click to explore
+                      </span>
+                    </div>
                     <p className="text-xs text-[#64748B] leading-relaxed mt-0.5 font-normal">
                       {pillar.description}
                     </p>
@@ -258,7 +320,8 @@ export default function WatchStorySection() {
 
                   {/* Circular Arrow Button */}
                   <div
-                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full ${pillar.arrowContainer} flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-0.5`}
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full ${pillar.arrowContainer} flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:scale-105 shadow-2xs`}
+                    title={`Explore ${pillar.title}`}
                   >
                     <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
                   </div>
@@ -279,12 +342,19 @@ export default function WatchStorySection() {
 
       {/* Accessible & Fully Functional Video Player Modal */}
       <VideoPlayerModal
-        isOpen={modalOpen}
-        onClose={handleCloseModal}
+        isOpen={videoModalOpen}
+        onClose={handleCloseVideoModal}
         videoSrc={storyData.videoUrl || '/videos/calmsense-story.mp4'}
         videoWebmSrc={storyData.videoWebmUrl || '/videos/calmsense-story.webm'}
         poster={storyData.thumbnailUrl}
         title="Watch Our Story — CalmSense AI"
+      />
+
+      {/* Accessible & Fully Functional Philosophy Detail Modal */}
+      <PhilosophyDetailModal
+        isOpen={philosophyModalOpen}
+        onClose={handleClosePhilosophyModal}
+        initialPillarId={selectedPillarId}
       />
     </section>
   );
