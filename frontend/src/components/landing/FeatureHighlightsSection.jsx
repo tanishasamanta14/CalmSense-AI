@@ -1,61 +1,126 @@
-import React from 'react';
-import { ShieldCheck, HeartPulse, UsersRound, Leaf } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { ShieldCheck, HeartPulse, Heart, UsersRound, Brain, Leaf, X } from 'lucide-react';
 
 /**
  * FeatureHighlightsSection Component
  *
- * Recreates the four elegant, horizontally aligned pastel feature pills:
+ * Four elegant, horizontally aligned pastel feature highlight pills:
  * 1. Private & Secure (Purple/Lavender)
  * 2. Supportive Guidance (Soft Pink)
  * 3. Self-Awareness (Light Blue)
  * 4. Built for a Healthier You (Mint Green)
  *
- * Layout:
- * - Desktop: 1 horizontal row (4 columns)
- * - Tablet: Clean 2x2 grid
- * - Mobile: Stacked vertically
- *
- * Informational only (no navigation links, subtle smooth hover lift).
+ * Interactive Modal/Popup:
+ * Clicking any pill opens a beautifully designed centered modal with
+ * feature explanation, matching pastel gradient icon container, decorative gradient accent,
+ * close button, and "Got it" button.
  */
 export default function FeatureHighlightsSection() {
+  const [selectedFeature, setSelectedFeature] = useState(null);
+
   const highlights = [
     {
+      id: 'private-secure',
       title: 'Private & Secure',
       icon: ShieldCheck,
+      modalIcon: ShieldCheck,
       pillBg: 'bg-gradient-to-r from-[#FAF7FF] via-[#F6F0FE] to-[#F1E8FD]',
-      borderColor: 'border-[#E4D7FA] hover:border-[#A855F7]/60',
+      borderColor: 'border-[#E4D7FA] hover:border-[#A855F7]/60 focus-visible:border-[#A855F7]',
       shadowColor: 'shadow-[0_4px_20px_rgba(147,51,234,0.06)] hover:shadow-[0_8px_25px_rgba(147,51,234,0.14)]',
       iconContainer: 'bg-gradient-to-br from-[#EDE4FF] to-[#DDC9FA] border border-[#D5BFF9] text-[#7C3AED]',
       accentGlow: 'from-purple-200/35 to-transparent',
+      // Modal Content
+      modalTitle: 'Your Privacy Comes First',
+      modalDescription:
+        'Your personal reflections and wellness journey deserve a safe space. CalmSense AI is designed with privacy-focused practices to help protect your personal information.',
+      badgeBg: 'bg-[#F3EEFF] text-[#7C3AED] border-[#E9DEFF]',
+      gradientAccent: 'from-[#7C3AED] to-[#A855F7]',
+      buttonGradient: 'from-[#7C3AED] via-[#8B5CF6] to-[#6366F1]',
+      modalGlow: 'from-purple-200/40 via-purple-100/20 to-transparent',
     },
     {
+      id: 'supportive-guidance',
       title: 'Supportive Guidance',
       icon: HeartPulse,
+      modalIcon: Heart,
       pillBg: 'bg-gradient-to-r from-[#FFF5F8] via-[#FDF2F7] to-[#FBE7F2]',
-      borderColor: 'border-[#FBCFE8] hover:border-[#EC4899]/60',
+      borderColor: 'border-[#FBCFE8] hover:border-[#EC4899]/60 focus-visible:border-[#EC4899]',
       shadowColor: 'shadow-[0_4px_20px_rgba(236,72,153,0.06)] hover:shadow-[0_8px_25px_rgba(236,72,153,0.14)]',
       iconContainer: 'bg-gradient-to-br from-[#FCE7F3] to-[#FBCFE8] border border-[#F9A8D4] text-[#DB2777]',
       accentGlow: 'from-pink-200/35 to-transparent',
+      // Modal Content
+      modalTitle: 'Support That Understands You',
+      modalDescription:
+        'Receive gentle, personalized coping suggestions, mindfulness exercises, and supportive guidance based on your self-reflection.',
+      badgeBg: 'bg-[#FDF2F8] text-[#DB2777] border-[#FCE7F3]',
+      gradientAccent: 'from-[#DB2777] to-[#F472B6]',
+      buttonGradient: 'from-[#DB2777] via-[#EC4899] to-[#F43F5E]',
+      modalGlow: 'from-pink-200/40 via-pink-100/20 to-transparent',
     },
     {
+      id: 'self-awareness',
       title: 'Self-Awareness',
       icon: UsersRound,
+      modalIcon: Brain,
       pillBg: 'bg-gradient-to-r from-[#F0F7FF] via-[#EBF4FE] to-[#E2EFFF]',
-      borderColor: 'border-[#BAE6FD] hover:border-[#3B82F6]/60',
+      borderColor: 'border-[#BAE6FD] hover:border-[#3B82F6]/60 focus-visible:border-[#3B82F6]',
       shadowColor: 'shadow-[0_4px_20px_rgba(59,130,246,0.06)] hover:shadow-[0_8px_25px_rgba(59,130,246,0.14)]',
       iconContainer: 'bg-gradient-to-br from-[#E0F2FE] to-[#BAE6FD] border border-[#93C5FD] text-[#0284C7]',
       accentGlow: 'from-blue-200/35 to-transparent',
+      // Modal Content
+      modalTitle: 'Understand Yourself Better',
+      modalDescription:
+        'Explore patterns in your thoughts, feelings, and self-reported experiences to build greater awareness of your emotional well-being over time.',
+      badgeBg: 'bg-[#F0F9FF] text-[#0284C7] border-[#E0F2FE]',
+      gradientAccent: 'from-[#0284C7] to-[#38BDF8]',
+      buttonGradient: 'from-[#0284C7] via-[#0EA5E9] to-[#3B82F6]',
+      modalGlow: 'from-blue-200/40 via-sky-100/20 to-transparent',
     },
     {
+      id: 'healthier-you',
       title: 'Built for a Healthier You',
       icon: Leaf,
+      modalIcon: Leaf,
       pillBg: 'bg-gradient-to-r from-[#F0FDF8] via-[#E6F9F2] to-[#D5F7E9]',
-      borderColor: 'border-[#A7F3D0] hover:border-[#10B981]/60',
+      borderColor: 'border-[#A7F3D0] hover:border-[#10B981]/60 focus-visible:border-[#10B981]',
       shadowColor: 'shadow-[0_4px_20px_rgba(16,185,129,0.06)] hover:shadow-[0_8px_25px_rgba(16,185,129,0.14)]',
       iconContainer: 'bg-gradient-to-br from-[#D1FAE5] to-[#A7F3D0] border border-[#6EE7B7] text-[#059669]',
       accentGlow: 'from-teal-200/35 to-transparent',
+      // Modal Content
+      modalTitle: 'Small Steps Toward Better Well-being',
+      modalDescription:
+        'Build healthier daily habits through breathing exercises, grounding techniques, mindful reflection, and progress tracking at your own pace.',
+      badgeBg: 'bg-[#ECFDF5] text-[#059669] border-[#D1FAE5]',
+      gradientAccent: 'from-[#059669] to-[#34D399]',
+      buttonGradient: 'from-[#059669] via-[#10B981] to-[#14B8A6]',
+      modalGlow: 'from-teal-200/40 via-emerald-100/20 to-transparent',
     },
   ];
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedFeature(null);
+  }, []);
+
+  // Keyboard accessibility: Escape closes modal & locks background scroll
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        handleCloseModal();
+      }
+    };
+
+    if (selectedFeature) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedFeature, handleCloseModal]);
 
   return (
     <div
@@ -133,12 +198,24 @@ export default function FeatureHighlightsSection() {
 
       {/* 4 Feature Pills Grid: 1 Row Desktop, 2x2 Tablet, Stacked Mobile */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-4.5">
-        {highlights.map((item, index) => {
+        {highlights.map((item) => {
           const Icon = item.icon;
           return (
             <div
-              key={index}
-              className={`group relative flex items-center gap-3 sm:gap-3.5 xl:gap-4 px-4 py-3 sm:px-4.5 sm:py-3.5 rounded-full border ${item.borderColor} ${item.pillBg} ${item.shadowColor} backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 cursor-default select-none min-h-[58px] sm:min-h-[64px]`}
+              key={item.id}
+              role="button"
+              tabIndex={0}
+              aria-haspopup="dialog"
+              aria-expanded={selectedFeature?.id === item.id}
+              aria-label={`Learn more about ${item.title}`}
+              onClick={() => setSelectedFeature(item)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedFeature(item);
+                }
+              }}
+              className={`group relative flex items-center gap-3 sm:gap-3.5 xl:gap-4 px-4 py-3 sm:px-4.5 sm:py-3.5 rounded-full border ${item.borderColor} ${item.pillBg} ${item.shadowColor} backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 cursor-pointer select-none min-h-[58px] sm:min-h-[64px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2`}
             >
               {/* Soft interior hover glow */}
               <div
@@ -154,7 +231,7 @@ export default function FeatureHighlightsSection() {
 
               {/* Feature text: dark navy, medium-bold, vertically centered */}
               <div className="flex-1 min-w-0 relative z-10 pr-1">
-                <span className="text-[#0F172A] font-semibold text-xs sm:text-sm xl:text-[15px] tracking-tight leading-snug block truncate">
+                <span className="text-[#0F172A] font-semibold text-xs sm:text-sm xl:text-[15px] tracking-tight leading-snug block truncate group-hover:text-[#7C3AED] transition-colors">
                   {item.title}
                 </span>
               </div>
@@ -162,6 +239,99 @@ export default function FeatureHighlightsSection() {
           );
         })}
       </div>
+
+      {/* =========================================================================
+          DYNAMIC FEATURE EXPLANATION MODAL / POPUP
+          ========================================================================= */}
+      {selectedFeature && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="feature-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+        >
+          {/* Soft Blurred Backdrop */}
+          <div
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
+            onClick={handleCloseModal}
+            aria-hidden="true"
+          />
+
+          {/* Centered Modal Card */}
+          <div
+            className="relative z-10 w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(124,92,250,0.22)] border border-[#E9DEFF] overflow-hidden transform transition-all duration-300 animate-in fade-in zoom-in-95"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Subtle pastel ambient glow in modal top corner */}
+            <div
+              className={`absolute top-0 right-0 w-44 h-44 rounded-bl-full bg-gradient-to-bl ${selectedFeature.modalGlow} pointer-events-none -z-10`}
+            />
+
+            {/* Close Button in Top-Right Corner */}
+            <button
+              type="button"
+              onClick={handleCloseModal}
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100/90 transition-all cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-purple-400"
+              aria-label="Close dialog"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Modal Content Container */}
+            <div className="flex flex-col items-center text-center pt-2">
+              {/* Feature Badge Pill */}
+              <span
+                className={`inline-flex items-center text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full border mb-4 shadow-2xs ${selectedFeature.badgeBg}`}
+              >
+                {selectedFeature.title}
+              </span>
+
+              {/* Gentle Pastel Gradient Icon Container Matching Accent Color */}
+              <div
+                className={`w-16 h-16 sm:w-18 sm:h-18 rounded-2xl sm:rounded-3xl ${selectedFeature.iconContainer} flex items-center justify-center shadow-sm mb-4 transform transition-transform hover:scale-105`}
+              >
+                {(() => {
+                  const ModalIcon = selectedFeature.modalIcon;
+                  return (
+                    <ModalIcon
+                      className="w-8 h-8 sm:w-9 sm:h-9"
+                      strokeWidth={2.2}
+                    />
+                  );
+                })()}
+              </div>
+
+              {/* Feature Title */}
+              <h3
+                id="feature-modal-title"
+                className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight leading-snug mb-2.5"
+              >
+                {selectedFeature.modalTitle}
+              </h3>
+
+              {/* Decorative Gradient Accent Line */}
+              <div
+                className={`w-12 h-1 rounded-full bg-gradient-to-r ${selectedFeature.gradientAccent} mb-4`}
+              />
+
+              {/* Meaningful Feature Description */}
+              <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed font-normal mb-7 px-1">
+                {selectedFeature.modalDescription}
+              </p>
+
+              {/* "Got it" Button */}
+              <button
+                type="button"
+                onClick={handleCloseModal}
+                autoFocus
+                className={`w-full py-3 sm:py-3.5 px-6 rounded-full font-semibold text-sm sm:text-base text-white bg-gradient-to-r ${selectedFeature.buttonGradient} hover:opacity-95 shadow-md shadow-purple-500/20 hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2`}
+              >
+                Got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
