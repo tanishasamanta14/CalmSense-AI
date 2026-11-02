@@ -33,7 +33,7 @@ export const storyData = {
     {
       title: 'Private & Autonomous',
       description:
-        'Zero data monetization. Client-side personal exploration that respects your personal boundaries.',
+        'Zero data monetization. Client-side prosody exploration that respects your personal boundaries.',
     },
   ],
 };
