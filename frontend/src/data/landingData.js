@@ -17,8 +17,9 @@ export const storyData = {
   videoBadge: 'Mindful Overview',
   thumbnailUrl:
     'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80',
-  // Configurable video URL placeholder (e.g. YouTube, Vimeo, or local asset)
-  videoUrl: null, // When null or placeholder, renders a polished in-app preview modal
+  // Dedicated local video assets for CalmSense AI story
+  videoUrl: '/videos/calmsense-story.mp4',
+  videoWebmUrl: '/videos/calmsense-story.webm',
   pillars: [
     {
       title: 'Gentle Signal Awareness',
