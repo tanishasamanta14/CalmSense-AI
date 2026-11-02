@@ -15,8 +15,7 @@ export const storyData = {
     'Discover how CalmSense AI helps people understand their emotional patterns and build healthier everyday habits.',
   videoDuration: '2:45 min',
   videoBadge: 'Mindful Overview',
-  thumbnailUrl:
-    'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80',
+  thumbnailUrl: '/video-thumbnail.jpg',
   // Dedicated local video assets for CalmSense AI story
   videoUrl: '/videos/calmsense-story.mp4',
   videoWebmUrl: '/videos/calmsense-story.webm',
@@ -34,7 +33,7 @@ export const storyData = {
     {
       title: 'Private & Autonomous',
       description:
-        'Zero data monetization. Client-side prosody exploration that respects your personal boundaries.',
+        'Zero data monetization. Client-side personal exploration that respects your personal boundaries.',
     },
   ],
 };
