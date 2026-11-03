@@ -70,14 +70,14 @@ export const uniqueFeatures = [
   {
     id: 'privacy',
     title: 'Privacy First',
-    description: 'Responsible handling of personal information with strictly local-first sensor analysis.',
+    description: 'Responsible handling of personal information with a privacy-focused design.',
     badge: '100% Confidential',
     color: 'emerald',
   },
   {
     id: 'reallife',
     title: 'Built for Real Life',
-    description: 'Designed around everyday workplace transitions, social moments, and restful evenings.',
+    description: 'Designed around everyday workplace transitions, academic pressure, and personal well-being.',
     badge: 'Daily Resilience',
     color: 'amber',
   },
