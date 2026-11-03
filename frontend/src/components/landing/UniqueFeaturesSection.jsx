@@ -17,17 +17,14 @@ import { uniqueFeatures } from '../../data/landingData';
 /**
  * UniqueFeaturesSection Component
  *
- * Enhanced with strategic bold highlights for effortless readability and scanning:
- * - "OUR DISTINCTION" pill badge at top
- * - Heading: "What Makes CalmSense AI Unique?" with purple accent & two decorative burst ticks
- * - Centered description with key phrases highlighted in bold + purple rounded pill bar underline
- * - Delicate botanical leaf illustrations in the outer corners (lavender top-left, cyan right)
- * - Left: 6 feature cards in a 2x3 grid with bolded key terms in descriptions, pastel icon container,
- *   matching category badge, bold title, circular arrow button on bottom-right, and soft corner gradient flare.
- * - Right: "Holistic Balance Hub" dashboard with meditation lotus illustration,
- *   lotus emblem icon, 3 white status cards with bold micro-cues and solid progress bars,
- *   and lavender non-clinical disclaimer.
- * - Interactive: Clicking any feature card opens an informative, accessible detail modal.
+ * Polished typography refinement matching wellness reference design:
+ * - Clean, modern Plus Jakarta Sans typography
+ * - Semibold (font-weight: 600) deep navy/indigo (#171A35) for headings and titles (not harsh black)
+ * - Regular/medium (font-weight: 400-500) text-[#556987] for descriptions and secondary text
+ * - Vibrant purple gradient on "Unique?" with decorative accent burst
+ * - Consistent, unified sentence weights without distracting inline bold mixings
+ * - 6 feature cards in 2x3 grid + Holistic Balance Hub dashboard on the right
+ * - Interactive detail modal on card click
  */
 
 const featureConfigs = {
@@ -41,13 +38,6 @@ const featureConfigs = {
     arrowBg: 'bg-[#F5EDFF] text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#F5EDFF]',
     glowColor: 'bg-purple-200/40',
-    descriptionJsx: (
-      <>
-        Explore <strong className="font-semibold text-[#0F172A]">text, voice</strong> and optional{' '}
-        <strong className="font-semibold text-[#0F172A]">behavioral signals</strong> with{' '}
-        <strong className="font-semibold text-[#0F172A]">client-side privacy</strong>.
-      </>
-    ),
     modalDetails: {
       headline: 'Holistic Awareness Across Text, Voice, & Behavioral Cues',
       overview:
@@ -78,12 +68,6 @@ const featureConfigs = {
     arrowBg: 'bg-[#E6F9F3] text-[#0D9488] group-hover:bg-[#0D9488] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#E6F9F3]',
     glowColor: 'bg-teal-200/40',
-    descriptionJsx: (
-      <>
-        <strong className="font-semibold text-[#0F172A]">Supportive suggestions</strong> based on your{' '}
-        <strong className="font-semibold text-[#0F172A]">individual self-reflection</strong> and pacing.
-      </>
-    ),
     modalDetails: {
       headline: 'Support Tailored to Your Real Pacing and Reflections',
       overview:
@@ -114,12 +98,6 @@ const featureConfigs = {
     arrowBg: 'bg-[#E0F2FE] text-[#0284C7] group-hover:bg-[#0284C7] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#E0F2FE]',
     glowColor: 'bg-sky-200/40',
-    descriptionJsx: (
-      <>
-        <strong className="font-semibold text-[#0F172A]">Mindfulness, box breathing</strong>, and{' '}
-        <strong className="font-semibold text-[#0F172A]">somatic grounding</strong> routines built for immediate ease.
-      </>
-    ),
     modalDetails: {
       headline: 'Micro-Interventions Built for Immediate Daily Ease',
       overview:
@@ -150,12 +128,6 @@ const featureConfigs = {
     arrowBg: 'bg-[#FFF0F3] text-[#E11D48] group-hover:bg-[#E11D48] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#FFF0F3]',
     glowColor: 'bg-rose-200/40',
-    descriptionJsx: (
-      <>
-        A <strong className="font-semibold text-[#0F172A]">kind, non-judgmental environment</strong> to reflect openly{' '}
-        <strong className="font-semibold text-[#0F172A]">without stigma or pressure</strong>.
-      </>
-    ),
     modalDetails: {
       headline: 'A Kind, Non-Judgmental Sanctuary for Self-Reflection',
       overview:
@@ -186,12 +158,6 @@ const featureConfigs = {
     arrowBg: 'bg-[#ECFDF5] text-[#059669] group-hover:bg-[#059669] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#ECFDF5]',
     glowColor: 'bg-emerald-200/40',
-    descriptionJsx: (
-      <>
-        <strong className="font-semibold text-[#0F172A]">Responsible handling</strong> of personal information with a{' '}
-        <strong className="font-semibold text-[#0F172A]">privacy-focused design</strong>.
-      </>
-    ),
     modalDetails: {
       headline: 'Responsible Data Ethics & 100% Confidentiality',
       overview:
@@ -222,12 +188,6 @@ const featureConfigs = {
     arrowBg: 'bg-[#FEF3C7] text-[#D97706] group-hover:bg-[#D97706] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#FEF3C7]',
     glowColor: 'bg-amber-200/40',
-    descriptionJsx: (
-      <>
-        Designed around <strong className="font-semibold text-[#0F172A]">everyday workplace transitions</strong>,{' '}
-        <strong className="font-semibold text-[#0F172A]">academic pressure</strong>, and personal well-being.
-      </>
-    ),
     modalDetails: {
       headline: 'Designed Around Real-Life Transitions & Routines',
       overview:
@@ -286,7 +246,7 @@ export default function UniqueFeaturesSection() {
     <section
       id="unique"
       aria-label="What Makes CalmSense AI Unique"
-      className="relative scroll-mt-24 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden"
+      className="relative scroll-mt-24 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden font-sans"
     >
       {/* =========================================================================
           BACKGROUND DECORATIVE AMBIENT SHAPES & DELICATE BOTANICAL LEAF BRANCHES
@@ -304,6 +264,7 @@ export default function UniqueFeaturesSection() {
           viewBox="0 0 140 140"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
         >
           {/* Main Stem */}
           <path
@@ -368,6 +329,7 @@ export default function UniqueFeaturesSection() {
           viewBox="0 0 140 140"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
         >
           {/* Main Stem */}
           <path
@@ -412,32 +374,33 @@ export default function UniqueFeaturesSection() {
           ========================================================================= */}
       <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
         {/* Small "OUR DISTINCTION" Pill */}
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider border border-[#E9DEFF] shadow-2xs mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] text-[11px] font-semibold uppercase tracking-wider border border-[#E9DEFF] shadow-2xs mb-3">
           <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
           <span>OUR DISTINCTION</span>
         </div>
 
-        {/* Main Heading with Purple "Unique?" and Decorative Accent Burst */}
-        <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
+        {/* Main Heading with Deep Navy/Indigo (#171A35), Semibold (600), Vibrant Purple Gradient "Unique?" */}
+        <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-semibold text-[#171A35] tracking-tight leading-tight">
           What Makes CalmSense AI{' '}
-          <span className="relative inline-block text-[#7C3AED]">
+          <span className="relative inline-block bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#A855F7] bg-clip-text text-transparent">
             Unique?
             {/* Two decorative tilted purple accent tick marks in upper-right */}
             <svg
-              className="absolute -top-1.5 -right-4 w-4 h-4 text-[#7C3AED]"
+              className="absolute -top-1.5 -right-4 w-4 h-4"
               viewBox="0 0 16 16"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
             >
               <path
                 d="M3 11L6 3"
-                stroke="currentColor"
+                stroke="#8B5CF6"
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
               <path
                 d="M9 13L13 5"
-                stroke="currentColor"
+                stroke="#A855F7"
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
@@ -445,11 +408,9 @@ export default function UniqueFeaturesSection() {
           </span>
         </h2>
 
-        {/* Subtitle with Reader-Friendly Bold Highlights */}
-        <p className="text-xs sm:text-sm text-[#64748B] mt-2 max-w-xl mx-auto leading-relaxed font-normal">
-          A thoughtful, <strong className="font-semibold text-[#0F172A]">privacy-first</strong> approach to{' '}
-          <strong className="font-semibold text-[#0F172A]">emotional self-awareness</strong> and{' '}
-          <strong className="font-semibold text-[#0F172A]">well-being</strong>.
+        {/* Subtitle: Smooth, Balanced Regular Font Weight (400) without mixed bolding */}
+        <p className="text-xs sm:text-sm text-[#556987] mt-2 max-w-xl mx-auto leading-relaxed font-normal">
+          A thoughtful, privacy-first approach to emotional self-awareness and well-being.
         </p>
 
         {/* Centered Decorative Rounded Purple Underline Bar */}
@@ -482,7 +443,7 @@ export default function UniqueFeaturesSection() {
                     handleOpenFeature(feature);
                   }
                 }}
-                className={`bg-gradient-to-br ${config.cardGradient} rounded-[24px] sm:rounded-[26px] p-5 sm:p-5.5 border ${config.borderStyle} ${config.hoverBorder} shadow-[0_4px_20px_rgba(15,23,42,0.03)] hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group cursor-pointer select-none relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]`}
+                className={`bg-gradient-to-br ${config.cardGradient} rounded-[24px] sm:rounded-[26px] p-5 sm:p-5.5 border ${config.borderStyle} ${config.hoverBorder} shadow-[0_4px_20px_rgba(23,26,53,0.03)] hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group cursor-pointer select-none relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]`}
               >
                 {/* Soft Colored Corner Flare in Bottom-Right */}
                 <div
@@ -499,20 +460,20 @@ export default function UniqueFeaturesSection() {
                     </div>
 
                     <span
-                      className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border shadow-2xs ${config.badgeBg}`}
+                      className={`text-[10px] sm:text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full border shadow-2xs ${config.badgeBg}`}
                     >
                       {feature.badge}
                     </span>
                   </div>
 
-                  {/* Title */}
-                  <h3 className="text-[15px] sm:text-base font-bold text-[#0F172A] group-hover:text-[#7C3AED] transition-colors tracking-tight mb-1.5">
+                  {/* Title: Semibold (600), Deep Navy/Indigo (#171A35) */}
+                  <h3 className="text-[15px] sm:text-base font-semibold text-[#171A35] group-hover:text-[#7C3AED] transition-colors tracking-tight mb-1.5">
                     {feature.title}
                   </h3>
 
-                  {/* Description with Reader-Friendly Bold Highlights */}
-                  <p className="text-xs text-[#64748B] leading-relaxed font-normal">
-                    {config.descriptionJsx || feature.description}
+                  {/* Description: Smooth, Balanced Regular Font Weight (400) */}
+                  <p className="text-xs sm:text-[12.5px] text-[#556987] leading-relaxed font-normal">
+                    {feature.description}
                   </p>
                 </div>
 
@@ -545,6 +506,7 @@ export default function UniqueFeaturesSection() {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     className="w-6 h-6 text-white"
+                    aria-hidden="true"
                   >
                     {/* Stylized Lotus Emblem */}
                     <path
@@ -575,10 +537,10 @@ export default function UniqueFeaturesSection() {
                   </svg>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] tracking-tight leading-snug">
+                <h3 className="text-lg sm:text-xl font-semibold text-[#171A35] tracking-tight leading-snug">
                   Holistic Balance Hub
                 </h3>
-                <p className="text-xs text-[#64748B] font-medium mt-0.5">
+                <p className="text-xs text-[#556987] font-normal mt-0.5">
                   Personal Emotional Wellness Signal
                 </p>
               </div>
@@ -590,6 +552,7 @@ export default function UniqueFeaturesSection() {
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   className="w-full h-full"
+                  aria-hidden="true"
                 >
                   <defs>
                     <radialGradient id="auraGlow" cx="50%" cy="50%" r="50%">
@@ -683,17 +646,17 @@ export default function UniqueFeaturesSection() {
                     <Brain className="w-4.5 h-4.5" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate">
+                    <div className="text-xs sm:text-[13px] font-semibold text-[#171A35] truncate">
                       Cognitive Pace
                     </div>
-                    <div className="text-[11px] text-[#64748B] font-medium truncate mt-0.5">
-                      <strong className="font-semibold text-[#0F172A]">Gentle</strong> journal reflection
+                    <div className="text-[11px] text-[#556987] font-normal truncate mt-0.5">
+                      Gentle journal reflection
                     </div>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-xs font-bold text-[#8B5CF6]">
+                  <span className="text-xs font-semibold text-[#7C3AED]">
                     Normal Rhythm
                   </span>
                   <div className="w-24 sm:w-28 h-2 bg-[#F1EDFA] rounded-full mt-1.5 overflow-hidden">
@@ -709,17 +672,17 @@ export default function UniqueFeaturesSection() {
                     <Wind className="w-4.5 h-4.5" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate">
+                    <div className="text-xs sm:text-[13px] font-semibold text-[#171A35] truncate">
                       Somatic Breath Cadence
                     </div>
-                    <div className="text-[11px] text-[#64748B] font-medium truncate mt-0.5">
-                      <strong className="font-semibold text-[#0F172A]">Smooth</strong> 4–4 pacing
+                    <div className="text-[11px] text-[#556987] font-normal truncate mt-0.5">
+                      Smooth 4–4 pacing
                     </div>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-xs font-bold text-[#0D9488]">
+                  <span className="text-xs font-semibold text-[#0D9488]">
                     Grounded
                   </span>
                   <div className="w-24 sm:w-28 h-2 bg-[#E6F9F3] rounded-full mt-1.5 overflow-hidden">
@@ -735,17 +698,17 @@ export default function UniqueFeaturesSection() {
                     <Lock className="w-4.5 h-4.5" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate">
+                    <div className="text-xs sm:text-[13px] font-semibold text-[#171A35] truncate">
                       On-Device Sensor Guard
                     </div>
-                    <div className="text-[11px] text-[#64748B] font-medium truncate mt-0.5">
-                      <strong className="font-semibold text-[#0F172A]">Zero</strong> audio/video saved
+                    <div className="text-[11px] text-[#556987] font-normal truncate mt-0.5">
+                      Zero audio/video saved
                     </div>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-xs font-bold text-[#0284C7]">
+                  <span className="text-xs font-semibold text-[#0284C7]">
                     100% Private
                   </span>
                   <div className="w-24 sm:w-28 h-2 bg-[#E0F2FE] rounded-full mt-1.5 overflow-hidden">
@@ -756,12 +719,11 @@ export default function UniqueFeaturesSection() {
             </div>
 
             {/* Bottom: Lavender Non-Clinical Standard Box */}
-            <div className="relative z-10 p-3.5 sm:p-4 rounded-2xl bg-[#F6F2FD] border border-[#E9E0FA] text-xs text-[#475569] flex items-start gap-2.5 shadow-2xs mt-2">
+            <div className="relative z-10 p-3.5 sm:p-4 rounded-2xl bg-[#F6F2FD] border border-[#E9E0FA] text-xs text-[#556987] flex items-start gap-2.5 shadow-2xs mt-2">
               <ShieldCheck className="w-4.5 h-4.5 text-[#7C3AED] shrink-0 mt-0.5" strokeWidth={2.2} />
               <p className="leading-relaxed text-[11px] sm:text-xs">
-                <strong className="text-[#0F172A] font-bold">Non-Clinical Standard:</strong>{' '}
-                Multimodal analysis is strictly for{' '}
-                <strong className="font-semibold text-[#0F172A]">exploratory self-awareness</strong>. It does not medically evaluate, diagnose, or treat anxiety.
+                <span className="text-[#171A35] font-semibold">Non-Clinical Standard:</span>{' '}
+                Multimodal analysis is strictly for exploratory self-awareness. It does not medically evaluate, diagnose, or treat anxiety.
               </p>
             </div>
           </div>
@@ -787,7 +749,7 @@ export default function UniqueFeaturesSection() {
             const details = config.modalDetails;
 
             return (
-              <div className="relative w-full max-w-xl bg-white rounded-3xl sm:rounded-[32px] border border-purple-200/80 shadow-[0_20px_50px_rgba(124,92,250,0.16)] overflow-hidden my-auto animate-scale-up">
+              <div className="relative w-full max-w-xl bg-white rounded-3xl sm:rounded-[32px] border border-purple-200/80 shadow-[0_20px_50px_rgba(124,92,250,0.16)] overflow-hidden my-auto animate-scale-up font-sans">
                 {/* Top Decorative Ambient Glow */}
                 <div className="absolute top-0 right-0 w-72 h-36 bg-gradient-to-bl from-purple-200/40 via-lavender-100/25 to-transparent rounded-bl-full pointer-events-none -z-0" />
 
@@ -808,7 +770,7 @@ export default function UniqueFeaturesSection() {
                       </span>
                       <h3
                         id="unique-feature-modal-title"
-                        className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight leading-snug"
+                        className="text-lg sm:text-xl font-semibold text-[#171A35] tracking-tight leading-snug"
                       >
                         {selectedFeature.title}
                       </h3>
@@ -818,7 +780,7 @@ export default function UniqueFeaturesSection() {
                   <button
                     type="button"
                     onClick={handleCloseFeature}
-                    className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-[#171A35] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                     aria-label="Close dialog"
                   >
                     <X className="w-5 h-5" />
@@ -826,18 +788,18 @@ export default function UniqueFeaturesSection() {
                 </div>
 
                 {/* Modal Body Content */}
-                <div className="relative z-10 p-6 sm:p-7 max-h-[70vh] overflow-y-auto space-y-4 text-slate-700 text-xs sm:text-sm leading-relaxed">
+                <div className="relative z-10 p-6 sm:p-7 max-h-[70vh] overflow-y-auto space-y-4 text-[#556987] text-xs sm:text-sm leading-relaxed">
                   <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FAF7FF] via-[#F6F0FE] to-[#F3EAFF] border border-[#E9DEFF]">
-                    <h4 className="font-bold text-[#0F172A] text-sm mb-1">
+                    <h4 className="font-semibold text-[#171A35] text-sm mb-1">
                       {details.headline}
                     </h4>
-                    <p className="text-[#334155] font-normal leading-relaxed">
+                    <p className="text-[#556987] font-normal leading-relaxed">
                       {details.overview}
                     </p>
                   </div>
 
                   <div className="space-y-2.5 pt-1">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-[#556987]">
                       Core Pillars & Benefits
                     </h4>
 
@@ -848,11 +810,11 @@ export default function UniqueFeaturesSection() {
                       >
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] shrink-0" />
-                          <h5 className="font-bold text-slate-800 text-xs sm:text-sm">
+                          <h5 className="font-semibold text-[#171A35] text-xs sm:text-sm">
                             {pt.title}
                           </h5>
                         </div>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal pl-6">
+                        <p className="text-xs text-[#556987] leading-relaxed font-normal pl-6">
                           {pt.desc}
                         </p>
                       </div>
@@ -862,14 +824,14 @@ export default function UniqueFeaturesSection() {
 
                 {/* Modal Footer */}
                 <div className="relative z-10 px-6 sm:px-7 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3">
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-[11px] text-slate-400 font-normal">
                     CalmSense AI &bull; Our Distinction
                   </div>
 
                   <button
                     type="button"
                     onClick={handleCloseFeature}
-                    className="px-5 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-xs cursor-pointer hover:shadow-md"
+                    className="px-5 py-2 rounded-full bg-[#171A35] hover:bg-[#23274D] text-white text-xs font-semibold transition-all shadow-xs cursor-pointer hover:shadow-md"
                   >
                     Close
                   </button>
