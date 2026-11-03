@@ -17,15 +17,16 @@ import { uniqueFeatures } from '../../data/landingData';
 /**
  * UniqueFeaturesSection Component
  *
- * Visual design matching media_1793712931769_a2813ca4.png:
+ * Enhanced with strategic bold highlights for effortless readability and scanning:
  * - "OUR DISTINCTION" pill badge at top
  * - Heading: "What Makes CalmSense AI Unique?" with purple accent & two decorative burst ticks
- * - Centered description + purple rounded pill bar underline
+ * - Centered description with key phrases highlighted in bold + purple rounded pill bar underline
  * - Delicate botanical leaf illustrations in the outer corners (lavender top-left, cyan right)
- * - Left: 6 feature cards in a 2x3 grid with pastel icon container, matching category badge,
- *   bold title, concise copy, circular arrow button on bottom-right, and soft corner gradient flare.
+ * - Left: 6 feature cards in a 2x3 grid with bolded key terms in descriptions, pastel icon container,
+ *   matching category badge, bold title, circular arrow button on bottom-right, and soft corner gradient flare.
  * - Right: "Holistic Balance Hub" dashboard with meditation lotus illustration,
- *   lotus emblem icon, 3 white status cards with solid progress bars, and lavender non-clinical disclaimer.
+ *   lotus emblem icon, 3 white status cards with bold micro-cues and solid progress bars,
+ *   and lavender non-clinical disclaimer.
  * - Interactive: Clicking any feature card opens an informative, accessible detail modal.
  */
 
@@ -40,6 +41,13 @@ const featureConfigs = {
     arrowBg: 'bg-[#F5EDFF] text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#F5EDFF]',
     glowColor: 'bg-purple-200/40',
+    descriptionJsx: (
+      <>
+        Explore <strong className="font-semibold text-[#0F172A]">text, voice</strong> and optional{' '}
+        <strong className="font-semibold text-[#0F172A]">behavioral signals</strong> with{' '}
+        <strong className="font-semibold text-[#0F172A]">client-side privacy</strong>.
+      </>
+    ),
     modalDetails: {
       headline: 'Holistic Awareness Across Text, Voice, & Behavioral Cues',
       overview:
@@ -70,6 +78,12 @@ const featureConfigs = {
     arrowBg: 'bg-[#E6F9F3] text-[#0D9488] group-hover:bg-[#0D9488] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#E6F9F3]',
     glowColor: 'bg-teal-200/40',
+    descriptionJsx: (
+      <>
+        <strong className="font-semibold text-[#0F172A]">Supportive suggestions</strong> based on your{' '}
+        <strong className="font-semibold text-[#0F172A]">individual self-reflection</strong> and pacing.
+      </>
+    ),
     modalDetails: {
       headline: 'Support Tailored to Your Real Pacing and Reflections',
       overview:
@@ -100,6 +114,12 @@ const featureConfigs = {
     arrowBg: 'bg-[#E0F2FE] text-[#0284C7] group-hover:bg-[#0284C7] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#E0F2FE]',
     glowColor: 'bg-sky-200/40',
+    descriptionJsx: (
+      <>
+        <strong className="font-semibold text-[#0F172A]">Mindfulness, box breathing</strong>, and{' '}
+        <strong className="font-semibold text-[#0F172A]">somatic grounding</strong> routines built for immediate ease.
+      </>
+    ),
     modalDetails: {
       headline: 'Micro-Interventions Built for Immediate Daily Ease',
       overview:
@@ -130,6 +150,12 @@ const featureConfigs = {
     arrowBg: 'bg-[#FFF0F3] text-[#E11D48] group-hover:bg-[#E11D48] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#FFF0F3]',
     glowColor: 'bg-rose-200/40',
+    descriptionJsx: (
+      <>
+        A <strong className="font-semibold text-[#0F172A]">kind, non-judgmental environment</strong> to reflect openly{' '}
+        <strong className="font-semibold text-[#0F172A]">without stigma or pressure</strong>.
+      </>
+    ),
     modalDetails: {
       headline: 'A Kind, Non-Judgmental Sanctuary for Self-Reflection',
       overview:
@@ -160,6 +186,12 @@ const featureConfigs = {
     arrowBg: 'bg-[#ECFDF5] text-[#059669] group-hover:bg-[#059669] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#ECFDF5]',
     glowColor: 'bg-emerald-200/40',
+    descriptionJsx: (
+      <>
+        <strong className="font-semibold text-[#0F172A]">Responsible handling</strong> of personal information with a{' '}
+        <strong className="font-semibold text-[#0F172A]">privacy-focused design</strong>.
+      </>
+    ),
     modalDetails: {
       headline: 'Responsible Data Ethics & 100% Confidentiality',
       overview:
@@ -190,6 +222,12 @@ const featureConfigs = {
     arrowBg: 'bg-[#FEF3C7] text-[#D97706] group-hover:bg-[#D97706] group-hover:text-white',
     cardGradient: 'from-white via-white via-70% to-[#FEF3C7]',
     glowColor: 'bg-amber-200/40',
+    descriptionJsx: (
+      <>
+        Designed around <strong className="font-semibold text-[#0F172A]">everyday workplace transitions</strong>,{' '}
+        <strong className="font-semibold text-[#0F172A]">academic pressure</strong>, and personal well-being.
+      </>
+    ),
     modalDetails: {
       headline: 'Designed Around Real-Life Transitions & Routines',
       overview:
@@ -407,9 +445,11 @@ export default function UniqueFeaturesSection() {
           </span>
         </h2>
 
-        {/* Subtitle */}
+        {/* Subtitle with Reader-Friendly Bold Highlights */}
         <p className="text-xs sm:text-sm text-[#64748B] mt-2 max-w-xl mx-auto leading-relaxed font-normal">
-          A thoughtful, privacy-first approach to emotional self-awareness and well-being.
+          A thoughtful, <strong className="font-semibold text-[#0F172A]">privacy-first</strong> approach to{' '}
+          <strong className="font-semibold text-[#0F172A]">emotional self-awareness</strong> and{' '}
+          <strong className="font-semibold text-[#0F172A]">well-being</strong>.
         </p>
 
         {/* Centered Decorative Rounded Purple Underline Bar */}
@@ -470,9 +510,9 @@ export default function UniqueFeaturesSection() {
                     {feature.title}
                   </h3>
 
-                  {/* Concise Description */}
+                  {/* Description with Reader-Friendly Bold Highlights */}
                   <p className="text-xs text-[#64748B] leading-relaxed font-normal">
-                    {feature.description}
+                    {config.descriptionJsx || feature.description}
                   </p>
                 </div>
 
@@ -647,7 +687,7 @@ export default function UniqueFeaturesSection() {
                       Cognitive Pace
                     </div>
                     <div className="text-[11px] text-[#64748B] font-medium truncate mt-0.5">
-                      Gentle journal reflection
+                      <strong className="font-semibold text-[#0F172A]">Gentle</strong> journal reflection
                     </div>
                   </div>
                 </div>
@@ -673,7 +713,7 @@ export default function UniqueFeaturesSection() {
                       Somatic Breath Cadence
                     </div>
                     <div className="text-[11px] text-[#64748B] font-medium truncate mt-0.5">
-                      Smooth 4–4 pacing
+                      <strong className="font-semibold text-[#0F172A]">Smooth</strong> 4–4 pacing
                     </div>
                   </div>
                 </div>
@@ -699,7 +739,7 @@ export default function UniqueFeaturesSection() {
                       On-Device Sensor Guard
                     </div>
                     <div className="text-[11px] text-[#64748B] font-medium truncate mt-0.5">
-                      Zero audio/video saved
+                      <strong className="font-semibold text-[#0F172A]">Zero</strong> audio/video saved
                     </div>
                   </div>
                 </div>
@@ -720,7 +760,8 @@ export default function UniqueFeaturesSection() {
               <ShieldCheck className="w-4.5 h-4.5 text-[#7C3AED] shrink-0 mt-0.5" strokeWidth={2.2} />
               <p className="leading-relaxed text-[11px] sm:text-xs">
                 <strong className="text-[#0F172A] font-bold">Non-Clinical Standard:</strong>{' '}
-                Multimodal analysis is strictly for exploratory self-awareness. It does not medically evaluate, diagnose, or treat anxiety.
+                Multimodal analysis is strictly for{' '}
+                <strong className="font-semibold text-[#0F172A]">exploratory self-awareness</strong>. It does not medically evaluate, diagnose, or treat anxiety.
               </p>
             </div>
           </div>
