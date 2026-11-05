@@ -254,7 +254,7 @@ export default function UniqueFeaturesSection() {
       className="relative isolate scroll-mt-20 py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden font-sans"
     >
       {/* =========================================================================
-          PROMINENT BOTANICAL LEAF BRANCHES & SOFT AMBIENT GLOWS
+          SOFT AMBIENT BACKGROUND GLOWS
           ========================================================================= */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         {/* Soft Lavender Background Glow — Top Left */}
@@ -262,124 +262,6 @@ export default function UniqueFeaturesSection() {
 
         {/* Soft Mint Background Glow — Bottom Right */}
         <div className="absolute -bottom-10 -right-10 w-[380px] h-[300px] bg-gradient-to-tl from-teal-200/35 via-emerald-100/20 to-transparent rounded-full blur-3xl" />
-
-        {/* TOP-LEFT BOTANICAL LEAF BRANCH (Pastel Lavender/Purple) */}
-        <svg
-          className="absolute top-2 left-0 sm:left-2 w-44 sm:w-56 h-44 sm:h-56 pointer-events-none"
-          viewBox="0 0 160 160"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          {/* Main Curved Stem */}
-          <path
-            d="M10 135 C30 95 65 50 130 25"
-            stroke="#A78BFA"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          {/* Leaf 1 (Top right tip) */}
-          <path
-            d="M130 25 C112 22 102 34 104 46 C118 46 128 36 130 25 Z"
-            fill="#DDD6FE"
-            stroke="#8B5CF6"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 2 */}
-          <path
-            d="M105 45 C86 38 74 50 75 64 C91 63 103 54 105 45 Z"
-            fill="#DDD6FE"
-            stroke="#8B5CF6"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 3 */}
-          <path
-            d="M75 65 C58 58 48 72 50 86 C66 85 75 75 75 65 Z"
-            fill="#DDD6FE"
-            stroke="#8B5CF6"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 4 (opposite side) */}
-          <path
-            d="M105 45 C118 58 132 58 138 48 C132 36 118 36 105 45 Z"
-            fill="#E9D5FF"
-            stroke="#A855F7"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 5 */}
-          <path
-            d="M75 65 C88 78 102 78 108 68 C102 56 88 56 75 65 Z"
-            fill="#E9D5FF"
-            stroke="#A855F7"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 6 */}
-          <path
-            d="M50 86 C60 98 74 98 78 88 C72 76 60 76 50 86 Z"
-            fill="#E9D5FF"
-            stroke="#A855F7"
-            strokeWidth="1.2"
-          />
-        </svg>
-
-        {/* TOP-RIGHT BOTANICAL LEAF BRANCH (Pastel Sky Cyan/Blue) */}
-        <svg
-          className="absolute top-2 right-0 sm:right-2 w-44 sm:w-56 h-44 sm:h-56 pointer-events-none"
-          viewBox="0 0 160 160"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          {/* Main Curved Stem */}
-          <path
-            d="M150 20 C110 35 65 75 25 135"
-            stroke="#38BDF8"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          {/* Leaf 1 */}
-          <path
-            d="M25 135 C22 118 34 106 46 108 C46 122 36 132 25 135 Z"
-            fill="#BAE6FD"
-            stroke="#0284C7"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 2 */}
-          <path
-            d="M45 106 C38 88 50 76 64 78 C64 94 54 105 45 106 Z"
-            fill="#BAE6FD"
-            stroke="#0284C7"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 3 */}
-          <path
-            d="M66 77 C60 58 74 48 88 50 C88 66 77 76 66 77 Z"
-            fill="#BAE6FD"
-            stroke="#0284C7"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 4 (opposite) */}
-          <path
-            d="M45 106 C58 118 58 132 48 138 C36 132 36 118 45 106 Z"
-            fill="#A7F3D0"
-            stroke="#0D9488"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 5 */}
-          <path
-            d="M66 77 C78 90 78 104 68 110 C56 104 56 90 66 77 Z"
-            fill="#A7F3D0"
-            stroke="#0D9488"
-            strokeWidth="1.2"
-          />
-          {/* Leaf 6 */}
-          <path
-            d="M88 50 C100 62 100 76 90 82 C78 76 78 62 88 50 Z"
-            fill="#A7F3D0"
-            stroke="#0D9488"
-            strokeWidth="1.2"
-          />
-        </svg>
       </div>
 
       {/* =========================================================================
