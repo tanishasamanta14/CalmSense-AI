@@ -390,12 +390,16 @@ export default function UniqueFeaturesSection() {
             RIGHT COLUMN: HOLISTIC BALANCE HUB DASHBOARD PANEL
             ======================================================================= */}
         <div className="lg:col-span-5 flex flex-col">
-          <div className="relative rounded-[26px] sm:rounded-[28px] overflow-hidden bg-white p-5 sm:p-5.5 border border-[#E2D9F3] shadow-[0_4px_24px_rgba(124,92,250,0.06)] flex flex-col justify-between h-full">
+          <div className="relative rounded-[28px] sm:rounded-[30px] overflow-hidden bg-gradient-to-b from-[#FAF8FF] via-[#F7F3FE] to-[#F1EAFF] p-5.5 sm:p-6 border border-[#E5DCF8] shadow-[0_8px_30px_rgba(124,92,250,0.07)] flex flex-col justify-between h-full">
+            {/* Subtle Ambient Decorative Gradient Flare */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-purple-200/40 via-violet-100/20 to-transparent rounded-full blur-2xl pointer-events-none -z-0" />
+            <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-gradient-to-tr from-teal-100/30 to-transparent rounded-full blur-2xl pointer-events-none -z-0" />
+
             {/* Top Area: Logo, Title, and Lotus Meditation Artwork */}
-            <div className="relative z-10 flex items-start justify-between gap-2 mb-3">
+            <div className="relative z-10 flex items-start justify-between gap-3 mb-2 sm:mb-3">
               <div>
                 {/* Official Lotus Emblem in Purple Rounded Square */}
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#7C3AED] to-[#8B5CF6] p-2 shadow-xs flex items-center justify-center mb-2.5">
+                <div className="w-10.5 h-10.5 rounded-xl bg-gradient-to-tr from-[#7C3AED] to-[#8B5CF6] p-2 shadow-xs flex items-center justify-center mb-2.5">
                   <img
                     src={logoEmblem}
                     alt="CalmSense Emblem"
@@ -403,10 +407,10 @@ export default function UniqueFeaturesSection() {
                   />
                 </div>
 
-                <h3 className="text-[17px] sm:text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                <h3 className="text-lg sm:text-[19px] font-bold text-[#0F172A] tracking-tight leading-snug">
                   Holistic Balance Hub
                 </h3>
-                <p className="text-[11.5px] text-[#64748B] font-normal mt-0.5">
+                <p className="text-xs text-[#64748B] font-medium mt-0.5">
                   Personal Emotional Wellness Signal
                 </p>
               </div>
@@ -499,91 +503,91 @@ export default function UniqueFeaturesSection() {
               </div>
             </div>
 
-            {/* Middle: Three Compact White Status Cards */}
-            <div className="relative z-10 space-y-2.5 my-2">
+            {/* Middle: Three Prominent White Metric Cards with Balanced Vertical Spacing */}
+            <div className="relative z-10 flex-1 flex flex-col justify-center space-y-3 sm:space-y-3.5 my-3 sm:my-3.5">
               {/* Card 1: Cognitive Pace */}
-              <div className="bg-white rounded-xl p-3 border border-[#ECECF3] shadow-2xs hover:shadow-xs transition-all duration-200 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8.5 h-8.5 rounded-lg bg-[#F5EDFF] text-[#8B5CF6] flex items-center justify-center shrink-0 shadow-2xs">
-                    <Brain className="w-4 h-4" strokeWidth={2.2} />
+              <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-[#ECE6F6] shadow-[0_4px_16px_rgba(15,23,42,0.03)] hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#F5EDFF] text-[#8B5CF6] flex items-center justify-center shrink-0 shadow-2xs">
+                    <Brain className="w-5 h-5" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-[#0F172A] truncate">
+                    <div className="text-[13.5px] sm:text-sm font-bold text-[#0F172A] truncate">
                       Cognitive Pace
                     </div>
-                    <div className="text-[11px] text-[#64748B] font-normal truncate mt-0.5">
+                    <div className="text-xs text-[#64748B] font-normal truncate mt-0.5">
                       Gentle journal reflection
                     </div>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-xs font-semibold text-[#8B5CF6]">
+                  <span className="text-xs font-bold text-[#7C3AED]">
                     Normal Rhythm
                   </span>
-                  <div className="w-22 sm:w-26 h-1.5 bg-[#F1EDFA] rounded-full mt-1.5 overflow-hidden">
+                  <div className="w-24 sm:w-28 h-2 bg-[#F1EDFA] rounded-full mt-1.5 overflow-hidden">
                     <div className="w-[72%] h-full bg-[#7C3AED] rounded-full" />
                   </div>
                 </div>
               </div>
 
               {/* Card 2: Somatic Breath Cadence */}
-              <div className="bg-white rounded-xl p-3 border border-[#ECECF3] shadow-2xs hover:shadow-xs transition-all duration-200 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8.5 h-8.5 rounded-lg bg-[#E6F9F3] text-[#0D9488] flex items-center justify-center shrink-0 shadow-2xs">
-                    <Wind className="w-4 h-4" strokeWidth={2.2} />
+              <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-[#ECE6F6] shadow-[0_4px_16px_rgba(15,23,42,0.03)] hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#E6F9F3] text-[#0D9488] flex items-center justify-center shrink-0 shadow-2xs">
+                    <Wind className="w-5 h-5" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-[#0F172A] truncate">
+                    <div className="text-[13.5px] sm:text-sm font-bold text-[#0F172A] truncate">
                       Somatic Breath Cadence
                     </div>
-                    <div className="text-[11px] text-[#64748B] font-normal truncate mt-0.5">
+                    <div className="text-xs text-[#64748B] font-normal truncate mt-0.5">
                       Smooth 4–4 pacing
                     </div>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-xs font-semibold text-[#0D9488]">
+                  <span className="text-xs font-bold text-[#0D9488]">
                     Grounded
                   </span>
-                  <div className="w-22 sm:w-26 h-1.5 bg-[#E6F9F3] rounded-full mt-1.5 overflow-hidden">
-                    <div className="w-[82%] h-full bg-[#0D9488] rounded-full" />
+                  <div className="w-24 sm:w-28 h-2 bg-[#E6F9F3] rounded-full mt-1.5 overflow-hidden">
+                    <div className="w-[84%] h-full bg-[#0D9488] rounded-full" />
                   </div>
                 </div>
               </div>
 
               {/* Card 3: On-Device Sensor Guard */}
-              <div className="bg-white rounded-xl p-3 border border-[#ECECF3] shadow-2xs hover:shadow-xs transition-all duration-200 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8.5 h-8.5 rounded-lg bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center shrink-0 shadow-2xs">
-                    <Lock className="w-4 h-4" strokeWidth={2.2} />
+              <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-[#ECE6F6] shadow-[0_4px_16px_rgba(15,23,42,0.03)] hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center shrink-0 shadow-2xs">
+                    <Lock className="w-5 h-5" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-[#0F172A] truncate">
+                    <div className="text-[13.5px] sm:text-sm font-bold text-[#0F172A] truncate">
                       On-Device Sensor Guard
                     </div>
-                    <div className="text-[11px] text-[#64748B] font-normal truncate mt-0.5">
+                    <div className="text-xs text-[#64748B] font-normal truncate mt-0.5">
                       Zero audio/video saved
                     </div>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-xs font-semibold text-[#0284C7]">
+                  <span className="text-xs font-bold text-[#0284C7]">
                     100% Private
                   </span>
-                  <div className="w-22 sm:w-26 h-1.5 bg-[#E0F2FE] rounded-full mt-1.5 overflow-hidden">
-                    <div className="w-[90%] h-full bg-[#0284C7] rounded-full" />
+                  <div className="w-24 sm:w-28 h-2 bg-[#E0F2FE] rounded-full mt-1.5 overflow-hidden">
+                    <div className="w-[92%] h-full bg-[#0284C7] rounded-full" />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Bottom: Lavender Non-Clinical Standard Box */}
-            <div className="relative z-10 p-3 sm:p-3.5 rounded-xl bg-[#F6F2FD] border border-[#E9E0FA] text-xs text-[#64748B] flex items-start gap-2 shadow-2xs mt-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" strokeWidth={2.2} />
-              <p className="leading-relaxed text-[11px] sm:text-[11.5px]">
+            <div className="relative z-10 p-3.5 sm:p-4 rounded-2xl bg-white/80 backdrop-blur-xs border border-[#E9E0FA] text-xs text-[#64748B] flex items-start gap-2.5 shadow-2xs mt-2">
+              <ShieldCheck className="w-4.5 h-4.5 text-[#7C3AED] shrink-0 mt-0.5" strokeWidth={2.2} />
+              <p className="leading-relaxed text-[11px] sm:text-xs">
                 <strong className="text-[#0F172A] font-bold">Non-Clinical Standard:</strong>{' '}
                 Multimodal analysis is strictly for exploratory self-awareness. It does not medically evaluate, diagnose, or treat anxiety.
               </p>
