@@ -373,7 +373,7 @@ export default function UniqueFeaturesSection() {
     setSelectedMetric(null);
   }, []);
 
-  // Keyboard accessibility: Escape key closes modal & lock background scroll
+  // Handle modal open/close: hide entire navbar, lock background scroll without scroll jump, handle Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -381,15 +381,36 @@ export default function UniqueFeaturesSection() {
       }
     };
 
-    if (selectedFeature || selectedMetric) {
+    const isModalOpen = Boolean(selectedFeature || selectedMetric);
+    const nav = document.querySelector('nav') || document.getElementById('main-navbar');
+
+    if (isModalOpen) {
+      document.body.classList.add('calmsense-modal-active');
       document.body.style.overflow = 'hidden';
+      if (nav) {
+        nav.style.opacity = '0';
+        nav.style.visibility = 'hidden';
+        nav.style.pointerEvents = 'none';
+      }
       window.addEventListener('keydown', handleKeyDown);
     } else {
+      document.body.classList.remove('calmsense-modal-active');
       document.body.style.overflow = '';
+      if (nav) {
+        nav.style.opacity = '';
+        nav.style.visibility = '';
+        nav.style.pointerEvents = '';
+      }
     }
 
     return () => {
+      document.body.classList.remove('calmsense-modal-active');
       document.body.style.overflow = '';
+      if (nav) {
+        nav.style.opacity = '';
+        nav.style.visibility = '';
+        nav.style.pointerEvents = '';
+      }
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [selectedFeature, selectedMetric, handleClose]);
@@ -826,7 +847,7 @@ export default function UniqueFeaturesSection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="unique-feature-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-y-auto bg-slate-950/50 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-6 bg-slate-950/50 backdrop-blur-sm animate-fade-in overflow-hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) handleClose();
           }}
@@ -837,12 +858,15 @@ export default function UniqueFeaturesSection() {
             const details = config.modalDetails;
 
             return (
-              <div className="relative w-full max-w-xl bg-white rounded-3xl sm:rounded-[32px] border border-purple-200/80 shadow-[0_20px_50px_rgba(124,92,250,0.16)] overflow-hidden my-auto animate-scale-up font-sans">
+              <div
+                className="relative w-full max-w-xl max-h-[85vh] flex flex-col bg-white rounded-3xl sm:rounded-[32px] border border-purple-200/80 shadow-[0_20px_50px_rgba(124,92,250,0.16)] overflow-hidden animate-scale-up font-sans"
+                onClick={(e) => e.stopPropagation()}
+              >
                 {/* Top Decorative Ambient Glow */}
                 <div className="absolute top-0 right-0 w-72 h-36 bg-gradient-to-bl from-purple-200/40 via-lavender-100/25 to-transparent rounded-bl-full pointer-events-none -z-0" />
 
-                {/* Modal Header Bar */}
-                <div className="relative z-10 px-6 sm:px-7 pt-6 pb-4 border-b border-slate-100 flex items-start justify-between gap-4">
+                {/* Modal Header Bar (Fixed at top of card) */}
+                <div className="relative z-10 shrink-0 px-6 sm:px-7 pt-5 sm:pt-6 pb-4 border-b border-slate-100 flex items-start justify-between gap-4 bg-white/95 backdrop-blur-xs">
                   <div className="flex items-center gap-3.5">
                     <div
                       className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-xs ${config.iconBg}`}
@@ -875,8 +899,8 @@ export default function UniqueFeaturesSection() {
                   </button>
                 </div>
 
-                {/* Modal Body Content */}
-                <div className="relative z-10 p-6 sm:p-7 max-h-[70vh] overflow-y-auto space-y-4 text-slate-700 text-xs sm:text-sm leading-relaxed">
+                {/* Modal Body Content (Scrolls internally within 85vh) */}
+                <div className="relative z-10 flex-1 overflow-y-auto p-6 sm:p-7 space-y-4 text-slate-700 text-xs sm:text-sm leading-relaxed overscroll-contain">
                   <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FAF7FF] via-[#F6F0FE] to-[#F3EAFF] border border-[#E9DEFF]">
                     <h4 className="font-bold text-[#0F172A] text-sm mb-1">
                       {details.headline}
@@ -910,8 +934,8 @@ export default function UniqueFeaturesSection() {
                   </div>
                 </div>
 
-                {/* Modal Footer */}
-                <div className="relative z-10 px-6 sm:px-7 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3">
+                {/* Modal Footer (Fixed at bottom of card) */}
+                <div className="relative z-10 shrink-0 px-6 sm:px-7 py-3.5 sm:py-4 border-t border-slate-100 bg-slate-50/90 flex items-center justify-between gap-3">
                   <div className="text-[11px] text-slate-400 font-normal">
                     CalmSense AI &bull; Feature Distinction
                   </div>
@@ -938,7 +962,7 @@ export default function UniqueFeaturesSection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="unique-metric-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-y-auto bg-slate-950/50 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-6 bg-slate-950/50 backdrop-blur-sm animate-fade-in overflow-hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) handleClose();
           }}
@@ -948,12 +972,15 @@ export default function UniqueFeaturesSection() {
             const details = selectedMetric.modalDetails;
 
             return (
-              <div className="relative w-full max-w-lg bg-white rounded-3xl sm:rounded-[32px] border border-purple-200/80 shadow-[0_20px_50px_rgba(124,92,250,0.16)] overflow-hidden my-auto animate-scale-up font-sans">
+              <div
+                className="relative w-full max-w-lg max-h-[85vh] flex flex-col bg-white rounded-3xl sm:rounded-[32px] border border-purple-200/80 shadow-[0_20px_50px_rgba(124,92,250,0.16)] overflow-hidden animate-scale-up font-sans"
+                onClick={(e) => e.stopPropagation()}
+              >
                 {/* Top Subtle Ambient Glow */}
                 <div className="absolute top-0 right-0 w-64 h-32 bg-gradient-to-bl from-purple-200/35 via-teal-100/20 to-transparent rounded-bl-full pointer-events-none -z-0" />
 
-                {/* Modal Header */}
-                <div className="relative z-10 px-6 sm:px-7 pt-6 pb-4 border-b border-slate-100 flex items-start justify-between gap-4">
+                {/* Modal Header (Fixed at top of card) */}
+                <div className="relative z-10 shrink-0 px-6 sm:px-7 pt-5 sm:pt-6 pb-4 border-b border-slate-100 flex items-start justify-between gap-4 bg-white/95 backdrop-blur-xs">
                   <div className="flex items-center gap-3.5">
                     <div
                       className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-xs ${selectedMetric.iconBg}`}
@@ -991,8 +1018,8 @@ export default function UniqueFeaturesSection() {
                   </button>
                 </div>
 
-                {/* Modal Body Content */}
-                <div className="relative z-10 p-6 sm:p-7 max-h-[70vh] overflow-y-auto space-y-4 text-slate-700 text-xs sm:text-sm leading-relaxed">
+                {/* Modal Body Content (Scrolls internally within 85vh) */}
+                <div className="relative z-10 flex-1 overflow-y-auto p-6 sm:p-7 space-y-4 text-slate-700 text-xs sm:text-sm leading-relaxed overscroll-contain">
                   {/* Overview Card */}
                   <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FAF7FF] via-[#F6F0FE] to-[#F3EAFF] border border-[#E9DEFF]">
                     <h4 className="font-bold text-[#0F172A] text-sm mb-1">
@@ -1036,8 +1063,8 @@ export default function UniqueFeaturesSection() {
                   </div>
                 </div>
 
-                {/* Modal Footer */}
-                <div className="relative z-10 px-6 sm:px-7 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3">
+                {/* Modal Footer (Fixed at bottom of card) */}
+                <div className="relative z-10 shrink-0 px-6 sm:px-7 py-3.5 sm:py-4 border-t border-slate-100 bg-slate-50/90 flex items-center justify-between gap-3">
                   <div className="text-[11px] text-slate-400 font-normal">
                     Holistic Balance Hub &bull; Exploratory Preview
                   </div>

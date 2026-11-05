@@ -90,7 +90,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#ECEBF5] shadow-xs transition-all">
+      <nav id="main-navbar" data-calmsense-navbar="true" className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#ECEBF5] shadow-xs transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between">
           {/* Brand Logo with Botanical / Lotus Emblem */}
           <Logo size="md" to="/" />

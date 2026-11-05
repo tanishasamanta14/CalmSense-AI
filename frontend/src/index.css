@@ -78,3 +78,13 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #CBD5E1;
 }
+
+/* Hide entire navbar while feature detail modal is active */
+body.calmsense-modal-active nav,
+body.calmsense-modal-active #main-navbar,
+body.calmsense-modal-active [data-calmsense-navbar] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
