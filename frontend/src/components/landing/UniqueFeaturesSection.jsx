@@ -390,28 +390,27 @@ export default function UniqueFeaturesSection() {
             RIGHT COLUMN: HOLISTIC BALANCE HUB DASHBOARD PANEL
             ======================================================================= */}
         <div className="lg:col-span-5 flex flex-col">
-          <div className="relative isolate rounded-[28px] sm:rounded-[30px] overflow-hidden bg-gradient-to-br from-[#FAF5FF] via-[#F3E8FF] via-50% to-[#EBE0FC] p-5.5 sm:p-6 border border-[#D8B4FE]/80 shadow-[0_12px_40px_rgba(139,92,246,0.12)] flex flex-col justify-between h-full">
+          <div className="relative isolate rounded-[28px] sm:rounded-[30px] overflow-hidden bg-gradient-to-br from-[#FCFAFF] via-[#F8F4FD] via-50% to-[#F1EAFD] p-5.5 sm:p-6 border border-[#E8DEF8] shadow-[0_8px_32px_rgba(139,92,246,0.06)] flex flex-col justify-between h-full">
             {/* =========================================================================
-                VIVID & EYE-ATTRACTIVE MINDFUL WELLNESS BACKGROUND:
-                - Visible Biofeedback Fluid Ribbon Waves (Lavender-Violet & Mint-Teal)
-                - Concentric Mindful Aura Signal Ripples radiating from Meditation Figure
-                - Radiant Ambient Glow Blobs (Violet, Mint, & Soft Rose)
-                - Delicate Glistening Sparkle Stars
+                LIGHT & SOFT MINDFUL WELLNESS BACKGROUND:
+                - Gentle Biofeedback Wave Flows (Pastel Lavender & Soft Mint)
+                - Delicate Mindful Aura Ripples around Meditation Figure
+                - Soft Ambient Pastel Glows
                 ========================================================================= */}
             <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
               {/* Soft Glass Sheen Gradient */}
               <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/20 to-transparent" />
 
-              {/* Radiant Violet Ambient Glow — Upper Right behind Meditation Figure */}
-              <div className="absolute -top-10 -right-10 w-72 h-72 rounded-full bg-gradient-to-br from-[#8B5CF6]/35 via-[#A855F7]/25 to-transparent blur-2xl pointer-events-none" />
+              {/* Soft Violet Ambient Glow — Upper Right behind Meditation Figure */}
+              <div className="absolute -top-12 -right-12 w-72 h-72 rounded-full bg-gradient-to-br from-purple-300/22 via-violet-200/14 to-transparent blur-3xl pointer-events-none" />
 
-              {/* Vibrant Mint-Teal Wellness Glow — Center-Left behind Metric Cards */}
-              <div className="absolute top-1/4 -left-10 w-64 h-64 rounded-full bg-gradient-to-tr from-[#14B8A6]/30 via-[#2DD4BF]/20 to-transparent blur-2xl pointer-events-none" />
+              {/* Gentle Mint-Teal Wellness Glow — Center-Left behind Metric Cards */}
+              <div className="absolute top-1/3 -left-12 w-64 h-64 rounded-full bg-gradient-to-tr from-teal-200/18 via-emerald-100/12 to-transparent blur-3xl pointer-events-none" />
 
               {/* Gentle Rose-Lavender Glow — Bottom Right */}
-              <div className="absolute -bottom-10 -right-8 w-60 h-60 rounded-full bg-gradient-to-tl from-[#EC4899]/20 via-[#8B5CF6]/25 to-transparent blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-10 -right-8 w-60 h-60 rounded-full bg-gradient-to-tl from-purple-200/18 via-pink-100/12 to-transparent blur-3xl pointer-events-none" />
 
-              {/* Visible SVG Biofeedback Wave Ribbons & Mindful Aura System */}
+              {/* Soft SVG Biofeedback Wave & Aura System */}
               <svg
                 className="absolute inset-0 w-full h-full pointer-events-none"
                 viewBox="0 0 460 560"
@@ -421,86 +420,69 @@ export default function UniqueFeaturesSection() {
                 aria-hidden="true"
               >
                 <defs>
-                  {/* Purple Fluid Ribbon Gradient */}
-                  <linearGradient id="vividWavePurple" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.22" />
-                    <stop offset="50%" stopColor="#A855F7" stopOpacity="0.14" />
-                    <stop offset="100%" stopColor="#C084FC" stopOpacity="0.04" />
+                  {/* Soft Lavender Ribbon Gradient */}
+                  <linearGradient id="softWavePurple" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#A855F7" stopOpacity="0.09" />
+                    <stop offset="50%" stopColor="#C084FC" stopOpacity="0.05" />
+                    <stop offset="100%" stopColor="#DDD6FE" stopOpacity="0.01" />
                   </linearGradient>
 
-                  {/* Mint-Teal Fluid Ribbon Gradient */}
-                  <linearGradient id="vividWaveTeal" x1="0" y1="1" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#0D9488" stopOpacity="0.22" />
-                    <stop offset="50%" stopColor="#14B8A6" stopOpacity="0.12" />
-                    <stop offset="100%" stopColor="#5EEAD4" stopOpacity="0.03" />
+                  {/* Soft Mint-Teal Ribbon Gradient */}
+                  <linearGradient id="softWaveTeal" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#14B8A6" stopOpacity="0.08" />
+                    <stop offset="50%" stopColor="#5EEAD4" stopOpacity="0.04" />
+                    <stop offset="100%" stopColor="#CCFBF1" stopOpacity="0.01" />
                   </linearGradient>
 
-                  {/* Concentric Aura Signal Gradient */}
-                  <linearGradient id="vividAuraGrad" x1="1" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.45" />
-                    <stop offset="50%" stopColor="#A855F7" stopOpacity="0.30" />
-                    <stop offset="100%" stopColor="#0D9488" stopOpacity="0.15" />
+                  {/* Soft Aura Gradient */}
+                  <linearGradient id="softAuraGrad" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#A855F7" stopOpacity="0.28" />
+                    <stop offset="50%" stopColor="#C4B5FD" stopOpacity="0.18" />
+                    <stop offset="100%" stopColor="#99F6E4" stopOpacity="0.10" />
                   </linearGradient>
                 </defs>
 
-                {/* Visible Concentric Mindful Aura Ripples Radiating from Meditation Focal Point */}
-                <circle cx="370" cy="90" r="105" stroke="url(#vividAuraGrad)" strokeWidth="1.5" strokeDasharray="4 3" />
-                <circle cx="370" cy="90" r="165" stroke="url(#vividAuraGrad)" strokeWidth="1.4" />
-                <circle cx="370" cy="90" r="235" stroke="url(#vividAuraGrad)" strokeWidth="1.2" strokeDasharray="5 4" opacity="0.85" />
-                <circle cx="370" cy="90" r="315" stroke="url(#vividAuraGrad)" strokeWidth="1" opacity="0.65" />
-                <circle cx="370" cy="90" r="395" stroke="url(#vividAuraGrad)" strokeWidth="1" strokeDasharray="6 5" opacity="0.45" />
+                {/* Delicate Concentric Mindful Aura Ripples Radiating from Meditation Focal Point */}
+                <circle cx="370" cy="90" r="110" stroke="url(#softAuraGrad)" strokeWidth="1.2" strokeDasharray="3 3" />
+                <circle cx="370" cy="90" r="175" stroke="url(#softAuraGrad)" strokeWidth="1" opacity="0.8" />
+                <circle cx="370" cy="90" r="245" stroke="url(#softAuraGrad)" strokeWidth="1" strokeDasharray="4 4" opacity="0.6" />
+                <circle cx="370" cy="90" r="325" stroke="url(#softAuraGrad)" strokeWidth="0.8" opacity="0.4" />
 
-                {/* Visible Flowing Biofeedback Fluid Wave Ribbons */}
-                {/* Purple Wave Ribbon 1 */}
+                {/* Soft Flowing Biofeedback Waves */}
+                {/* Wave 1: Gentle Lavender Flow */}
                 <path
-                  d="M-20 160 C70 120 170 200 270 160 C370 120 410 175 480 140 L480 215 C410 250 360 195 260 235 C160 275 70 195 -20 235 Z"
-                  fill="url(#vividWavePurple)"
+                  d="M-20 170 C70 130 170 210 270 170 C370 130 410 180 480 150 L480 220 C410 250 360 200 260 240 C160 280 70 200 -20 240 Z"
+                  fill="url(#softWavePurple)"
                 />
                 <path
-                  d="M-20 160 C70 120 170 200 270 160 C370 120 410 175 480 140"
-                  stroke="#8B5CF6"
-                  strokeWidth="1.8"
-                  strokeOpacity="0.38"
+                  d="M-20 170 C70 130 170 210 270 170 C370 130 410 180 480 150"
+                  stroke="#A855F7"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.22"
                   strokeLinecap="round"
                 />
 
-                {/* Mint-Teal Wave Ribbon 2 */}
+                {/* Wave 2: Gentle Mint Flow */}
                 <path
-                  d="M-20 340 C80 300 180 380 280 340 C380 300 420 355 480 320 L480 395 C410 430 360 375 260 415 C160 455 70 375 -20 415 Z"
-                  fill="url(#vividWaveTeal)"
+                  d="M-20 345 C80 305 180 385 280 345 C380 305 420 360 480 325 L480 395 C410 430 360 375 260 415 C160 455 70 375 -20 415 Z"
+                  fill="url(#softWaveTeal)"
                 />
                 <path
-                  d="M-20 340 C80 300 180 380 280 340 C380 300 420 355 480 320"
-                  stroke="#0D9488"
-                  strokeWidth="1.8"
-                  strokeOpacity="0.35"
+                  d="M-20 345 C80 305 180 385 280 345 C380 305 420 360 480 325"
+                  stroke="#14B8A6"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.20"
                   strokeLinecap="round"
                 />
 
-                {/* Glistening Mindful Sparkle Stars on the Background Waves */}
-                {/* Sparkle 1 near upper aura */}
+                {/* Subtle Harmonic Trace Line */}
                 <path
-                  d="M240 100 Q240 108 248 108 Q240 108 240 116 Q240 108 232 108 Q240 108 240 100 Z"
-                  fill="#8B5CF6"
-                  fillOpacity="0.55"
-                />
-                {/* Sparkle 2 near center wave */}
-                <path
-                  d="M140 250 Q140 257 147 257 Q140 257 140 264 Q140 257 133 257 Q140 257 140 250 Z"
-                  fill="#0D9488"
-                  fillOpacity="0.5"
-                />
-                {/* Sparkle 3 near lower wave */}
-                <path
-                  d="M380 430 Q380 438 388 438 Q380 438 380 446 Q380 438 372 438 Q380 438 380 430 Z"
-                  fill="#A855F7"
-                  fillOpacity="0.5"
-                />
-                {/* Sparkle 4 near right edge */}
-                <path
-                  d="M420 280 Q420 286 426 286 Q420 286 420 292 Q420 286 414 286 Q420 286 420 280 Z"
-                  fill="#8B5CF6"
-                  fillOpacity="0.45"
+                  d="M-20 255 C90 220 190 290 290 255 C390 220 420 270 480 240"
+                  stroke="#C4B5FD"
+                  strokeWidth="1"
+                  strokeDasharray="4 4"
+                  strokeOpacity="0.20"
+                  strokeLinecap="round"
                 />
               </svg>
             </div>
