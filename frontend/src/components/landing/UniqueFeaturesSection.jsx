@@ -269,15 +269,15 @@ export default function UniqueFeaturesSection() {
           ========================================================================= */}
       <div className="relative z-10 text-center max-w-2xl mx-auto mb-6 sm:mb-8">
         {/* Small "OUR DISTINCTION" Pill Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] text-[11px] font-semibold uppercase tracking-wider border border-[#E9DEFF] shadow-2xs mb-2">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider border border-[#E9DEFF] shadow-2xs mb-2">
           <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
           <span>OUR DISTINCTION</span>
         </div>
 
-        {/* Heading: Deep Navy (#1E1B4B / #171A35) + Vibrant Purple Gradient "Unique?" */}
-        <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#1E1B4B] tracking-tight leading-tight">
+        {/* Heading: High-contrast Dark Slate + Luminous Bright Purple Gradient "Unique?" */}
+        <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#0F172A] tracking-tight leading-tight">
           What Makes CalmSense AI{' '}
-          <span className="relative inline-block bg-gradient-to-r from-[#7C3AED] to-[#9333EA] bg-clip-text text-transparent">
+          <span className="relative inline-block bg-gradient-to-r from-[#7C3AED] via-[#9333EA] to-[#C084FC] bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(124,58,237,0.15)]">
             Unique?
             {/* Two decorative tilted purple accent tick marks */}
             <svg
@@ -290,13 +290,13 @@ export default function UniqueFeaturesSection() {
               <path
                 d="M3 11L6 3"
                 stroke="#8B5CF6"
-                strokeWidth="2.4"
+                strokeWidth="2.6"
                 strokeLinecap="round"
               />
               <path
                 d="M9 13L13 5"
-                stroke="#A855F7"
-                strokeWidth="2.4"
+                stroke="#C084FC"
+                strokeWidth="2.6"
                 strokeLinecap="round"
               />
             </svg>
@@ -309,7 +309,7 @@ export default function UniqueFeaturesSection() {
         </p>
 
         {/* Centered Decorative Rounded Purple Underline Bar */}
-        <div className="w-14 h-1 bg-[#8B5CF6] rounded-full mx-auto mt-2.5" />
+        <div className="w-14 h-1 bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#C084FC] rounded-full mx-auto mt-2.5 shadow-2xs" />
       </div>
 
       {/* =========================================================================
@@ -362,7 +362,7 @@ export default function UniqueFeaturesSection() {
                   </div>
 
                   {/* Title: Deep Navy, Medium-Bold Semibold (600) */}
-                  <h3 className="text-[14.5px] sm:text-[15px] font-semibold text-[#1E1B4B] tracking-tight mb-1">
+                  <h3 className="text-[14.5px] sm:text-[15px] font-bold text-[#0F172A] group-hover:text-[#7C3AED] transition-colors tracking-tight mb-1">
                     {feature.title}
                   </h3>
 
@@ -403,7 +403,7 @@ export default function UniqueFeaturesSection() {
                   />
                 </div>
 
-                <h3 className="text-[17px] sm:text-lg font-bold text-[#1E1B4B] tracking-tight leading-snug">
+                <h3 className="text-[17px] sm:text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
                   Holistic Balance Hub
                 </h3>
                 <p className="text-[11.5px] text-[#64748B] font-normal mt-0.5">
@@ -508,7 +508,7 @@ export default function UniqueFeaturesSection() {
                     <Brain className="w-4 h-4" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#1E1B4B] truncate">
+                    <div className="text-xs font-bold text-[#0F172A] truncate">
                       Cognitive Pace
                     </div>
                     <div className="text-[11px] text-[#64748B] font-normal truncate mt-0.5">
@@ -534,7 +534,7 @@ export default function UniqueFeaturesSection() {
                     <Wind className="w-4 h-4" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#1E1B4B] truncate">
+                    <div className="text-xs font-bold text-[#0F172A] truncate">
                       Somatic Breath Cadence
                     </div>
                     <div className="text-[11px] text-[#64748B] font-normal truncate mt-0.5">
@@ -560,7 +560,7 @@ export default function UniqueFeaturesSection() {
                     <Lock className="w-4 h-4" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#1E1B4B] truncate">
+                    <div className="text-xs font-bold text-[#0F172A] truncate">
                       On-Device Sensor Guard
                     </div>
                     <div className="text-[11px] text-[#64748B] font-normal truncate mt-0.5">
@@ -584,7 +584,7 @@ export default function UniqueFeaturesSection() {
             <div className="relative z-10 p-3 sm:p-3.5 rounded-xl bg-[#F6F2FD] border border-[#E9E0FA] text-xs text-[#64748B] flex items-start gap-2 shadow-2xs mt-1.5">
               <ShieldCheck className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" strokeWidth={2.2} />
               <p className="leading-relaxed text-[11px] sm:text-[11.5px]">
-                <strong className="text-[#1E1B4B] font-semibold">Non-Clinical Standard:</strong>{' '}
+                <strong className="text-[#0F172A] font-bold">Non-Clinical Standard:</strong>{' '}
                 Multimodal analysis is strictly for exploratory self-awareness. It does not medically evaluate, diagnose, or treat anxiety.
               </p>
             </div>
@@ -632,7 +632,7 @@ export default function UniqueFeaturesSection() {
                       </span>
                       <h3
                         id="unique-feature-modal-title"
-                        className="text-lg sm:text-xl font-bold text-[#1E1B4B] tracking-tight leading-snug"
+                        className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight leading-snug"
                       >
                         {selectedFeature.title}
                       </h3>
@@ -652,7 +652,7 @@ export default function UniqueFeaturesSection() {
                 {/* Modal Body Content */}
                 <div className="relative z-10 p-6 sm:p-7 max-h-[70vh] overflow-y-auto space-y-4 text-slate-700 text-xs sm:text-sm leading-relaxed">
                   <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FAF7FF] via-[#F6F0FE] to-[#F3EAFF] border border-[#E9DEFF]">
-                    <h4 className="font-bold text-[#1E1B4B] text-sm mb-1">
+                    <h4 className="font-bold text-[#0F172A] text-sm mb-1">
                       {details.headline}
                     </h4>
                     <p className="text-slate-600 font-normal leading-relaxed">
@@ -672,7 +672,7 @@ export default function UniqueFeaturesSection() {
                       >
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] shrink-0" />
-                          <h5 className="font-semibold text-[#1E1B4B] text-xs sm:text-sm">
+                          <h5 className="font-bold text-[#0F172A] text-xs sm:text-sm">
                             {pt.title}
                           </h5>
                         </div>
