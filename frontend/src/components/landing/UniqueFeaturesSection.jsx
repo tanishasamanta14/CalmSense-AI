@@ -390,129 +390,84 @@ export default function UniqueFeaturesSection() {
             RIGHT COLUMN: HOLISTIC BALANCE HUB DASHBOARD PANEL
             ======================================================================= */}
         <div className="lg:col-span-5 flex flex-col">
-          <div className="relative isolate rounded-[28px] sm:rounded-[30px] overflow-hidden bg-gradient-to-br from-[#FAF8FF] via-[#F6F1FE] via-60% to-[#EEE4FB] p-5.5 sm:p-6 border border-[#E5DCF8] shadow-[0_8px_32px_rgba(124,92,250,0.08)] flex flex-col justify-between h-full">
+          <div className="relative isolate rounded-[28px] sm:rounded-[30px] overflow-hidden bg-gradient-to-br from-[#FAF8FF] via-[#F8F5FF] via-55% to-[#F2EBFF] p-5.5 sm:p-6 border border-[#E6DCF8] shadow-[0_8px_32px_rgba(124,92,250,0.06)] flex flex-col justify-between h-full">
             {/* =========================================================================
-                DECORATIVE BACKGROUND EFFECTS (WAVES, RADIAL GLOWS, & TRANSLUCENT BOTANICALS)
+                CALMSENSE SIGNATURE AMBIENT BACKGROUND:
+                - Biofeedback Signal Aura Waves (echoing mindfulness & breath cadence)
+                - Layered Pastel Ambient Glows (Lavender, Mint, & Soft Lilac)
+                - Subtle Glassmorphic Sheen
                 ========================================================================= */}
             <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-              {/* Soft Purple Radial Glow Behind Upper-Right Meditation Figure */}
-              <div className="absolute -top-12 -right-12 w-72 h-72 rounded-full bg-gradient-to-br from-purple-300/30 via-violet-200/20 to-transparent blur-3xl pointer-events-none" />
+              {/* Soft Glass Sheen Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-purple-50/20" />
 
-              {/* Soft Mint-Green Radial Glow Behind Center/Left */}
-              <div className="absolute top-1/3 -left-12 w-64 h-64 rounded-full bg-gradient-to-tr from-teal-200/25 via-emerald-100/20 to-transparent blur-3xl pointer-events-none" />
+              {/* Luminous Violet Ambient Glow — Upper Right behind Meditation Figure */}
+              <div className="absolute -top-12 -right-12 w-80 h-80 rounded-full bg-gradient-to-br from-purple-300/30 via-violet-200/20 to-transparent blur-3xl pointer-events-none" />
 
-              {/* Soft Lavender Glow Near Bottom-Center */}
-              <div className="absolute -bottom-10 left-1/4 w-60 h-60 rounded-full bg-gradient-to-t from-purple-200/25 via-violet-100/15 to-transparent blur-3xl pointer-events-none" />
+              {/* Soothing Mint-Teal Wellness Glow — Center-Left behind Metric Cards */}
+              <div className="absolute top-1/4 -left-12 w-72 h-72 rounded-full bg-gradient-to-tr from-teal-200/25 via-emerald-100/20 to-transparent blur-3xl pointer-events-none" />
 
-              {/* Subtle Flowing Top Wave Along Upper Edge */}
+              {/* Gentle Warm Lilac Ambient Glow — Bottom-Right */}
+              <div className="absolute -bottom-10 -right-8 w-64 h-64 rounded-full bg-gradient-to-tl from-purple-200/30 via-pink-100/15 to-transparent blur-3xl pointer-events-none" />
+
+              {/* Biofeedback Wellness Signal Flow Waves & Mindful Concentric Waves */}
               <svg
-                className="absolute top-0 inset-x-0 w-full h-32 pointer-events-none opacity-45"
-                viewBox="0 0 500 120"
+                className="absolute inset-0 w-full h-full pointer-events-none"
+                viewBox="0 0 460 560"
                 preserveAspectRatio="none"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true"
               >
                 <defs>
-                  <linearGradient id="hubTopWaveGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#DDD6FE" stopOpacity="0.4" />
-                    <stop offset="60%" stopColor="#C4B5FD" stopOpacity="0.2" />
-                    <stop offset="100%" stopColor="#E0E7FF" stopOpacity="0.05" />
+                  <linearGradient id="waveGradPurple" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.18" />
+                    <stop offset="50%" stopColor="#A855F7" stopOpacity="0.10" />
+                    <stop offset="100%" stopColor="#C084FC" stopOpacity="0.02" />
+                  </linearGradient>
+                  <linearGradient id="waveGradTeal" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#0D9488" stopOpacity="0.15" />
+                    <stop offset="60%" stopColor="#14B8A6" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#5EEAD4" stopOpacity="0.01" />
+                  </linearGradient>
+                  <linearGradient id="arcGlow" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.15" />
+                    <stop offset="100%" stopColor="#0D9488" stopOpacity="0.04" />
                   </linearGradient>
                 </defs>
-                <path
-                  d="M0 0 L500 0 L500 55 C420 85 340 30 240 60 C140 90 70 50 0 70 Z"
-                  fill="url(#hubTopWaveGrad)"
-                />
-              </svg>
 
-              {/* Subtle Flowing Bottom Wave Along Lower Edge */}
-              <svg
-                className="absolute bottom-0 inset-x-0 w-full h-32 pointer-events-none opacity-45"
-                viewBox="0 0 500 120"
-                preserveAspectRatio="none"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="hubBottomWaveGrad" x1="0" y1="1" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#CCFBF1" stopOpacity="0.35" />
-                    <stop offset="50%" stopColor="#E9D5FF" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="#DDD6FE" stopOpacity="0.15" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M0 120 L500 120 L500 45 C410 15 330 65 220 35 C120 8 50 48 0 30 Z"
-                  fill="url(#hubBottomWaveGrad)"
-                />
-              </svg>
+                {/* Concentric Mindful Aura Signal Arcs Radiating from Meditation Focal Point */}
+                <circle cx="370" cy="90" r="140" stroke="url(#arcGlow)" strokeWidth="1" strokeDasharray="3 3" />
+                <circle cx="370" cy="90" r="210" stroke="url(#arcGlow)" strokeWidth="1" strokeDasharray="4 4" opacity="0.75" />
+                <circle cx="370" cy="90" r="290" stroke="url(#arcGlow)" strokeWidth="1" opacity="0.5" />
+                <circle cx="370" cy="90" r="370" stroke="url(#arcGlow)" strokeWidth="1" strokeDasharray="6 6" opacity="0.35" />
 
-              {/* Elegant Translucent Botanical Leaf Shapes Near Bottom-Right Corner */}
-              <svg
-                className="absolute -bottom-2 -right-2 w-44 sm:w-52 h-44 sm:h-52 pointer-events-none transform -rotate-6"
-                viewBox="0 0 160 160"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="hubLeafPurple" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#C4B5FD" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="#DDD6FE" stopOpacity="0.15" />
-                  </linearGradient>
-                  <linearGradient id="hubLeafTeal" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#99F6E4" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="#CCFBF1" stopOpacity="0.15" />
-                  </linearGradient>
-                </defs>
-                {/* Curved Branch Stem */}
+                {/* Flowing Organic Biofeedback Rhythm Waves */}
                 <path
-                  d="M150 155 C125 120 95 85 55 52"
-                  stroke="#A78BFA"
-                  strokeWidth="1.6"
-                  strokeOpacity="0.35"
+                  d="M-20 180 C80 140 160 230 260 190 C360 150 400 210 480 170"
+                  stroke="url(#waveGradPurple)"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                 />
-                {/* Translucent Leaf 1 (Tip) */}
                 <path
-                  d="M55 52 C46 36 58 26 70 30 C74 44 65 53 55 52 Z"
-                  fill="url(#hubLeafPurple)"
-                  stroke="#8B5CF6"
+                  d="M-20 220 C70 180 170 270 270 230 C370 190 410 250 480 210"
+                  stroke="url(#waveGradPurple)"
                   strokeWidth="1"
-                  strokeOpacity="0.25"
+                  strokeDasharray="4 3"
+                  opacity="0.7"
                 />
-                {/* Translucent Leaf 2 */}
                 <path
-                  d="M78 68 C66 56 76 45 88 49 C90 63 82 71 78 68 Z"
-                  fill="url(#hubLeafPurple)"
-                  stroke="#8B5CF6"
-                  strokeWidth="1"
-                  strokeOpacity="0.25"
+                  d="M-20 380 C90 340 180 430 290 390 C390 350 420 400 480 370"
+                  stroke="url(#waveGradTeal)"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
                 />
-                {/* Translucent Leaf 3 */}
                 <path
-                  d="M98 90 C88 76 98 66 110 70 C112 84 102 93 98 90 Z"
-                  fill="url(#hubLeafPurple)"
-                  stroke="#8B5CF6"
+                  d="M-20 420 C80 380 190 470 300 430 C400 390 430 440 480 410"
+                  stroke="url(#waveGradTeal)"
                   strokeWidth="1"
-                  strokeOpacity="0.25"
-                />
-                {/* Translucent Leaf 4 (Teal/Mint opposite) */}
-                <path
-                  d="M78 68 C88 80 82 92 70 90 C68 76 76 68 78 68 Z"
-                  fill="url(#hubLeafTeal)"
-                  stroke="#0D9488"
-                  strokeWidth="1"
-                  strokeOpacity="0.2"
-                />
-                {/* Translucent Leaf 5 (Teal/Mint opposite) */}
-                <path
-                  d="M100 96 C112 108 106 120 94 118 C92 104 98 96 100 96 Z"
-                  fill="url(#hubLeafTeal)"
-                  stroke="#0D9488"
-                  strokeWidth="1"
-                  strokeOpacity="0.2"
+                  strokeDasharray="5 4"
+                  opacity="0.65"
                 />
               </svg>
             </div>
