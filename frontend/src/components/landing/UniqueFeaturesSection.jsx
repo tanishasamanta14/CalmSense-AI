@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   ArrowRight,
   X,
+  Info,
 } from 'lucide-react';
 import { uniqueFeatures } from '../../data/landingData';
 import logoEmblem from '../../assets/calmsense-logo-emblem.png';
@@ -18,18 +19,20 @@ import logoEmblem from '../../assets/calmsense-logo-emblem.png';
 /**
  * UniqueFeaturesSection Component
  *
- * Exact visual recreation matching reference design media_1793712931769_a2813ca4.png:
- * - Beautiful, clearly visible pastel botanical leaf branches on top-left (lavender) and top-right (cyan)
- * - Compact vertical rhythm so all 3 card rows & Holistic Balance Hub fit cleanly on screen
- * - "OUR DISTINCTION" pill badge at top with sparkle icon
- * - Heading: "What Makes CalmSense AI Unique?" with vibrant purple gradient on "Unique?" & double tick accents
- * - Clean subtitle and centered rounded purple underline bar
- * - 6 feature cards in 2x3 grid with soft pastel borders, gentle bottom-right corner gradient glows,
- *   pastel icon containers, category pill badges, and matching pastel circular arrow buttons
- * - Calm, gentle hover effects: subtle lift and shadow, no harsh red or purple flashing on hover
- * - Right: "Holistic Balance Hub" dashboard with official lotus emblem, meditating figure illustration,
- *   3 white status cards with solid progress bars, and lavender non-clinical notice
- * - Interactive: Clicking any feature card opens an accessible detail modal
+ * Requirements:
+ * 1. 6 Feature Cards (Left 2x3 Grid):
+ *    - All cards and circular arrow buttons are interactive and clickable.
+ *    - Opens a clean, modern modal popup with title, description, 3-4 key points, matching icon, and close button.
+ *    - Each card displays its own unique content.
+ * 2. Functional Interactions:
+ *    - Smooth fade-in backdrop & scale-up card animations.
+ *    - Closes via close button (X), bottom action button, clicking outside backdrop, or Escape key.
+ *    - Subtle hover effects on cards and arrow icons.
+ *    - Lightweight, suitable for a landing page, zero unnecessary clutter.
+ * 3. Holistic Balance Hub (Right Panel):
+ *    - Retains exact outer dimensions, alignment, lavender/soft background wave effects, and layout.
+ *    - Three information rows are clickable, opening small informational popups with relevant explanations.
+ *    - Progress bars remain subtle decorative indicators only (clearly stated: not medical/clinical scores).
  */
 
 const featureConfigs = {
@@ -59,6 +62,10 @@ const featureConfigs = {
         {
           title: 'Non-Intrusive Exploration',
           desc: 'You choose which modalities to activate. Nothing is recorded or analyzed without your clear consent.',
+        },
+        {
+          title: 'Gentle Pattern Awareness',
+          desc: 'Helps you notice when stress triggers occur over time without harsh evaluations or scorekeeping.',
         },
       ],
     },
@@ -90,6 +97,10 @@ const featureConfigs = {
           title: 'Reflective Continuity',
           desc: 'Build self-trust by noticing which practices consistently bring you back to equilibrium over time.',
         },
+        {
+          title: 'Micro-Pacing Alignment',
+          desc: 'Matches the duration and intensity of suggestions to your available time and present energy level.',
+        },
       ],
     },
   },
@@ -119,6 +130,10 @@ const featureConfigs = {
         {
           title: 'Frictionless Access',
           desc: 'Readily accessible on desktop and mobile devices without requiring extra equipment or preparation.',
+        },
+        {
+          title: 'Evidence-Inspired Practices',
+          desc: 'Rooted in established autonomic nervous system calming techniques and mindful attention training.',
         },
       ],
     },
@@ -150,6 +165,10 @@ const featureConfigs = {
           title: 'Emotional Sovereignty',
           desc: 'Recognizes that emotional fluctuations are an authentic human reality, not a personal flaw.',
         },
+        {
+          title: 'Unconditional Confidentiality',
+          desc: 'Reflect without apprehension knowing your internal journey stays entirely private.',
+        },
       ],
     },
   },
@@ -179,6 +198,10 @@ const featureConfigs = {
         {
           title: 'One-Click Data Purge',
           desc: 'Inspect your history or reset your local session data at any time directly through application preferences.',
+        },
+        {
+          title: 'Hardware Permission Clarity',
+          desc: 'Explicit visual indicators inform you whenever microphone or camera permissions are active.',
         },
       ],
     },
@@ -210,6 +233,122 @@ const featureConfigs = {
           title: 'Sustainable Long-Term Ease',
           desc: 'Encourages gentle consistency over rigorous, difficult-to-maintain wellness regimes.',
         },
+        {
+          title: 'Streak-Free Mindfulness',
+          desc: 'Never penalizes busy days or breaks your flow with guilt-inducing counter resets.',
+        },
+      ],
+    },
+  },
+};
+
+/**
+ * Metric rows config for the Holistic Balance Hub (Right-Side Panel)
+ * Progress bars are subtle decorative indicators only (explicitly non-clinical/non-medical).
+ */
+const metricConfigs = {
+  cognitive: {
+    id: 'cognitive',
+    title: 'Cognitive Pace',
+    status: 'Normal Rhythm',
+    statusDesc: 'Gentle journal reflection',
+    accentColor: '#7C3AED',
+    textColor: 'text-[#7C3AED]',
+    icon: Brain,
+    iconBg: 'bg-[#F5EDFF] text-[#8B5CF6]',
+    badgeBg: 'bg-[#F5EDFF] text-[#7C3AED] border-[#E4D7FA]',
+    barColor: 'bg-[#7C3AED]',
+    barTrack: 'bg-[#F1EDFA]',
+    percent: '72%',
+    modalDetails: {
+      headline: 'Reflective Journal Flow & Cognitive Pacing',
+      overview:
+        'A preview indicator illustrating how CalmSense AI gently reflects your cognitive tempo. By observing the cadence and flow of your written reflections, it helps you recognize when racing thoughts or cognitive fatigue begin to build.',
+      indicatorNote:
+        'Notice: This progress bar and status are subtle decorative indicators for preview on this public landing page. They do not constitute an AI-generated clinical diagnosis or medical score.',
+      points: [
+        {
+          title: 'Reflective Cadence Awareness',
+          desc: 'Notices changes in journaling velocity and typing pauses to foster mindful self-attunement.',
+        },
+        {
+          title: 'Gentle Pause Prompts',
+          desc: 'Offers subtle invitations to pause, breathe, or slow down when text velocity indicates elevated mental rush.',
+        },
+        {
+          title: 'Exploratory & Non-Clinical',
+          desc: 'A reflective mirror to help you self-attune—never a clinical score, psychiatric grading, or cognitive test.',
+        },
+      ],
+    },
+  },
+  somatic: {
+    id: 'somatic',
+    title: 'Somatic Breath Cadence',
+    status: 'Grounded',
+    statusDesc: 'Smooth 4–4 pacing',
+    accentColor: '#0D9488',
+    textColor: 'text-[#0D9488]',
+    icon: Wind,
+    iconBg: 'bg-[#E6F9F3] text-[#0D9488]',
+    badgeBg: 'bg-[#E6F9F3] text-[#0D9488] border-[#CCFBF1]',
+    barColor: 'bg-[#0D9488]',
+    barTrack: 'bg-[#E6F9F3]',
+    percent: '84%',
+    modalDetails: {
+      headline: 'Somatic Breath Cadence & Autonomic Balance',
+      overview:
+        'A visual preview demonstrating how CalmSense AI provides evidence-inspired somatic grounding. Rhythmic breath pacing aids the parasympathetic nervous system in restoring natural equilibrium during moments of tension.',
+      indicatorNote:
+        'Notice: This progress bar is a subtle decorative indicator illustrating guided breath awareness. It is not connected to medical sensors or clinical bio-monitoring hardware.',
+      points: [
+        {
+          title: '4–4 Breath Rhythm Guidance',
+          desc: 'Visual guidance for balanced 4-second inhalation and 4-second exhalation to counteract shallow stress breathing.',
+        },
+        {
+          title: 'Vagus Nerve Engagement',
+          desc: 'Calibrated rhythm intervals stimulate the body’s natural relaxation response without physical strain.',
+        },
+        {
+          title: 'Immediate Micro-Grounding',
+          desc: 'Designed for quick 60-to-120-second physiological resets between demanding work or academic tasks.',
+        },
+      ],
+    },
+  },
+  sensor: {
+    id: 'sensor',
+    title: 'On-Device Sensor Guard',
+    status: '100% Private',
+    statusDesc: 'Zero audio/video saved',
+    accentColor: '#0284C7',
+    textColor: 'text-[#0284C7]',
+    icon: Lock,
+    iconBg: 'bg-[#E0F2FE] text-[#0284C7]',
+    badgeBg: 'bg-[#E0F2FE] text-[#0284C7] border-[#BAE6FD]',
+    barColor: 'bg-[#0284C7]',
+    barTrack: 'bg-[#E0F2FE]',
+    percent: '92%',
+    modalDetails: {
+      headline: 'On-Device Sensor Guard & Privacy Architecture',
+      overview:
+        'A demonstration of CalmSense AI’s zero-cloud biometric architecture. All vocal prosody and optional webcam signals are analyzed strictly in local device memory without sending raw audio or video to external servers.',
+      indicatorNote:
+        'Notice: This badge and indicator demonstrate our strict client-side privacy architecture and zero biometric data retention commitment.',
+      points: [
+        {
+          title: 'Local Client-Side Inference',
+          desc: 'Speech rhythm and facial expression cues process in browser memory and disappear immediately after session completion.',
+        },
+        {
+          title: 'Zero Biometric Archival',
+          desc: 'Raw audio, microphone streams, and video frames are never recorded, transmitted, or stored on remote databases.',
+        },
+        {
+          title: 'Complete User Sovereignty',
+          desc: 'You maintain granular control to enable or disable microphone and camera permissions with a single toggle.',
+        },
       ],
     },
   },
@@ -217,24 +356,32 @@ const featureConfigs = {
 
 export default function UniqueFeaturesSection() {
   const [selectedFeature, setSelectedFeature] = useState(null);
+  const [selectedMetric, setSelectedMetric] = useState(null);
 
   const handleOpenFeature = (feature) => {
+    setSelectedMetric(null);
     setSelectedFeature(feature);
   };
 
-  const handleCloseFeature = useCallback(() => {
+  const handleOpenMetric = (metric) => {
     setSelectedFeature(null);
+    setSelectedMetric(metric);
+  };
+
+  const handleClose = useCallback(() => {
+    setSelectedFeature(null);
+    setSelectedMetric(null);
   }, []);
 
   // Keyboard accessibility: Escape key closes modal & lock background scroll
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        handleCloseFeature();
+        handleClose();
       }
     };
 
-    if (selectedFeature) {
+    if (selectedFeature || selectedMetric) {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
     } else {
@@ -245,7 +392,7 @@ export default function UniqueFeaturesSection() {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [selectedFeature, handleCloseFeature]);
+  }, [selectedFeature, selectedMetric, handleClose]);
 
   return (
     <section
@@ -374,12 +521,19 @@ export default function UniqueFeaturesSection() {
 
                 {/* Bottom Row: Circular Arrow Button on Right */}
                 <div className="relative z-10 flex justify-end mt-2.5 pt-0.5">
-                  <div
-                    className={`w-7.5 h-7.5 rounded-full ${config.arrowBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 shadow-2xs`}
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleOpenFeature(feature);
+                    }}
+                    className={`w-7.5 h-7.5 rounded-full ${config.arrowBg} flex items-center justify-center shrink-0 transition-all duration-200 group-hover:translate-x-1 group-hover:scale-110 shadow-2xs cursor-pointer`}
                     title={`View ${feature.title} details`}
+                    aria-label={`View ${feature.title} details`}
                   >
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
-                  </div>
+                  </button>
                 </div>
               </div>
             );
@@ -595,85 +749,61 @@ export default function UniqueFeaturesSection() {
               </div>
             </div>
 
-            {/* Middle: Three Prominent White Metric Cards with Balanced Vertical Spacing */}
+            {/* Middle: Three Prominent Clickable White Metric Cards with Balanced Vertical Spacing */}
             <div className="relative z-10 flex-1 flex flex-col justify-center space-y-3 sm:space-y-3.5 my-3 sm:my-3.5">
-              {/* Card 1: Cognitive Pace */}
-              <div className="bg-white/95 backdrop-blur-xs rounded-2xl p-3.5 sm:p-4 border border-[#ECE6F6] shadow-[0_4px_20px_rgba(124,92,250,0.06)] hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#F5EDFF] text-[#8B5CF6] flex items-center justify-center shrink-0 shadow-2xs">
-                    <Brain className="w-5 h-5" strokeWidth={2.2} />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[13.5px] sm:text-sm font-bold text-[#0F172A] truncate">
-                      Cognitive Pace
-                    </div>
-                    <div className="text-xs text-[#64748B] font-normal truncate mt-0.5">
-                      Gentle journal reflection
-                    </div>
-                  </div>
-                </div>
+              {Object.values(metricConfigs).map((metric) => {
+                const MetricIcon = metric.icon;
 
-                <div className="text-right shrink-0">
-                  <span className="text-xs font-bold text-[#7C3AED]">
-                    Normal Rhythm
-                  </span>
-                  <div className="w-24 sm:w-28 h-2 bg-[#F1EDFA] rounded-full mt-1.5 overflow-hidden">
-                    <div className="w-[72%] h-full bg-[#7C3AED] rounded-full" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 2: Somatic Breath Cadence */}
-              <div className="bg-white/95 backdrop-blur-xs rounded-2xl p-3.5 sm:p-4 border border-[#ECE6F6] shadow-[0_4px_20px_rgba(124,92,250,0.06)] hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#E6F9F3] text-[#0D9488] flex items-center justify-center shrink-0 shadow-2xs">
-                    <Wind className="w-5 h-5" strokeWidth={2.2} />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[13.5px] sm:text-sm font-bold text-[#0F172A] truncate">
-                      Somatic Breath Cadence
+                return (
+                  <div
+                    key={metric.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-haspopup="dialog"
+                    aria-label={`Learn more about ${metric.title}`}
+                    onClick={() => handleOpenMetric(metric)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleOpenMetric(metric);
+                      }
+                    }}
+                    className="bg-white/95 backdrop-blur-xs rounded-2xl p-3.5 sm:p-4 border border-[#ECE6F6] hover:border-[#DDD0F6] shadow-[0_4px_20px_rgba(124,92,250,0.06)] hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-3 cursor-pointer group select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className={`w-10 h-10 rounded-xl ${metric.iconBg} flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform duration-200`}
+                      >
+                        <MetricIcon className="w-5 h-5" strokeWidth={2.2} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[13.5px] sm:text-sm font-bold text-[#0F172A] group-hover:text-[#7C3AED] transition-colors truncate">
+                          {metric.title}
+                        </div>
+                        <div className="text-xs text-[#64748B] font-normal truncate mt-0.5">
+                          {metric.statusDesc}
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-xs text-[#64748B] font-normal truncate mt-0.5">
-                      Smooth 4–4 pacing
-                    </div>
-                  </div>
-                </div>
 
-                <div className="text-right shrink-0">
-                  <span className="text-xs font-bold text-[#0D9488]">
-                    Grounded
-                  </span>
-                  <div className="w-24 sm:w-28 h-2 bg-[#E6F9F3] rounded-full mt-1.5 overflow-hidden">
-                    <div className="w-[84%] h-full bg-[#0D9488] rounded-full" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 3: On-Device Sensor Guard */}
-              <div className="bg-white/95 backdrop-blur-xs rounded-2xl p-3.5 sm:p-4 border border-[#ECE6F6] shadow-[0_4px_20px_rgba(124,92,250,0.06)] hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center shrink-0 shadow-2xs">
-                    <Lock className="w-5 h-5" strokeWidth={2.2} />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[13.5px] sm:text-sm font-bold text-[#0F172A] truncate">
-                      On-Device Sensor Guard
-                    </div>
-                    <div className="text-xs text-[#64748B] font-normal truncate mt-0.5">
-                      Zero audio/video saved
+                    <div className="text-right shrink-0">
+                      <div className="flex items-center justify-end gap-1.5">
+                        <span className={`text-xs font-bold ${metric.textColor}`}>
+                          {metric.status}
+                        </span>
+                        <ArrowRight className="w-3 h-3 text-[#7C3AED] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0" />
+                      </div>
+                      {/* Subtle Decorative Progress Indicator (strictly illustrative, non-medical) */}
+                      <div className={`w-24 sm:w-28 h-2 ${metric.barTrack} rounded-full mt-1.5 overflow-hidden`}>
+                        <div
+                          className={`h-full ${metric.barColor} rounded-full transition-all duration-300`}
+                          style={{ width: metric.percent }}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-
-                <div className="text-right shrink-0">
-                  <span className="text-xs font-bold text-[#0284C7]">
-                    100% Private
-                  </span>
-                  <div className="w-24 sm:w-28 h-2 bg-[#E0F2FE] rounded-full mt-1.5 overflow-hidden">
-                    <div className="w-[92%] h-full bg-[#0284C7] rounded-full" />
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
 
             {/* Bottom: Lavender Non-Clinical Standard Box */}
@@ -689,7 +819,7 @@ export default function UniqueFeaturesSection() {
       </div>
 
       {/* =========================================================================
-          FEATURE DETAILS MODAL (ACCESSIBLE, CLEAN, & RESPONSIVE)
+          FEATURE DETAILS MODAL (POPUP FOR 6 FEATURE CARDS)
           ========================================================================= */}
       {selectedFeature && (
         <div
@@ -698,7 +828,7 @@ export default function UniqueFeaturesSection() {
           aria-labelledby="unique-feature-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-y-auto bg-slate-950/50 backdrop-blur-sm animate-fade-in"
           onClick={(e) => {
-            if (e.target === e.currentTarget) handleCloseFeature();
+            if (e.target === e.currentTarget) handleClose();
           }}
         >
           {(() => {
@@ -737,7 +867,7 @@ export default function UniqueFeaturesSection() {
 
                   <button
                     type="button"
-                    onClick={handleCloseFeature}
+                    onClick={handleClose}
                     className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-[#1E1B4B] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                     aria-label="Close dialog"
                   >
@@ -783,12 +913,138 @@ export default function UniqueFeaturesSection() {
                 {/* Modal Footer */}
                 <div className="relative z-10 px-6 sm:px-7 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3">
                   <div className="text-[11px] text-slate-400 font-normal">
-                    CalmSense AI &bull; Our Distinction
+                    CalmSense AI &bull; Feature Distinction
                   </div>
 
                   <button
                     type="button"
-                    onClick={handleCloseFeature}
+                    onClick={handleClose}
+                    className="px-5 py-2 rounded-full bg-[#1E1B4B] hover:bg-[#2E286E] text-white text-xs font-semibold transition-all shadow-xs cursor-pointer hover:shadow-md"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      )}
+
+      {/* =========================================================================
+          METRIC DETAILS MODAL (POPUP FOR RIGHT-SIDE PANEL ROWS)
+          ========================================================================= */}
+      {selectedMetric && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="unique-metric-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-y-auto bg-slate-950/50 backdrop-blur-sm animate-fade-in"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) handleClose();
+          }}
+        >
+          {(() => {
+            const MetricIcon = selectedMetric.icon;
+            const details = selectedMetric.modalDetails;
+
+            return (
+              <div className="relative w-full max-w-lg bg-white rounded-3xl sm:rounded-[32px] border border-purple-200/80 shadow-[0_20px_50px_rgba(124,92,250,0.16)] overflow-hidden my-auto animate-scale-up font-sans">
+                {/* Top Subtle Ambient Glow */}
+                <div className="absolute top-0 right-0 w-64 h-32 bg-gradient-to-bl from-purple-200/35 via-teal-100/20 to-transparent rounded-bl-full pointer-events-none -z-0" />
+
+                {/* Modal Header */}
+                <div className="relative z-10 px-6 sm:px-7 pt-6 pb-4 border-b border-slate-100 flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-xs ${selectedMetric.iconBg}`}
+                    >
+                      <MetricIcon className="w-5.5 h-5.5" strokeWidth={2.2} />
+                    </div>
+
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span
+                          className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${selectedMetric.badgeBg}`}
+                        >
+                          {selectedMetric.status}
+                        </span>
+                        <span className="text-[11px] text-slate-400 font-medium">
+                          Demonstrative Signal
+                        </span>
+                      </div>
+                      <h3
+                        id="unique-metric-modal-title"
+                        className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight leading-snug"
+                      >
+                        {selectedMetric.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-[#1E1B4B] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    aria-label="Close dialog"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Modal Body Content */}
+                <div className="relative z-10 p-6 sm:p-7 max-h-[70vh] overflow-y-auto space-y-4 text-slate-700 text-xs sm:text-sm leading-relaxed">
+                  {/* Overview Card */}
+                  <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FAF7FF] via-[#F6F0FE] to-[#F3EAFF] border border-[#E9DEFF]">
+                    <h4 className="font-bold text-[#0F172A] text-sm mb-1">
+                      {details.headline}
+                    </h4>
+                    <p className="text-slate-600 font-normal leading-relaxed">
+                      {details.overview}
+                    </p>
+                  </div>
+
+                  {/* Subtle Decorative Clarification Callout */}
+                  <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 flex items-start gap-2.5 text-xs text-slate-600">
+                    <Info className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" />
+                    <p className="leading-relaxed">
+                      {details.indicatorNote}
+                    </p>
+                  </div>
+
+                  {/* Key Pillars */}
+                  <div className="space-y-2.5 pt-1">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      How CalmSense AI Approaches This
+                    </h4>
+
+                    {details.points.map((pt, i) => (
+                      <div
+                        key={i}
+                        className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-1"
+                      >
+                        <div className="flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0" />
+                          <h5 className="font-bold text-[#0F172A] text-xs sm:text-sm">
+                            {pt.title}
+                          </h5>
+                        </div>
+                        <p className="text-xs text-slate-500 leading-relaxed font-normal pl-6">
+                          {pt.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Modal Footer */}
+                <div className="relative z-10 px-6 sm:px-7 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3">
+                  <div className="text-[11px] text-slate-400 font-normal">
+                    Holistic Balance Hub &bull; Exploratory Preview
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleClose}
                     className="px-5 py-2 rounded-full bg-[#1E1B4B] hover:bg-[#2E286E] text-white text-xs font-semibold transition-all shadow-xs cursor-pointer hover:shadow-md"
                   >
                     Close
