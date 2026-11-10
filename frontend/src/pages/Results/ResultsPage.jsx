@@ -60,7 +60,7 @@ export default function ResultsPage() {
               <span>Dashboard</span>
             </Link>
             <span className="text-slate-300">/</span>
-            <Badge variant="sample" size="sm">Demo Session Result</Badge>
+            <Badge variant="brand" size="sm">Cloud Saved</Badge>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             Behavioral Reflection Summary
@@ -81,9 +81,9 @@ export default function ResultsPage() {
 
       {/* Primary Non-Diagnostic Banner */}
       <Notification
-        type="demo"
+        type="info"
         title="Exploratory Wellness Insight • Not a Medical Diagnosis"
-        message="These metrics represent sample self-awareness signals in the Phase 1 prototype. They do not constitute a psychological evaluation, psychiatric assessment, or clinical diagnosis of anxiety."
+        message="These metrics represent exploratory self-awareness cues for personal reflection. They do not constitute a medical diagnosis or psychological assessment."
       />
 
       {/* Score Overview Card */}

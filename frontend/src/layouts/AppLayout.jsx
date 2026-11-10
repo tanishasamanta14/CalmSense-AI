@@ -3,15 +3,29 @@ import { Outlet, Navigate, useLocation } from 'react-router-dom';
 import Sidebar from '../components/layout/Sidebar';
 import Header from '../components/layout/Header';
 import DisclaimerBanner from '../components/common/DisclaimerBanner';
-import { useAuthDemo } from '../hooks/useAuthDemo';
+import { useAuth } from '../hooks/useAuth';
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { isDemoAuthenticated } = useAuthDemo();
+  const { isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
 
-  // Strict route protection: unauthenticated users cannot enter the app/workspace
-  if (!isDemoAuthenticated) {
+  // 1. Session verification loading state (prevents premature redirects on refresh)
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF9FE] text-slate-600">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-10 h-10 border-3 border-[#7C5CFA] border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs font-semibold text-slate-600 tracking-wide">
+            Verifying your secure session...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. Strict route protection: unauthenticated users cannot enter the app/workspace
+  if (!isAuthenticated) {
     return (
       <Navigate
         to="/login"

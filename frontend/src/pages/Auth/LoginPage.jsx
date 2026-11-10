@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Mail, Sparkles, Lock } from 'lucide-react';
+import { Mail, AlertCircle, CheckCircle2 } from 'lucide-react';
 import Input from '../../components/common/Input';
 import PasswordInput from '../../components/forms/PasswordInput';
 import Button from '../../components/common/Button';
 import Notification from '../../components/common/Notification';
-import { useAuthDemo } from '../../hooks/useAuthDemo';
+import { useAuth } from '../../hooks/useAuth';
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { loginDemo } = useAuthDemo();
-  const [email, setEmail] = useState('alex.chen@calmsense.demo');
-  const [password, setPassword] = useState('demo1234');
+  const { login } = useAuth();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
+  const [apiError, setApiError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const redirectTarget = location.state?.from?.pathname || '/dashboard';
@@ -21,35 +23,42 @@ export default function LoginPage() {
 
   const validate = () => {
     const errs = {};
-    if (!email) {
+    if (!email.trim()) {
       errs.email = 'Email address is required';
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
+    } else if (!/\S+@\S+\.\S+/.test(email.trim())) {
       errs.email = 'Please provide a valid email format';
     }
     if (!password) {
       errs.password = 'Password is required';
     } else if (password.length < 6) {
-      errs.password = 'Password must be at least 6 characters in demo';
+      errs.password = 'Password must be at least 6 characters';
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setApiError('');
     if (!validate()) return;
 
     setIsLoading(true);
-    setTimeout(() => {
-      loginDemo(email);
-      setIsLoading(false);
+    try {
+      await login(email, password);
       navigate(redirectTarget, { replace: true });
-    }, 300);
-  };
-
-  const handleQuickDemoBypass = () => {
-    loginDemo('alex.chen@calmsense.demo');
-    navigate(redirectTarget, { replace: true });
+    } catch (err) {
+      console.error('[CalmSense Auth] Login error:', err);
+      const msg = err.message || '';
+      if (msg.toLowerCase().includes('invalid login credentials')) {
+        setApiError('Incorrect email or password. Please try again.');
+      } else if (msg.toLowerCase().includes('email not confirmed')) {
+        setApiError('Please confirm your email address before logging in. Check your inbox.');
+      } else {
+        setApiError(msg || 'Unable to sign in. Please verify your connection and credentials.');
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -57,22 +66,26 @@ export default function LoginPage() {
       <div className="text-center">
         <h2 className="text-lg font-bold text-slate-900">Welcome Back</h2>
         <p className="text-xs text-slate-500 mt-1">
-          Sign in to access your personal reflection space
+          Sign in to your personal CalmSense AI space
         </p>
       </div>
 
-      {authMessage ? (
+      {authMessage && (
         <Notification
           type="info"
           title="Sign-In Required"
           message={authMessage}
         />
-      ) : (
-        <Notification
-          type="demo"
-          title="Demo Access"
-          message="Sign in below to unlock and explore the CalmSense AI dashboard and interactive tools."
-        />
+      )}
+
+      {apiError && (
+        <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5 animate-in fade-in duration-200">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <div className="flex-1 leading-relaxed">
+            <span className="font-semibold block">Authentication Failed</span>
+            <span>{apiError}</span>
+          </div>
+        </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -81,11 +94,15 @@ export default function LoginPage() {
           id="email"
           type="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
+          }}
           placeholder="your.email@example.com"
           icon={Mail}
           error={errors.email}
           required
+          autoComplete="email"
         />
 
         <div>
@@ -93,9 +110,13 @@ export default function LoginPage() {
             label="Password"
             id="password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (errors.password) setErrors((prev) => ({ ...prev, password: '' }));
+            }}
             error={errors.password}
             required
+            autoComplete="current-password"
           />
           <div className="flex justify-end mt-1.5">
             <Link
@@ -112,35 +133,16 @@ export default function LoginPage() {
           variant="primary"
           size="md"
           isLoading={isLoading}
-          className="w-full"
+          className="w-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] hover:from-[#5558EE] hover:to-[#7C4EF4]"
         >
-          Sign In (Simulated)
+          {isLoading ? 'Signing In...' : 'Sign In'}
         </Button>
       </form>
 
-      <div className="relative my-4">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-slate-100" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-white px-2 text-slate-400 text-[10px]">Or Instant Access</span>
-        </div>
-      </div>
-
-      <Button
-        variant="lavender"
-        size="md"
-        className="w-full"
-        icon={Sparkles}
-        onClick={handleQuickDemoBypass}
-      >
-        Enter Dashboard Directly (Demo)
-      </Button>
-
-      <div className="text-center text-xs text-slate-500 pt-2">
+      <div className="text-center text-xs text-slate-500 pt-2 border-t border-slate-100">
         Don't have an account?{' '}
         <Link to="/signup" className="font-semibold text-teal-700 hover:text-teal-800">
-          Create demo account
+          Create account
         </Link>
       </div>
     </div>

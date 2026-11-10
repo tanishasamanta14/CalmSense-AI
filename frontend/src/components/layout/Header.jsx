@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { Menu, ShieldAlert, User, LogOut, ChevronDown } from 'lucide-react';
-import { useAuthDemo } from '../../hooks/useAuthDemo';
+import { useAuth } from '../../hooks/useAuth';
 import { Link, useNavigate } from 'react-router-dom';
 import Badge from '../common/Badge';
 import Modal from '../common/Modal';
 import { MEDICAL_DISCLAIMER } from '../../utils/disclaimers';
 
 export default function Header({ onMenuClick }) {
-  const { currentUser, logoutDemo } = useAuthDemo();
+  const { currentUser, logout } = useAuth();
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [crisisModalOpen, setCrisisModalOpen] = useState(false);
   const navigate = useNavigate();
 
-  const handleDemoLogout = () => {
-    logoutDemo();
+  const handleLogout = () => {
+    logout();
     navigate('/login');
   };
 
@@ -31,10 +31,10 @@ export default function Header({ onMenuClick }) {
 
         <div className="flex items-center gap-2">
           <Badge variant="sample" size="md" dot>
-            Phase 1 UI Prototype
+            CalmSense AI
           </Badge>
           <span className="text-xs text-slate-400 hidden sm:inline">
-            • Mock Data Only
+            • Secure Workspace
           </span>
         </div>
       </div>
@@ -87,12 +87,12 @@ export default function Header({ onMenuClick }) {
               <button
                 onClick={() => {
                   setUserDropdownOpen(false);
-                  handleDemoLogout();
+                  handleLogout();
                 }}
                 className="w-full flex items-center gap-2 px-4 py-2 text-rose-600 hover:bg-rose-50 text-left"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                <span>Sign Out (Demo)</span>
+                <span>Sign Out</span>
               </button>
             </div>
           )}

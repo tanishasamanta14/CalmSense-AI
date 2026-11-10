@@ -1,28 +1,41 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, CheckCircle2 } from 'lucide-react';
+import { Mail, CheckCircle2, AlertCircle } from 'lucide-react';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
-import Notification from '../../components/common/Notification';
+import { useAuth } from '../../hooks/useAuth';
 
 export default function ForgotPasswordPage() {
+  const { resetPassword } = useAuth();
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+  const [apiError, setApiError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email) {
+    setApiError('');
+    if (!email.trim()) {
       setError('Please enter your email');
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(email.trim())) {
+      setError('Please provide a valid email format');
       return;
     }
     setError('');
     setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
+
+    try {
+      await resetPassword(email);
       setSubmitted(true);
-    }, 400);
+    } catch (err) {
+      console.error('[CalmSense Auth] Password reset error:', err);
+      setApiError(err.message || 'Unable to send reset instructions. Please verify the email.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -30,18 +43,28 @@ export default function ForgotPasswordPage() {
       <div className="text-center">
         <h2 className="text-lg font-bold text-slate-900">Reset Password</h2>
         <p className="text-xs text-slate-500 mt-1">
-          Receive a simulation link to reset your demo access
+          Receive a secure link to reset your account password
         </p>
       </div>
 
+      {apiError && (
+        <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5 animate-in fade-in duration-200">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <div className="flex-1 leading-relaxed">
+            <span className="font-semibold block">Password Reset Error</span>
+            <span>{apiError}</span>
+          </div>
+        </div>
+      )}
+
       {submitted ? (
-        <div className="space-y-4 text-center">
-          <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+        <div className="space-y-4 text-center animate-in fade-in duration-300">
+          <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-100">
             <CheckCircle2 className="w-6 h-6" />
           </div>
-          <h4 className="text-sm font-semibold text-slate-800">Demo Reset Triggered</h4>
+          <h4 className="text-sm font-semibold text-slate-800">Check Your Email</h4>
           <p className="text-xs text-slate-600 leading-relaxed">
-            In a production environment, an email would be delivered to <strong>{email}</strong>. For this Phase 1 prototype, you can proceed directly to the dashboard.
+            If an account is associated with <strong>{email}</strong>, password reset instructions have been dispatched.
           </p>
           <div className="pt-2">
             <Link to="/login">
@@ -53,22 +76,20 @@ export default function ForgotPasswordPage() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Notification
-            type="info"
-            title="Demo Password Recovery"
-            message="Demonstration interface. Enter any valid email to see client feedback."
-          />
-
           <Input
             label="Account Email"
             id="reset-email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (error) setError('');
+            }}
             placeholder="your.email@example.com"
             icon={Mail}
             error={error}
             required
+            autoComplete="email"
           />
 
           <Button
@@ -76,12 +97,12 @@ export default function ForgotPasswordPage() {
             variant="primary"
             size="md"
             isLoading={isLoading}
-            className="w-full"
+            className="w-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] hover:from-[#5558EE] hover:to-[#7C4EF4]"
           >
-            Send Reset Instructions (Demo)
+            {isLoading ? 'Sending Instructions...' : 'Send Reset Link'}
           </Button>
 
-          <div className="text-center text-xs text-slate-500 pt-2">
+          <div className="text-center text-xs text-slate-500 pt-2 border-t border-slate-100">
             Remembered your credentials?{' '}
             <Link to="/login" className="font-semibold text-teal-700 hover:text-teal-800">
               Back to Sign In

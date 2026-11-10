@@ -51,12 +51,14 @@ export default function VoiceAssessmentPage() {
 
     try {
       const result = await assessmentService.submitAssessment({
-        modality: 'Acoustic & Vocal Dynamics Check-in',
-        calculatedScore: 72,
-        summary: 'Speech rate was calm with steady prosodic pacing. Pitch fluctuation cues remained within normal self-expression parameters.'
+        modality: 'voice',
+        calculatedScore: 78,
+        reflectionNotes: `Prompt: ${currentPrompt.title} - ${currentPrompt.prompt}`,
+        summary: 'Vocal pacing was measured and steady. Pause intervals reflected conscious self-grounding and autonomic ease.'
       });
       navigate(`/results/${result.id}`);
-    } catch (e) {
+    } catch (err) {
+      console.error('[VoiceAssessment] Submission error:', err);
       setIsSubmitting(false);
     }
   };

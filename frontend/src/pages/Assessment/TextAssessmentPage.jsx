@@ -42,14 +42,16 @@ export default function TextAssessmentPage() {
       const calculatedScore = Math.round((q1Score + q2Score) / 2);
 
       const result = await assessmentService.submitAssessment({
-        modality: 'Mindful Journal Reflection',
+        modality: 'text',
         calculatedScore,
-        summary: `Your self-reflection reflects a calmness index of ${calculatedScore}/100. Pacing was thoughtful with moments of gentle awareness.`
+        reflectionNotes: answers.q3?.trim() || null,
+        summary: `Your self-reflection reflects an exploratory calmness index of ${calculatedScore}/100. Observations indicate conscious engagement with inward pacing.`
       });
 
       navigate(`/results/${result.id}`);
     } catch (err) {
-      setError('An error occurred in demo submission.');
+      console.error('[TextAssessment] Error saving reflection:', err);
+      setError(err.message || 'Unable to save reflection session. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -66,7 +68,7 @@ export default function TextAssessmentPage() {
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Assessment Choices</span>
         </Link>
-        <Badge variant="sample" size="sm">Self-Report Demo</Badge>
+        <Badge variant="brand" size="sm">Cloud Synced</Badge>
       </div>
 
       <div>
@@ -156,8 +158,9 @@ export default function TextAssessmentPage() {
             size="md"
             isLoading={isSubmitting}
             icon={ArrowRight}
+            className="bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]"
           >
-            Generate Reflection Insights (Demo)
+            Save & Generate Insights
           </Button>
         </div>
       </form>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { AuthDemoProvider } from './hooks/useAuthDemo';
+import { AuthProvider } from './context/AuthContext';
 
 // Layouts
 import PublicLayout from './layouts/PublicLayout';
@@ -28,7 +28,7 @@ import NotFoundPage from './pages/NotFound/NotFoundPage';
 
 export default function App() {
   return (
-    <AuthDemoProvider>
+    <AuthProvider>
       <BrowserRouter>
         <Routes>
           {/* Public Landing & Marketing */}
@@ -63,6 +63,6 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
-    </AuthDemoProvider>
+    </AuthProvider>
   );
 }

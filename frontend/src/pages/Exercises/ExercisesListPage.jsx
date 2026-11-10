@@ -14,16 +14,26 @@ import {
   Clock,
   ArrowRight,
   Sparkles,
-  Check
+  Check,
+  Flame,
+  CheckCircle2
 } from 'lucide-react';
 
 export default function ExercisesListPage() {
   const [exercises, setExercises] = useState([]);
   const [filter, setFilter] = useState('all');
   const [activeModalExercise, setActiveModalExercise] = useState(null);
+  const [userStats, setUserStats] = useState(null);
+  const [logSuccess, setLogSuccess] = useState('');
+  const [isLogging, setIsLogging] = useState(false);
+
+  const loadStats = () => {
+    exerciseService.getUserExerciseStats().then(setUserStats).catch(() => {});
+  };
 
   useEffect(() => {
     exerciseService.getExercises(filter).then(setExercises);
+    loadStats();
   }, [filter]);
 
   const categories = [
@@ -43,23 +53,73 @@ export default function ExercisesListPage() {
     }
   };
 
+  const handleLogModalExercise = async (ex) => {
+    setIsLogging(true);
+    try {
+      const durationMins = parseInt(ex.duration) || 3;
+      await exerciseService.logCompletedExercise({
+        exerciseId: ex.id,
+        exerciseTitle: ex.title,
+        category: ex.category,
+        durationSeconds: durationMins * 60,
+        cyclesCompleted: 1,
+      });
+      loadStats();
+      setLogSuccess(`Logged "${ex.title}" to your personal wellness history.`);
+      setActiveModalExercise(null);
+      setTimeout(() => setLogSuccess(''), 3500);
+    } catch (err) {
+      console.error('[ExercisesListPage] Log error:', err);
+    } finally {
+      setIsLogging(false);
+    }
+  };
+
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Page Header */}
-      <div>
-        <div className="flex items-center gap-2 mb-1.5">
-          <Badge variant="mint" size="sm">
-            Self-Regulation Library
-          </Badge>
-          <span className="text-xs text-slate-400">• Non-Clinical Wellness</span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2 mb-1.5">
+            <Badge variant="mint" size="sm">
+              Self-Regulation Library
+            </Badge>
+            <span className="text-xs text-slate-400">• Non-Clinical Wellness</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            Grounding & Somatic Interventions
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
+            Gentle, evidence-informed protocols designed to soothe elevated tension signals and restore autonomic balance.
+          </p>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-          Grounding & Somatic Interventions
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
-          Gentle, evidence-informed protocols designed to soothe elevated tension signals and restore autonomic balance.
-        </p>
+
+        {/* User Practice Stats Summary */}
+        {userStats && userStats.totalSessions > 0 && (
+          <div className="flex items-center gap-3 bg-white p-3 rounded-2xl border border-slate-100 shadow-xs">
+            <div className="text-right">
+              <span className="block text-xs font-bold text-slate-900">
+                {userStats.totalSessions} {userStats.totalSessions === 1 ? 'Session' : 'Sessions'} Logged
+              </span>
+              <span className="block text-[11px] text-teal-700 font-medium">
+                {userStats.totalMinutes} total minutes
+              </span>
+            </div>
+            <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-4 h-4" />
+            </div>
+          </div>
+        )}
       </div>
+
+      {logSuccess && (
+        <Notification
+          type="success"
+          title="Session Recorded"
+          message={logSuccess}
+          onClose={() => setLogSuccess('')}
+        />
+      )}
 
       {/* Filter Tabs */}
       <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -67,10 +127,10 @@ export default function ExercisesListPage() {
           <button
             key={cat.id}
             onClick={() => setFilter(cat.id)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
               filter === cat.id
-                ? 'bg-teal-700 text-white shadow-2xs'
-                : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                ? 'bg-[#7C5CFA] text-white shadow-xs'
+                : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
             }`}
           >
             {cat.label}
@@ -78,50 +138,59 @@ export default function ExercisesListPage() {
         ))}
       </div>
 
-      {/* Exercises Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Exercise Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {exercises.map((ex) => {
-          const IconComponent = getExerciseIcon(ex.icon);
-          const isBreathing = ex.id === 'box-breathing';
+          const Icon = getExerciseIcon(ex.icon);
+          const isInteractive = ex.id === 'box-breathing';
 
           return (
             <Card
               key={ex.id}
               hoverEffect
-              className="p-6 border-slate-100 flex flex-col justify-between space-y-4"
+              className="p-6 flex flex-col justify-between border-slate-100 space-y-4"
             >
-              <div>
-                <div className="flex items-start justify-between mb-3">
-                  <div className="p-3 rounded-2xl bg-teal-50 text-teal-700 border border-teal-100">
-                    <IconComponent className="w-5 h-5" />
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="p-3 rounded-2xl bg-teal-50 text-teal-700 border border-teal-100/60">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <Badge variant="sample" size="sm">{ex.intensity}</Badge>
-                    <Badge variant="healthy" size="sm">{ex.tag}</Badge>
-                  </div>
+                  <Badge variant="default" size="sm">
+                    {ex.category}
+                  </Badge>
                 </div>
 
-                <h3 className="text-base font-semibold text-slate-900 mb-1">
-                  {ex.title}
-                </h3>
-
-                <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-3">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{ex.duration}</span>
-                  <span>•</span>
-                  <span>{ex.category}</span>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 leading-snug">
+                    {ex.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                    {ex.description}
+                  </p>
                 </div>
-
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {ex.description}
-                </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100">
-                {isBreathing ? (
-                  <Link to="/exercises/breathing" className="block">
-                    <Button variant="primary" size="sm" className="w-full" icon={ArrowRight}>
-                      Start Interactive Box Breathing
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center gap-4 text-xs text-slate-400">
+                  <div className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>{ex.duration}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Sparkles className="w-3.5 h-3.5 text-teal-600" />
+                    <span>{ex.intensity}</span>
+                  </div>
+                </div>
+
+                {isInteractive ? (
+                  <Link to="/exercises/breathing" className="block w-full">
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      icon={ArrowRight}
+                      className="w-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]"
+                    >
+                      Start Interactive Session
                     </Button>
                   </Link>
                 ) : (
@@ -162,13 +231,22 @@ export default function ExercisesListPage() {
                 <li>Take a slow, easeful breath through the abdomen.</li>
               </ol>
             </div>
-            <div className="flex justify-end pt-2">
+            <div className="flex justify-between items-center pt-2">
               <Button
-                variant="primary"
+                variant="ghost"
                 size="sm"
                 onClick={() => setActiveModalExercise(null)}
               >
-                Mark Completed (Demo)
+                Close
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                isLoading={isLogging}
+                onClick={() => handleLogModalExercise(activeModalExercise)}
+                className="bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]"
+              >
+                Log Completed Practice
               </Button>
             </div>
           </div>

@@ -6,7 +6,7 @@ import {
   ArrowRight,
   Smile
 } from 'lucide-react';
-import { useAuthDemo } from '../../hooks/useAuthDemo';
+import { useAuth } from '../../hooks/useAuth';
 import { assessmentService } from '../../services/assessmentService';
 import { analyticsService } from '../../services/analyticsService';
 import WellnessScoreCard from '../../components/dashboard/WellnessScoreCard';
@@ -21,24 +21,39 @@ import Slider from '../../components/forms/Slider';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
 export default function DashboardPage() {
-  const { currentUser } = useAuthDemo();
+  const { currentUser } = useAuth();
   const [assessments, setAssessments] = useState([]);
   const [trends, setTrends] = useState([]);
   const [checkInModalOpen, setCheckInModalOpen] = useState(false);
   const [checkInScore, setCheckInScore] = useState(75);
   const [checkInLogged, setCheckInLogged] = useState(false);
 
+  const loadDashboardData = () => {
+    assessmentService.getHistory().then(setAssessments).catch(() => {});
+    analyticsService.getWeeklyTrends().then(setTrends).catch(() => {});
+  };
+
   useEffect(() => {
-    assessmentService.getHistory().then(setAssessments);
-    analyticsService.getWeeklyTrends().then(setTrends);
+    loadDashboardData();
   }, []);
 
-  const handleLogCheckIn = () => {
-    setCheckInLogged(true);
-    setTimeout(() => {
+  const handleLogCheckIn = async () => {
+    try {
+      await assessmentService.submitAssessment({
+        modality: 'text',
+        calculatedScore: checkInScore,
+        summary: `Quick autonomic baseline rating: ${checkInScore}/100 recorded via dashboard.`
+      });
+      setCheckInLogged(true);
+      loadDashboardData();
+      setTimeout(() => {
+        setCheckInModalOpen(false);
+        setCheckInLogged(false);
+      }, 800);
+    } catch (err) {
+      console.error('[Dashboard] Error logging quick check-in:', err);
       setCheckInModalOpen(false);
-      setCheckInLogged(false);
-    }, 900);
+    }
   };
 
   return (
@@ -92,7 +107,7 @@ export default function DashboardPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-semibold text-slate-800">Weekly Serenity Curve</h3>
-                <Badge variant="sample" size="sm">Sample Data</Badge>
+                <Badge variant="brand" size="sm">Real Trends</Badge>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
                 Fluctuation of composite calm markers over 7 days

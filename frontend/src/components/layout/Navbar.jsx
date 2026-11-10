@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Search, LayoutDashboard, LogOut, ArrowRight, Activity, Wind, MessageSquareHeart, BarChart3, ShieldCheck } from 'lucide-react';
 import Logo from '../common/Logo';
 import Button from '../common/Button';
-import { useAuthDemo } from '../../hooks/useAuthDemo';
+import { useAuth } from '../../hooks/useAuth';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -12,7 +12,7 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
   const location = useLocation();
   const navigate = useNavigate();
-  const { isDemoAuthenticated, logoutDemo } = useAuthDemo();
+  const { isAuthenticated, logout } = useAuth();
 
   const navLinks = [
     { name: 'Home', href: '#' },
@@ -83,7 +83,7 @@ export default function Navbar() {
   };
 
   const handleLogout = () => {
-    logoutDemo();
+    logout();
     navigate('/');
     setMobileMenuOpen(false);
   };
@@ -137,7 +137,7 @@ export default function Navbar() {
               <Search className="w-4 h-4" />
             </button>
 
-            {isDemoAuthenticated ? (
+            {isAuthenticated ? (
               // Authenticated User Controls
               <div className="flex items-center gap-2.5">
                 <Link to="/dashboard">
@@ -237,7 +237,7 @@ export default function Navbar() {
             </div>
 
             <div className="pt-4 border-t border-[#E8DEF8] flex flex-col gap-2.5">
-              {isDemoAuthenticated ? (
+              {isAuthenticated ? (
                 <>
                   <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)}>
                     <Button variant="primary" size="sm" pill className="w-full text-center bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]">

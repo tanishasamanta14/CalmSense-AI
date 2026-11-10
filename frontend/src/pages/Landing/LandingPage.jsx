@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -35,7 +35,7 @@ import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
 import Logo from '../../components/common/Logo';
 import heroWomanImg from '../../assets/hero-woman.jpg';
-import { useAuthDemo } from '../../hooks/useAuthDemo';
+import { useAuth } from '../../hooks/useAuth';
 
 // New Additive Landing Page Modular Sections
 import WatchStorySection from '../../components/landing/WatchStorySection';
@@ -45,9 +45,135 @@ import FeedbackSection from '../../components/landing/FeedbackSection';
 import AICompanionSection from '../../components/landing/AICompanionSection';
 import FAQSection from '../../components/landing/FAQSection';
 import FeatureHighlightsSection from '../../components/landing/FeatureHighlightsSection';
+import MetricDetailsModal from '../../components/landing/MetricDetailsModal';
+
+// Exploratory Calm Index illustrative sample metrics
+const calmIndexMetrics = [
+  {
+    id: 'prosodic',
+    title: 'Prosodic Calm',
+    percentage: 84,
+    status: 'Steady Cadence',
+    statusColor: 'text-emerald-600',
+    percentColor: 'text-[#7C5CFA]',
+    borderHover: 'hover:border-[#C4B5FD] hover:shadow-[0_4px_16px_rgba(124,92,250,0.12)]',
+    badgeBg: 'bg-[#F5EDFF] text-[#7C5CFA] border-[#E9DEFF]',
+    iconBg: 'bg-[#F5EDFF] text-[#7C5CFA]',
+    category: 'Vocal Cadence Signal',
+    icon: Mic,
+    gradient: { id: 'prosodic-grad', start: '#7C5CFA', end: '#9333EA' },
+    trackColor: '#F3E8FF',
+    headline: 'How Vocal Patterns Reflect Autonomic Balance',
+    overview:
+      'Vocal cadence offers non-verbal physiological cues into your nervous system’s current state. During speech, the autonomic nervous system influences vocal cord tension, respiration regularity, and natural speech pausing without evaluating the sensitive content of what you say.',
+    scoreSampleText:
+      'An 84% illustrative sample indicates steady speech cadence with unhurried phrasing and rhythmic pause intervals, characteristic of parasympathetic stability.',
+    higherScoreDesc:
+      'Reflects relaxed breath support, consistent pitch flow, and unhurried phrase boundaries with low micro-tremors.',
+    lowerScoreDesc:
+      'May indicate speech acceleration, vocal pitch tension, or shorter breath intervals common during heightened stress.',
+    points: [
+      {
+        title: 'Speech Rhythm & Pacing',
+        desc: 'Measures phrase tempo regularity and natural conversational pacing, identifying whether speech flows calmly or in hurried bursts.',
+      },
+      {
+        title: 'Vocal Tone & Pitch Stability',
+        desc: 'Observes vocal cord tension and pitch stability without recording voice content, capturing physiological steadiness.',
+      },
+      {
+        title: 'Pause Duration & Breath Cycles',
+        desc: 'Tracks the duration and frequency of natural pauses between sentences, reflecting balanced diaphragmatic breath support.',
+      },
+    ],
+    disclaimer:
+      'The 84% score is an illustrative sample value for preview purposes. Vocal prosody in CalmSense AI is analyzed strictly on your local browser with zero audio stored or uploaded off-device. It serves as an exploratory wellness cue, not a clinical diagnostic assessment.',
+  },
+  {
+    id: 'cognitive',
+    title: 'Cognitive Ease',
+    percentage: 79,
+    status: 'Low Rumination',
+    statusColor: 'text-emerald-600',
+    percentColor: 'text-[#14B8A6]',
+    borderHover: 'hover:border-[#99F6E4] hover:shadow-[0_4px_16px_rgba(20,184,166,0.12)]',
+    badgeBg: 'bg-[#E6F9F3] text-[#0D9488] border-[#CCFBF1]',
+    iconBg: 'bg-[#E6F9F3] text-[#0D9488]',
+    category: 'Reflective Text Signal',
+    icon: Brain,
+    gradient: { id: 'cognitive-grad', start: '#14B8A6', end: '#0D9488' },
+    trackColor: '#CCFBF1',
+    headline: 'Identifying Cognitive Flexibility in Mindful Writing',
+    overview:
+      'Written reflections provide insight into mental processing patterns and self-talk. CalmSense AI gently evaluates word patterns, repetition loops, and emotional tone in journal entries to encourage mental spaciousness and compassionate self-awareness.',
+    scoreSampleText:
+      'A 79% illustrative sample indicates constructive self-reflection with varied phrasing, low ruminative repetition, and balanced emotional expression.',
+    higherScoreDesc:
+      'Reflects cognitive flexibility, balanced perspective-taking, and open phrasing with low catastrophic fixation.',
+    lowerScoreDesc:
+      'May reflect repetitive thought loops, rigid absolute words (\'always\', \'never\'), or high self-critical cognitive load.',
+    points: [
+      {
+        title: 'Language Patterns & Sentence Diversity',
+        desc: 'Analyzes sentence structure and vocabulary diversity to identify relaxed, thoughtful narrative patterns.',
+      },
+      {
+        title: 'Repetitive or Ruminative Phrasing',
+        desc: 'Detects repetitive cyclical phrases that often signal active rumination, offering gentle cues to step back and reframe.',
+      },
+      {
+        title: 'Emotional Articulation & Perspective',
+        desc: 'Observes how feelings are described, recognizing movement from self-blame toward constructive, self-compassionate awareness.',
+      },
+    ],
+    disclaimer:
+      'The 79% score is an illustrative sample value for preview purposes. Journal reflections are processed confidentially to suggest mindful grounding prompts. This is an exploratory mindfulness tool, not a psychiatric evaluation.',
+  },
+  {
+    id: 'somatic',
+    title: 'Somatic Balance',
+    percentage: 88,
+    status: 'Rest-and-Digest',
+    statusColor: 'text-slate-500',
+    percentColor: 'text-[#0F172A]',
+    borderHover: 'hover:border-[#CBD5E1] hover:shadow-[0_4px_16px_rgba(15,23,42,0.10)]',
+    badgeBg: 'bg-[#F1F5F9] text-[#0F172A] border-[#E2E8F0]',
+    iconBg: 'bg-[#F1F5F9] text-[#0F172A]',
+    category: 'Physiological Ease Signal',
+    icon: Activity,
+    gradient: { id: 'somatic-grad', start: '#6366F1', end: '#10B981' },
+    trackColor: '#E2E8F0',
+    headline: 'Nervous System Equilibrium & Physical Ease',
+    overview:
+      'Somatic balance reflects the harmony between your sympathetic (fight-or-flight) and parasympathetic (rest-and-digest) nervous systems. Mindful check-ins assess physical tension points, breathing depth, and neuromuscular relaxation.',
+    scoreSampleText:
+      'An 88% illustrative sample reflects dominant rest-and-digest parasympathetic tone, relaxed muscle posture, and smooth diaphragmatic respiration.',
+    higherScoreDesc:
+      'Signals softened jaw and shoulder posture, balanced respiratory rhythms, and low physiological motor bracing.',
+    lowerScoreDesc:
+      'Points to muscle clenching, shallow breathing, or elevated autonomic tension that benefits from somatic grounding.',
+    points: [
+      {
+        title: 'Breathing Awareness & Depth',
+        desc: 'Monitors cadence balance between inhalation and exhalation, guiding the body back from shallow chest breathing.',
+      },
+      {
+        title: 'Physical Tension & Muscle Cues',
+        desc: 'Encourages bodily awareness to detect unconscious micro-bracing in the jaw, shoulders, and brow.',
+      },
+      {
+        title: 'Parasympathetic Tone Activation',
+        desc: 'Identifies physiological markers of autonomic regulation that allow the body to recover after heightened stress.',
+      },
+    ],
+    disclaimer:
+      'The 88% score is an illustrative sample value for preview purposes. Somatic indicators represent educational body-awareness concepts and self-guided reflections, not clinical biofeedback or sensor telemetry.',
+  },
+];
 
 export default function LandingPage() {
-  const { isDemoAuthenticated } = useAuthDemo();
+  const { isAuthenticated } = useAuth();
+  const [selectedCalmMetric, setSelectedCalmMetric] = useState(null);
 
   // 5 Floating Badges around the Hero Visual (all clickable)
   const floatingCards = [
@@ -318,14 +444,14 @@ export default function LandingPage() {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <Link to={isDemoAuthenticated ? '/dashboard' : '/signup'}>
+              <Link to={isAuthenticated ? '/dashboard' : '/signup'}>
                 <Button
                   variant="primary"
                   size="md"
                   pill
                   className="text-sm sm:text-base font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] hover:from-[#6149EE] hover:to-[#7E3FF0] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
                 >
-                  <span>{isDemoAuthenticated ? 'Go to Dashboard' : 'Get Started'}</span>
+                  <span>{isAuthenticated ? 'Go to Dashboard' : 'Get Started'}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
@@ -658,23 +784,38 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              {/* Sample Metrics */}
+              {/* Sample Metrics (Interactive Exploratory Calm Index Cards) */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 my-5">
-                <div className="bg-white p-4 rounded-2xl border border-[#ECECF3] shadow-xs">
-                  <div className="text-[11px] font-semibold text-[#64748B]">Prosodic Calm</div>
-                  <div className="text-2xl font-extrabold text-[#7C5CFA] mt-1">84%</div>
-                  <div className="text-[10px] text-emerald-600 font-medium mt-0.5">Steady Cadence</div>
-                </div>
-                <div className="bg-white p-4 rounded-2xl border border-[#ECECF3] shadow-xs">
-                  <div className="text-[11px] font-semibold text-[#64748B]">Cognitive Ease</div>
-                  <div className="text-2xl font-extrabold text-[#14B8A6] mt-1">79%</div>
-                  <div className="text-[10px] text-emerald-600 font-medium mt-0.5">Low Rumination</div>
-                </div>
-                <div className="bg-white p-4 rounded-2xl border border-[#ECECF3] shadow-xs">
-                  <div className="text-[11px] font-semibold text-[#64748B]">Somatic Balance</div>
-                  <div className="text-2xl font-extrabold text-[#0F172A] mt-1">88%</div>
-                  <div className="text-[10px] text-slate-500 font-medium mt-0.5">Rest-and-Digest</div>
-                </div>
+                {calmIndexMetrics.map((metric) => (
+                  <button
+                    key={metric.id}
+                    type="button"
+                    onClick={() => setSelectedCalmMetric(metric)}
+                    className={`w-full text-left bg-white p-4 rounded-2xl border border-[#ECECF3] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C5CFA]/40 focus:border-[#7C5CFA] group relative ${metric.borderHover}`}
+                    aria-label={`View explanation for ${metric.title} (${metric.percentage}%)`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-[#64748B]">
+                        {metric.title}
+                      </span>
+                      <ChevronRight
+                        className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#7C5CFA] group-hover:translate-x-0.5 transition-all duration-200 shrink-0"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className={`text-2xl font-extrabold ${metric.percentColor} mt-1`}>
+                      {metric.percentage}%
+                    </div>
+                    <div className="flex items-center justify-between mt-0.5">
+                      <span className={`text-[10px] ${metric.statusColor} font-medium`}>
+                        {metric.status}
+                      </span>
+                      <span className="text-[9px] text-slate-400 font-medium uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                        Details &rarr;
+                      </span>
+                    </div>
+                  </button>
+                ))}
               </div>
 
               {/* AI Companion Insight & Action Button */}
@@ -862,6 +1003,15 @@ export default function LandingPage() {
           NEW SECTION 6: FREQUENTLY ASKED QUESTIONS (ACCORDION)
           ========================================================================= */}
       <FAQSection />
+      {/* =========================================================================
+          EXPLORATORY CALM INDEX DETAILS MODAL
+          ========================================================================= */}
+      {selectedCalmMetric && (
+        <MetricDetailsModal
+          metric={selectedCalmMetric}
+          onClose={() => setSelectedCalmMetric(null)}
+        />
+      )}
     </div>
   );
 }

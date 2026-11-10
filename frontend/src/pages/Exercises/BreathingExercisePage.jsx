@@ -3,12 +3,17 @@ import { Link } from 'react-router-dom';
 import Card from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
+import Notification from '../../components/common/Notification';
+import { exerciseService } from '../../services/exerciseService';
 import {
   Play,
   Pause,
   RotateCcw,
   ArrowLeft,
-  Sparkles
+  Sparkles,
+  CheckCircle2,
+  Check,
+  Flame
 } from 'lucide-react';
 
 export default function BreathingExercisePage() {
@@ -16,6 +21,9 @@ export default function BreathingExercisePage() {
   const [phaseIndex, setPhaseIndex] = useState(0); // 0: Inhale, 1: Hold In, 2: Exhale, 3: Hold Out
   const [secondsLeft, setSecondsLeft] = useState(4);
   const [completedCycles, setCompletedCycles] = useState(0);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+  const [saveError, setSaveError] = useState('');
 
   const phases = [
     { name: 'Inhale Slowly', instruction: 'Breathe in gently through the nose', color: 'text-teal-700 bg-teal-50 border-teal-200' },
@@ -55,6 +63,30 @@ export default function BreathingExercisePage() {
     setCompletedCycles(0);
   };
 
+  const handleSaveSession = async () => {
+    if (completedCycles === 0) return;
+    setIsSaving(true);
+    setSaveError('');
+
+    try {
+      await exerciseService.logCompletedExercise({
+        exerciseId: 'box-breathing',
+        exerciseTitle: 'Box Breathing (Square Respiration)',
+        category: 'Breathing',
+        durationSeconds: completedCycles * 16,
+        cyclesCompleted,
+      });
+      setSaveSuccess(true);
+      setIsActive(false);
+      setTimeout(() => setSaveSuccess(false), 4000);
+    } catch (err) {
+      console.error('[BreathingExercise] Save error:', err);
+      setSaveError(err.message || 'Unable to record exercise session.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   const currentPhase = phases[phaseIndex];
 
   // Circle animation scale based on phase
@@ -77,7 +109,7 @@ export default function BreathingExercisePage() {
           <ArrowLeft className="w-4 h-4" />
           <span>All Wellness Exercises</span>
         </Link>
-        <Badge variant="sample" size="sm">Guided Somatic Reset</Badge>
+        <Badge variant="mint" size="sm">Guided Somatic Reset</Badge>
       </div>
 
       <div className="text-center max-w-xl mx-auto">
@@ -88,6 +120,23 @@ export default function BreathingExercisePage() {
           4-second cycles for calming the autonomic nervous system and stimulating vagal tone.
         </p>
       </div>
+
+      {saveSuccess && (
+        <Notification
+          type="success"
+          title="Session Logged to Your Profile"
+          message={`Completed ${completedCycles} cycle${completedCycles > 1 ? 's' : ''} (${Math.round((completedCycles * 16) / 60)} min). Your personal wellness log has been updated.`}
+          onClose={() => setSaveSuccess(false)}
+        />
+      )}
+
+      {saveError && (
+        <Notification
+          type="error"
+          message={saveError}
+          onClose={() => setSaveError('')}
+        />
+      )}
 
       {/* Main Breathing Center Circle */}
       <Card className="p-8 sm:p-12 text-center space-y-8 border-slate-100 bg-gradient-to-b from-white via-slate-50/40 to-teal-50/30">
@@ -120,20 +169,33 @@ export default function BreathingExercisePage() {
             {currentPhase.instruction}
           </p>
           <p className="text-xs text-slate-400">
-            Completed Cycles: <strong className="text-slate-700">{completedCycles}</strong>
+            Completed Cycles: <strong className="text-slate-800 font-semibold">{completedCycles}</strong>
           </p>
         </div>
 
-        {/* Playback Controls */}
-        <div className="flex items-center justify-center gap-3 pt-2">
+        {/* Playback & Save Controls */}
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Button
             variant={isActive ? 'secondary' : 'primary'}
             size="lg"
             icon={isActive ? Pause : Play}
             onClick={() => setIsActive(!isActive)}
+            className={!isActive ? 'bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]' : ''}
           >
-            {isActive ? 'Pause Exercise' : 'Begin Breathing'}
+            {isActive ? 'Pause Exercise' : completedCycles > 0 ? 'Resume Breathing' : 'Begin Breathing'}
           </Button>
+
+          {completedCycles >= 1 && (
+            <Button
+              variant="lavender"
+              size="lg"
+              icon={Check}
+              isLoading={isSaving}
+              onClick={handleSaveSession}
+            >
+              Complete & Save ({completedCycles} Cycles)
+            </Button>
+          )}
 
           <Button
             variant="outline"
