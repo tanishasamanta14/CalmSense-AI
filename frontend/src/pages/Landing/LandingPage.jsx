@@ -699,21 +699,22 @@ export default function LandingPage() {
       {/* =========================================================================
           BENEFITS & CAPABILITIES SECTION (#features)
           ========================================================================= */}
-      <section id="features" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <section id="features" className="scroll-mt-24 pt-5 sm:pt-7 pb-12 sm:pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Core Value Proposition */}
-          <div className="lg:col-span-5 space-y-5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488] bg-[#E6FFFA] px-3.5 py-1 rounded-full border border-[#B2F5EA]">
-              HOLISTIC AWARENESS
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
+          <div className="lg:col-span-5 space-y-4 lg:-mt-2">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E6FFFA] text-[#0D9488] text-[11px] font-bold uppercase tracking-wider border border-[#B2F5EA] shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
+              <span>HOLISTIC AWARENESS</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
               Designed for Peace of Mind, Backed by Thoughtful AI
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
               CalmSense AI bridges gentle self-reflection with physiological awareness. Our multi-signal models observe non-verbal cadences and word choices to reveal stress before it becomes overwhelming.
             </p>
 
-            <div className="space-y-4 pt-1">
+            <div className="space-y-2.5 pt-0.5">
               <Link to="/assessment/voice" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
                 <div className="w-8 h-8 rounded-xl bg-[#F5EDFF] text-[#9333EA] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                   <Mic className="w-4 h-4" />
@@ -757,7 +758,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-1.5">
               <Link to="/assessment">
                 <Button variant="primary" size="sm" pill className="text-xs sm:text-sm px-6 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] cursor-pointer">
                   Try Sample Check-In
