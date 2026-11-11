@@ -942,19 +942,27 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* 4 Cards Grid (Desktop 4-in-a-row, Tablet 2-in-a-row, Mobile 1-in-a-row) */}
+        {/* 4 Fully Clickable Cards Grid (Desktop 4-in-a-row, Tablet 2-in-a-row, Mobile 1-in-a-row) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative z-10">
           {exercisePreviews.map((exercise) => {
             const ExIcon = exercise.icon;
             const accent = exercise.accent;
             return (
-              <div
+              <Link
                 key={exercise.id}
-                className={`group relative ${accent.cardSurface} rounded-[26px] p-6 border ${accent.cardBorder} ${accent.cardGlow} shadow-xs hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden`}
+                to={exercise.to}
+                aria-label={`Open ${exercise.title} - ${exercise.category} (${exercise.duration})`}
+                onKeyDown={(e) => {
+                  if (e.key === ' ') {
+                    e.preventDefault();
+                    e.currentTarget.click();
+                  }
+                }}
+                className={`group relative ${accent.cardSurface} rounded-[26px] p-6 border ${accent.cardBorder} ${accent.cardGlow} shadow-xs hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C5CFA]/40 focus:border-[#7C5CFA] block h-full select-none`}
               >
                 {/* Subtle matching pastel wave decoration at bottom of card */}
                 <div
-                  className="absolute -bottom-2 -right-2 w-28 h-20 pointer-events-none select-none opacity-40 group-hover:opacity-65 transition-opacity"
+                  className="absolute -bottom-2 -right-2 w-28 h-20 pointer-events-none select-none opacity-40 group-hover:opacity-75 transition-opacity"
                   aria-hidden="true"
                 >
                   <svg viewBox="0 0 100 60" fill="none" className="w-full h-full">
@@ -1003,17 +1011,16 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                {/* Bottom Action Button (Light pastel background, matching colored text/border) */}
+                {/* Bottom Action Button (Interactive Visual Area within Clickable Card) */}
                 <div className="pt-5 mt-4 border-t border-slate-100 relative z-10">
-                  <Link
-                    to={exercise.to}
-                    className={`w-full text-xs font-bold py-2.5 px-4 rounded-full transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 hover:-translate-y-0.5 active:translate-y-0 shadow-2xs hover:shadow-xs ${accent.btnBg}`}
+                  <div
+                    className={`w-full text-xs font-bold py-2.5 px-4 rounded-full transition-all duration-200 flex items-center justify-center gap-1.5 shadow-2xs group-hover:shadow-xs group-hover:-translate-y-0.5 ${accent.btnBg}`}
                   >
                     <span>{exercise.btnText}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
