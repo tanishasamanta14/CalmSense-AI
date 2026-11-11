@@ -342,45 +342,85 @@ export default function LandingPage() {
     }
   ];
 
-  // Grounding Exercises preview
+  // Evidence-Inspired Grounding Exercises with refined pastel wellness accents
   const exercisePreviews = [
     {
-      title: 'Box Breathing (4-4-4-4)',
-      category: 'Nervous System Reset',
+      id: 'box-breathing',
+      title: 'Box Breathing (4–4–4–4)',
+      category: 'NERVOUS SYSTEM RESET',
       duration: '3 min',
       description: 'Equalized inhale, hold, exhale, and pause. Trusted for rapid focus and physical de-escalation.',
       icon: Wind,
-      color: 'teal',
+      accent: {
+        text: 'text-[#059669]',
+        badgeBg: 'bg-[#ECFDF5] text-[#059669] border-[#A7F3D0]',
+        iconBg: 'bg-[#ECFDF5] text-[#059669] border-[#D1FAE5]',
+        cardBorder: 'border-[#E2E8F0] hover:border-[#A7F3D0]',
+        cardGlow: 'hover:shadow-[0_8px_30px_rgba(16,185,129,0.08)]',
+        cardSurface: 'bg-gradient-to-b from-white via-white to-[#F0FDF4]/35',
+        waveColor: '#D1FAE5',
+        btnBg: 'bg-[#ECFDF5] text-[#047857] border border-[#86EFAC] hover:bg-[#D1FAE5] hover:border-[#4ADE80] hover:shadow-xs',
+      },
       to: '/exercises/breathing',
       btnText: 'Start Box Breathing'
     },
     {
-      title: '4-7-8 Deep Relaxation',
-      category: 'Calm & Sleep',
+      id: '478-relaxation',
+      title: '4–7–8 Deep Relaxation',
+      category: 'CALM & SLEEP',
       duration: '5 min',
       description: 'Lengthened exhale technique that activates your parasympathetic rest-and-digest response.',
       icon: Heart,
-      color: 'lavender',
+      accent: {
+        text: 'text-[#D97706]',
+        badgeBg: 'bg-[#FFFBEB] text-[#D97706] border-[#FDE68A]',
+        iconBg: 'bg-[#FFFBEB] text-[#D97706] border-[#FEF3C7]',
+        cardBorder: 'border-[#E2E8F0] hover:border-[#FDE68A]',
+        cardGlow: 'hover:shadow-[0_8px_30px_rgba(245,158,11,0.08)]',
+        cardSurface: 'bg-gradient-to-b from-white via-white to-[#FFFBEB]/35',
+        waveColor: '#FEF3C7',
+        btnBg: 'bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] hover:bg-[#FEF3C7] hover:border-[#FCD34D] hover:shadow-xs',
+      },
       to: '/exercises',
       btnText: 'Start Exercise'
     },
     {
-      title: '5-4-3-2-1 Sensory Grounding',
-      category: 'Somatic Anchor',
+      id: '54321-grounding',
+      title: '5–4–3–2–1 Sensory Grounding',
+      category: 'SOMATIC ANCHOR',
       duration: '4 min',
       description: 'Anchor yourself in the room using 5 senses to interrupt spirals of cognitive tension.',
       icon: Compass,
-      color: 'teal',
+      accent: {
+        text: 'text-[#0284C7]',
+        badgeBg: 'bg-[#F0F9FF] text-[#0284C7] border-[#BAE6FD]',
+        iconBg: 'bg-[#F0F9FF] text-[#0284C7] border-[#E0F2FE]',
+        cardBorder: 'border-[#E2E8F0] hover:border-[#BAE6FD]',
+        cardGlow: 'hover:shadow-[0_8px_30px_rgba(14,165,233,0.08)]',
+        cardSurface: 'bg-gradient-to-b from-white via-white to-[#F0F9FF]/35',
+        waveColor: '#E0F2FE',
+        btnBg: 'bg-[#F0F9FF] text-[#0369A1] border border-[#BAE6FD] hover:bg-[#E0F2FE] hover:border-[#7DD3FC] hover:shadow-xs',
+      },
       to: '/exercises',
       btnText: 'Start Grounding'
     },
     {
+      id: 'ai-companion',
       title: 'Empathetic AI Companion',
-      category: 'Safe Reflection',
+      category: 'SAFE REFLECTION',
       duration: 'Open',
       description: 'Share thoughts in a private, gentle space with compassionate reframing prompts.',
       icon: MessageSquareHeart,
-      color: 'lavender',
+      accent: {
+        text: 'text-[#E11D48]',
+        badgeBg: 'bg-[#FFF1F2] text-[#E11D48] border-[#FECDD3]',
+        iconBg: 'bg-[#FFF1F2] text-[#E11D48] border-[#FFE4E6]',
+        cardBorder: 'border-[#E2E8F0] hover:border-[#FECDD3]',
+        cardGlow: 'hover:shadow-[0_8px_30px_rgba(225,29,72,0.08)]',
+        cardSurface: 'bg-gradient-to-b from-white via-white to-[#FFF1F2]/35',
+        waveColor: '#FFE4E6',
+        btnBg: 'bg-[#FFF1F2] text-[#BE123C] border border-[#FECDD3] hover:bg-[#FFE4E6] hover:border-[#FDA4AF] hover:shadow-xs',
+      },
       to: '/support',
       btnText: 'Open AI Companion'
     }
@@ -841,53 +881,136 @@ export default function LandingPage() {
       {/* =========================================================================
           WELLNESS EXERCISES PREVIEW SECTION (#resources)
           ========================================================================= */}
-      <section id="resources" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F4F0FA]/80 rounded-[36px] my-6 border border-[#EAE4F5] relative">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488] bg-[#E6FFFA] px-3.5 py-1 rounded-full border border-[#B2F5EA]">
-            INSTANT RELIEF
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-3.5 tracking-tight">
-            Evidence-Inspired Grounding Exercises
+      <section
+        id="resources"
+        className="scroll-mt-24 py-14 sm:py-18 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F4FD]/80 rounded-[36px] my-6 border border-[#EFE9F8] relative overflow-hidden shadow-xs"
+      >
+        {/* Soft Organic Pastel Ambient Glows */}
+        <div className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/20 to-transparent pointer-events-none -z-0" />
+        <div className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6F9F5]/30 to-transparent pointer-events-none -z-0" />
+
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 relative z-10">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E6FFFA] text-[#0D9488] text-[11px] font-bold uppercase tracking-wider border border-[#B2F5EA] shadow-2xs mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
+            <span>INSTANT RELIEF</span>
+          </div>
+
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
+            Evidence-Inspired{' '}
+            <span className="text-[#7C3AED] bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] bg-clip-text text-transparent">
+              Grounding Exercises
+            </span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-2.5">
+
+          <p className="text-xs sm:text-sm text-[#64748B] mt-2.5 max-w-xl mx-auto leading-relaxed">
             Quick, scientifically grounded routines designed to regulate your autonomic nervous system whenever you feel tension rising.
           </p>
+
+          {/* Subtle Lotus Divider */}
+          <div className="flex items-center justify-center gap-3 mt-4 opacity-85" aria-hidden="true">
+            <div className="w-12 sm:w-16 h-[1px] bg-gradient-to-r from-transparent to-[#D8B4FE]" />
+            <svg
+              className="w-5 h-5 text-[#8B5CF6]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path
+                d="M12 3C12 3 9.5 8 9.5 12C9.5 14.5 10.7 16.5 12 17.5C13.3 16.5 14.5 14.5 14.5 12C14.5 8 12 3 12 3Z"
+                fill="#F3E8FF"
+                stroke="#8B5CF6"
+              />
+              <path
+                d="M12 17.5C9.8 16.5 6.5 14.2 6.5 11.5C6.5 8.8 8.8 7.5 8.8 7.5C8.8 7.5 7.8 10.5 8.8 12.8C9.6 14.8 11.2 16.6 12 17.5Z"
+                fill="#FAF5FF"
+                stroke="#A855F7"
+              />
+              <path
+                d="M12 17.5C14.2 16.5 17.5 14.2 17.5 11.5C17.5 8.8 15.2 7.5 15.2 7.5C15.2 7.5 16.2 10.5 15.2 12.8C14.4 14.8 12.8 16.6 12 17.5Z"
+                fill="#FAF5FF"
+                stroke="#A855F7"
+              />
+              <path
+                d="M4.5 14C6 15.5 8.8 17 12 17.5C15.2 17 18 15.5 19.5 14"
+                stroke="#D8B4FE"
+                strokeLinecap="round"
+              />
+            </svg>
+            <div className="w-12 sm:w-16 h-[1px] bg-gradient-to-l from-transparent to-[#D8B4FE]" />
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {exercisePreviews.map((exercise, idx) => {
+        {/* 4 Cards Grid (Desktop 4-in-a-row, Tablet 2-in-a-row, Mobile 1-in-a-row) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative z-10">
+          {exercisePreviews.map((exercise) => {
             const ExIcon = exercise.icon;
+            const accent = exercise.accent;
             return (
               <div
-                key={idx}
-                className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                key={exercise.id}
+                className={`group relative ${accent.cardSurface} rounded-[26px] p-6 border ${accent.cardBorder} ${accent.cardGlow} shadow-xs hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden`}
               >
-                <div>
+                {/* Subtle matching pastel wave decoration at bottom of card */}
+                <div
+                  className="absolute -bottom-2 -right-2 w-28 h-20 pointer-events-none select-none opacity-40 group-hover:opacity-65 transition-opacity"
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 100 60" fill="none" className="w-full h-full">
+                    <path
+                      d="M0 45 C30 35 50 55 100 35 L100 60 L0 60 Z"
+                      fill={accent.waveColor}
+                    />
+                    <path
+                      d="M20 50 C50 40 70 58 100 48 L100 60 L20 60 Z"
+                      fill={accent.waveColor}
+                      opacity="0.6"
+                    />
+                  </svg>
+                </div>
+
+                <div className="relative z-10">
+                  {/* Top Row: Icon Container + Small Duration Badge */}
                   <div className="flex items-center justify-between mb-4">
-                    <div className={`w-10 h-10 rounded-2xl ${exercise.color === 'teal' ? 'bg-[#E6FFFA] text-[#0D9488]' : 'bg-[#F5EDFF] text-[#9333EA]'} flex items-center justify-center`}>
-                      <ExIcon className="w-5 h-5" />
+                    <div
+                      className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${accent.iconBg} border flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform duration-300`}
+                    >
+                      <ExIcon className="w-5 h-5 sm:w-5.5 sm:h-5.5" strokeWidth={2.2} />
                     </div>
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B] bg-slate-50 px-2.5 py-1 rounded-full border border-slate-100">
+
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full border border-slate-200/80 shadow-2xs">
                       <Clock className="w-3 h-3 text-slate-400" />
                       <span>{exercise.duration}</span>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C5CFA]">
+
+                  {/* Category Badge */}
+                  <span
+                    className={`inline-block text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${accent.badgeBg} shadow-2xs mb-2`}
+                  >
                     {exercise.category}
                   </span>
-                  <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mt-1 mb-1.5">
+
+                  {/* Card Title */}
+                  <h3 className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#171A35] transition-colors leading-snug mb-1.5">
                     {exercise.title}
                   </h3>
-                  <p className="text-xs text-[#64748B] leading-relaxed">
+
+                  {/* Card Description */}
+                  <p className="text-xs text-[#64748B] leading-relaxed font-normal">
                     {exercise.description}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-3 border-t border-[#ECECF3]">
-                  <Link to={exercise.to}>
-                    <Button variant="outline" size="sm" pill className="w-full text-xs font-semibold py-2 border-[#E2E8F0] hover:border-[#7C5CFA] hover:text-[#7C5CFA] cursor-pointer">
-                      {exercise.btnText}
-                    </Button>
+                {/* Bottom Action Button (Light pastel background, matching colored text/border) */}
+                <div className="pt-5 mt-4 border-t border-slate-100 relative z-10">
+                  <Link
+                    to={exercise.to}
+                    className={`w-full text-xs font-bold py-2.5 px-4 rounded-full transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 hover:-translate-y-0.5 active:translate-y-0 shadow-2xs hover:shadow-xs ${accent.btnBg}`}
+                  >
+                    <span>{exercise.btnText}</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </div>
@@ -895,12 +1018,25 @@ export default function LandingPage() {
           })}
         </div>
 
-        <div className="mt-10 text-center">
-          <Link to="/exercises">
-            <Button variant="secondary" size="md" pill className="text-xs sm:text-sm px-7 cursor-pointer">
-              Explore All Wellness Tools →
-            </Button>
+        {/* Explore All Wellness Tools Button */}
+        <div className="mt-10 sm:mt-12 text-center relative z-10">
+          <Link
+            to="/exercises"
+            className="text-xs sm:text-sm font-bold px-7 py-2.5 bg-white/95 hover:bg-white text-[#7C3AED] border-2 border-[#DDD6FE] hover:border-[#C4B5FD] shadow-xs hover:shadow-md transition-all hover:-translate-y-0.5 cursor-pointer rounded-full inline-flex items-center gap-1.5"
+          >
+            <span>Explore All Wellness Tools</span>
+            <ArrowRight className="w-4 h-4 ml-1 inline transition-transform group-hover:translate-x-1" />
           </Link>
+        </div>
+
+        {/* Delicate Wave Accent near the bottom background */}
+        <div
+          className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none select-none opacity-30 overflow-hidden"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 1200 60" preserveAspectRatio="none" className="w-full h-full fill-[#E9DDF8]">
+            <path d="M0,20 C200,45 400,0 600,25 C800,50 1000,10 1200,30 L1200,60 L0,60 Z" />
+          </svg>
         </div>
       </section>
 
