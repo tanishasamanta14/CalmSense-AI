@@ -17,7 +17,7 @@ export default function FeedbackSection() {
   };
 
   return (
-    <section id="feedback" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F7F4FD]/80 rounded-[36px] my-6 border border-[#EAE4F5]">
+    <section id="feedback" className="scroll-mt-24 sm:scroll-mt-28 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#F7F4FD]/80 rounded-[36px] my-6 border border-[#EAE4F5]">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-10 sm:mb-12">

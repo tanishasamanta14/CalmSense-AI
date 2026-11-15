@@ -26,10 +26,13 @@ import ProfilePage from './pages/Profile/ProfilePage';
 import SettingsPage from './pages/Settings/SettingsPage';
 import NotFoundPage from './pages/NotFound/NotFoundPage';
 
+import ScrollToTop from './components/common/ScrollToTop';
+
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           {/* Public Landing & Marketing */}
           <Route element={<PublicLayout />}>

@@ -13,61 +13,65 @@ import {
 } from 'lucide-react';
 import { sampleTestimonials } from '../../data/landingData';
 
-// Visual themes for the testimonial personas matching the approved reference design
+// Visual themes for the testimonial personas with slightly bright, eye-catching gradients
 const CARD_THEMES = {
   't-1': {
-    // Maya Lin: Light lavender
-    cardBg: 'bg-[#FCFAFF]',
-    borderColor: 'border-[#EAE4F5]',
-    hoverBorder: 'hover:border-[#C4B5FD]',
-    quoteBg: 'bg-[#F3ECFF]',
-    quoteColor: 'text-[#8B5CF6]',
-    avatarBg: 'bg-[#7C3AED]',
+    // Maya Lin: Luminous soft lavender gradient
+    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FAF6FE] to-[#F3EAFF]',
+    borderColor: 'border border-[#DDD0F8]',
+    hoverBorder: 'hover:border-[#9333EA] hover:shadow-[0_12px_32px_rgba(124,58,237,0.14)]',
+    accentGlow: 'from-purple-200/40 to-transparent',
+    quoteBg: 'bg-gradient-to-br from-[#F5EEFF] to-[#EADBFC]',
+    quoteColor: 'text-[#7C3AED]',
+    avatarBg: 'bg-gradient-to-tr from-[#7C3AED] to-[#9333EA]',
     avatarText: 'text-white',
     badgeBg: 'bg-[#F3EEFF]',
     badgeText: 'text-[#7C3AED]',
-    badgeBorder: 'border-[#E9DEFF]',
-    waveColor: '#EDE4FF',
+    badgeBorder: 'border-[#DDD0F8]',
+    waveColor: '#D8B4FE',
     icon: Layers,
   },
   't-2': {
-    // David Keller: Light mint green
-    cardBg: 'bg-[#FAFDFA]',
-    borderColor: 'border-[#D6EFE7]',
-    hoverBorder: 'hover:border-[#99E6D8]',
-    quoteBg: 'bg-[#E9FAF5]',
-    quoteColor: 'text-[#10B981]',
-    avatarBg: 'bg-[#10B981]',
+    // David Keller: Luminous soft mint gradient
+    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#F2FAF7] to-[#E2F7F0]',
+    borderColor: 'border border-[#BCEEE2]',
+    hoverBorder: 'hover:border-[#0D9488] hover:shadow-[0_12px_32px_rgba(13,148,136,0.14)]',
+    accentGlow: 'from-teal-200/40 to-transparent',
+    quoteBg: 'bg-gradient-to-br from-[#E6FAF2] to-[#CEF5E7]',
+    quoteColor: 'text-[#0D9488]',
+    avatarBg: 'bg-gradient-to-tr from-[#0D9488] to-[#10B981]',
     avatarText: 'text-white',
-    badgeBg: 'bg-[#E9FAF5]',
+    badgeBg: 'bg-[#E6FAF2]',
     badgeText: 'text-[#0D9488]',
-    badgeBorder: 'border-[#C6EFE5]',
-    waveColor: '#D1F2EA',
+    badgeBorder: 'border-[#99F6E4]',
+    waveColor: '#99F6E4',
     icon: Activity,
   },
   't-3': {
-    // Elena Rostova: Light sky blue
-    cardBg: 'bg-[#FAFBFF]',
-    borderColor: 'border-[#D9E6FC]',
-    hoverBorder: 'hover:border-[#A5CBFE]',
-    quoteBg: 'bg-[#EDF5FF]',
+    // Elena Rostova: Luminous soft sky blue gradient
+    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#F2F8FE] to-[#E1F0FD]',
+    borderColor: 'border border-[#C6E0FD]',
+    hoverBorder: 'hover:border-[#2563EB] hover:shadow-[0_12px_32px_rgba(37,99,235,0.14)]',
+    accentGlow: 'from-blue-200/40 to-transparent',
+    quoteBg: 'bg-gradient-to-br from-[#EBF5FF] to-[#D6EAFC]',
     quoteColor: 'text-[#2563EB]',
-    avatarBg: 'bg-[#2563EB]',
+    avatarBg: 'bg-gradient-to-tr from-[#2563EB] to-[#3B82F6]',
     avatarText: 'text-white',
-    badgeBg: 'bg-[#EDF5FF]',
+    badgeBg: 'bg-[#EFF6FF]',
     badgeText: 'text-[#2563EB]',
-    badgeBorder: 'border-[#CDE0FE]',
-    waveColor: '#D6E6FE',
+    badgeBorder: 'border-[#BAE6FD]',
+    waveColor: '#BAE6FD',
     icon: ShieldCheck,
   },
   't-4': {
-    // Marcus Vance: Light amber
-    cardBg: 'bg-[#FFFEFB]',
-    borderColor: 'border-[#FDE68A]',
-    hoverBorder: 'hover:border-[#FCD34D]',
-    quoteBg: 'bg-[#FEF3C7]',
+    // Marcus Vance: Luminous warm amber gradient
+    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FFFDF5] to-[#FEF2DA]',
+    borderColor: 'border border-[#FDE68A]',
+    hoverBorder: 'hover:border-[#D97706] hover:shadow-[0_12px_32px_rgba(217,119,6,0.14)]',
+    accentGlow: 'from-amber-200/40 to-transparent',
+    quoteBg: 'bg-gradient-to-br from-[#FEF9EE] to-[#FEF0D4]',
     quoteColor: 'text-[#D97706]',
-    avatarBg: 'bg-[#F59E0B]',
+    avatarBg: 'bg-gradient-to-tr from-[#D97706] to-[#F59E0B]',
     avatarText: 'text-white',
     badgeBg: 'bg-[#FEF3C7]',
     badgeText: 'text-[#D97706]',
@@ -76,15 +80,16 @@ const CARD_THEMES = {
     icon: Clock,
   },
   't-5': {
-    // Sophia Patel: Light rose/pink
-    cardBg: 'bg-[#FFFBFD]',
-    borderColor: 'border-[#FBCFE8]',
-    hoverBorder: 'hover:border-[#F9A8D4]',
-    quoteBg: 'bg-[#FCE7F3]',
+    // Sophia Patel: Luminous soft rose gradient
+    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FFF8FB] to-[#FCE6F2]',
+    borderColor: 'border border-[#FBCFE8]',
+    hoverBorder: 'hover:border-[#DB2777] hover:shadow-[0_12px_32px_rgba(219,39,119,0.14)]',
+    accentGlow: 'from-pink-200/40 to-transparent',
+    quoteBg: 'bg-gradient-to-br from-[#FDF2F8] to-[#FCE7F3]',
     quoteColor: 'text-[#DB2777]',
-    avatarBg: 'bg-[#EC4899]',
+    avatarBg: 'bg-gradient-to-tr from-[#DB2777] to-[#EC4899]',
     avatarText: 'text-white',
-    badgeBg: 'bg-[#FCE7F3]',
+    badgeBg: 'bg-[#FDF2F8]',
     badgeText: 'text-[#DB2777]',
     badgeBorder: 'border-[#FBCFE8]',
     waveColor: '#FBCFE8',
@@ -161,64 +166,63 @@ export default function TestimonialsSection() {
   return (
     <section
       id="stories"
-      className="scroll-mt-24 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F5FD]/90 rounded-[36px] my-6 border border-[#EFE9F8] relative overflow-hidden shadow-xs"
+      className="scroll-mt-28 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F5FD]/90 rounded-[36px] my-8 sm:my-10 border border-[#EFE9F8] relative overflow-hidden shadow-xs"
     >
-      {/* Soft Ambient Pastel Glows */}
+      {/* Soft Ambient Pastel Glows in Background */}
       <div
-        className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/35 via-[#F5EFFE]/20 to-transparent pointer-events-none -z-0"
+        className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/25 to-transparent pointer-events-none -z-0"
         aria-hidden="true"
       />
       <div
-        className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6FAF5]/30 to-transparent pointer-events-none -z-0"
+        className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6FAF5]/35 to-transparent pointer-events-none -z-0"
         aria-hidden="true"
       />
 
-      {/* Hero / Header Section: Clean & Spacious without decorative illustrations */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-6 relative z-10">
-        {/* Left Column: Badge, Heading, Subtitle & Non-clinical Disclaimer */}
-        <div className="max-w-2xl text-left">
-          {/* Badge: SAMPLE USER EXPERIENCES */}
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-3 shadow-2xs">
-            <Users className="w-3.5 h-3.5 text-[#7C3AED]" />
-            <span>SAMPLE USER EXPERIENCES</span>
-          </div>
-
-          {/* Heading with bold typography & subtle lavender underline below Impact */}
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
-            Real Stories, Real{' '}
-            <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] bg-clip-text text-transparent">
-                Impact
-              </span>
-              {/* Subtle lavender underline below Impact */}
-              <svg
-                className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#DDD6FE] pointer-events-none"
-                viewBox="0 0 100 12"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 8.5 C25 3.5 75 11 97 4.5"
-                  stroke="currentColor"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </h2>
-
-          <p className="text-xs sm:text-sm text-[#64748B] mt-2.5 leading-relaxed">
-            Hear about the experiences of people exploring their well-being journey.
-          </p>
-
-          <p className="text-[11px] text-slate-400 mt-1.5 italic">
-            *Illustrative demo personas and sample feedback designed for Phase 1 interface demonstration.
-          </p>
+      {/* Hero / Header Section: Centered Main Headline & Bold Lower Motto */}
+      <div className="relative mb-12 sm:mb-14 text-center max-w-3xl mx-auto z-10 px-2 sm:px-4">
+        {/* Centered Badge: SAMPLE USER EXPERIENCES */}
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-3 shadow-2xs">
+          <Users className="w-3.5 h-3.5 text-[#7C3AED]" />
+          <span>SAMPLE USER EXPERIENCES</span>
         </div>
 
-        {/* Right Column: Carousel Previous / Next Navigation Arrows */}
-        <div className="flex items-center gap-3 self-end sm:self-center">
+        {/* Centered Main Headline with Bold Navy Typography & Lavender Underline below Impact */}
+        <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
+          Real Stories, Real{' '}
+          <span className="relative inline-block">
+            <span className="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] bg-clip-text text-transparent">
+              Impact
+            </span>
+            {/* Subtle curved lavender underline below Impact */}
+            <svg
+              className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#C4B5FD] pointer-events-none"
+              viewBox="0 0 100 12"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 8.5 C25 3.5 75 11 97 4.5"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+        </h2>
+
+        {/* Bold Lower Motto */}
+        <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-3 leading-relaxed max-w-xl mx-auto">
+          Hear about the experiences of people exploring their well-being journey.
+        </p>
+
+        {/* Non-clinical Illustrative Disclaimer */}
+        <p className="text-[11px] font-medium text-slate-400 mt-1.5 italic max-w-lg mx-auto">
+          *Illustrative demo personas and sample feedback designed for Phase 1 interface demonstration.
+        </p>
+
+        {/* Carousel Previous / Next Navigation Arrows */}
+        <div className="flex items-center justify-center gap-3 mt-5">
           <button
             type="button"
             onClick={handlePrev}
@@ -263,9 +267,15 @@ export default function TestimonialsSection() {
                 <div
                   className={`group relative ${theme.cardBg} rounded-[28px] p-6 sm:p-7 border ${theme.borderColor} ${theme.hoverBorder} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden`}
                 >
-                  {/* Subtle curved pastel decoration along bottom edge of card */}
+                  {/* Soft Corner Accent Glow inside card */}
                   <div
-                    className="absolute -bottom-1 -right-1 w-32 h-16 pointer-events-none select-none opacity-40 group-hover:opacity-70 transition-opacity"
+                    className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${theme.accentGlow} rounded-bl-full pointer-events-none opacity-40 group-hover:opacity-80 transition-opacity duration-300`}
+                    aria-hidden="true"
+                  />
+
+                  {/* Subtle curved pastel wave decoration along bottom edge of card */}
+                  <div
+                    className="absolute -bottom-1 -right-1 w-32 h-16 pointer-events-none select-none opacity-50 group-hover:opacity-80 transition-opacity"
                     aria-hidden="true"
                   >
                     <svg viewBox="0 0 120 60" fill="none" className="w-full h-full">
@@ -292,7 +302,7 @@ export default function TestimonialsSection() {
                             className="w-4 h-4 fill-amber-400 text-amber-400"
                           />
                         ))}
-                        <span className="text-[11px] text-slate-400 font-medium ml-1.5">
+                        <span className="text-[11px] text-slate-500 font-semibold ml-1.5">
                           (Sample 5.0)
                         </span>
                       </div>
@@ -301,7 +311,7 @@ export default function TestimonialsSection() {
                       <div
                         className={`w-8 h-8 rounded-xl flex items-center justify-center ${theme.quoteBg} shadow-2xs group-hover:scale-105 transition-transform`}
                       >
-                        <Quote className={`w-4 h-4 ${theme.quoteColor} fill-current opacity-70`} />
+                        <Quote className={`w-4 h-4 ${theme.quoteColor} fill-current opacity-80`} />
                       </div>
                     </div>
 
@@ -312,7 +322,7 @@ export default function TestimonialsSection() {
                   </div>
 
                   {/* Profile Section with Divider */}
-                  <div className="relative z-10 pt-5 mt-6 border-t border-slate-100/90 flex items-center justify-between gap-3">
+                  <div className="relative z-10 pt-5 mt-6 border-t border-slate-200/80 flex items-center justify-between gap-3">
                     {/* Author Details: Avatar Initials, Bold Name & Muted Role */}
                     <div className="flex items-center gap-3 min-w-0">
                       <div

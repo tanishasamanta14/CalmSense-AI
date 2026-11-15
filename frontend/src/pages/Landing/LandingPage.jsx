@@ -631,7 +631,7 @@ export default function LandingPage() {
           ========================================================================= */}
       <section
         id="how-it-works"
-        className="py-14 sm:py-18 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto bg-gradient-to-b from-[#F8F5FE] via-[#FCFAFF] to-[#F5F1FA] rounded-[36px] mt-8 mb-4 sm:mb-6 border border-[#EBDFF8] relative overflow-hidden shadow-xs"
+        className="scroll-mt-24 sm:scroll-mt-28 py-14 sm:py-18 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto bg-gradient-to-b from-[#F8F5FE] via-[#FCFAFF] to-[#F5F1FA] rounded-[36px] mt-8 mb-4 sm:mb-6 border border-[#EBDFF8] relative overflow-hidden shadow-xs"
       >
         {/* Soft Organic Pastel Ambient Glows in Background (No Leaves) */}
         <div className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/60 via-[#F5EFFE]/30 to-transparent pointer-events-none -z-10" />

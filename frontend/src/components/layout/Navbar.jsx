@@ -71,7 +71,12 @@ export default function Navbar() {
     const targetId = href.replace('#', '');
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const navOffset = 84;
+      const elementTop = targetElement.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: Math.max(0, elementTop - navOffset),
+        behavior: 'smooth',
+      });
       setActiveSection(targetId);
     }
   };
