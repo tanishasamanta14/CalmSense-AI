@@ -41,7 +41,6 @@ import { useAuth } from '../../hooks/useAuth';
 import WatchStorySection from '../../components/landing/WatchStorySection';
 import UniqueFeaturesSection from '../../components/landing/UniqueFeaturesSection';
 import TestimonialsSection from '../../components/landing/TestimonialsSection';
-import FeedbackSection from '../../components/landing/FeedbackSection';
 import AICompanionSection from '../../components/landing/AICompanionSection';
 import FAQSection from '../../components/landing/FAQSection';
 import FeatureHighlightsSection from '../../components/landing/FeatureHighlightsSection';
@@ -1053,12 +1052,7 @@ export default function LandingPage() {
       <TestimonialsSection />
 
       {/* =========================================================================
-          NEW SECTION 4: SOMEONE SAYS... FEEDBACK CAROUSEL
-          ========================================================================= */}
-      <FeedbackSection />
-
-      {/* =========================================================================
-          NEW SECTION 5: CHAT WITH YOUR AI COMPANION
+          NEW SECTION 4: CHAT WITH YOUR AI COMPANION
           ========================================================================= */}
       <AICompanionSection />
 
