@@ -166,36 +166,55 @@ export default function TestimonialsSection() {
   return (
     <section
       id="stories"
-      className="scroll-mt-28 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F5FD]/90 rounded-[36px] my-8 sm:my-10 border border-[#EFE9F8] relative overflow-hidden shadow-xs"
+      className="scroll-mt-24 sm:scroll-mt-32 pt-10 sm:pt-12 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F5FD]/90 rounded-[36px] my-6 sm:my-8 border border-[#EFE9F8] relative shadow-xs"
     >
-      {/* Soft Ambient Pastel Glows in Background */}
-      <div
-        className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/25 to-transparent pointer-events-none -z-0"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6FAF5]/35 to-transparent pointer-events-none -z-0"
-        aria-hidden="true"
-      />
+      {/* Background Decorative Ambient Glows and Waves (Isolated overflow to avoid clipping heading/badge) */}
+      <div className="absolute inset-0 overflow-hidden rounded-[36px] pointer-events-none -z-0" aria-hidden="true">
+        <div
+          className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/25 to-transparent pointer-events-none"
+        />
+        <div
+          className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6FAF5]/35 to-transparent pointer-events-none"
+        />
+        {/* Subtle flowing lavender wave decoration along bottom */}
+        <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-20 pointer-events-none select-none opacity-40">
+          <svg
+            viewBox="0 0 1440 70"
+            fill="none"
+            preserveAspectRatio="none"
+            className="w-full h-full"
+          >
+            <path
+              d="M0 35 C280 15 560 55 840 28 C1120 10 1320 45 1440 32 L1440 70 L0 70 Z"
+              fill="#F3ECFF"
+            />
+            <path
+              d="M0 48 C240 30 520 60 820 40 C1100 20 1320 52 1440 42 L1440 70 L0 70 Z"
+              fill="#EDE4FF"
+              opacity="0.6"
+            />
+          </svg>
+        </div>
+      </div>
 
       {/* Hero / Header Section: Centered Main Headline & Bold Lower Motto */}
-      <div className="relative mb-12 sm:mb-14 text-center max-w-3xl mx-auto z-10 px-2 sm:px-4">
+      <div className="relative mb-6 sm:mb-8 text-center max-w-3xl mx-auto z-10 px-2 sm:px-4">
         {/* Centered Badge: SAMPLE USER EXPERIENCES */}
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-3 shadow-2xs">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-2.5 shadow-2xs">
           <Users className="w-3.5 h-3.5 text-[#7C3AED]" />
           <span>SAMPLE USER EXPERIENCES</span>
         </div>
 
         {/* Centered Main Headline with Bold Navy Typography & Lavender Underline below Impact */}
-        <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
+        <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
           Real Stories, Real{' '}
-          <span className="relative inline-block">
+          <span className="relative inline-block pb-1">
             <span className="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] bg-clip-text text-transparent">
               Impact
             </span>
             {/* Subtle curved lavender underline below Impact */}
             <svg
-              className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#C4B5FD] pointer-events-none"
+              className="absolute -bottom-0.5 left-0 w-full h-2.5 text-[#C4B5FD] pointer-events-none overflow-visible"
               viewBox="0 0 100 12"
               fill="none"
               preserveAspectRatio="none"
@@ -212,19 +231,20 @@ export default function TestimonialsSection() {
         </h2>
 
         {/* Bold Lower Motto */}
-        <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-3 leading-relaxed max-w-xl mx-auto">
+        <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-2.5 leading-relaxed max-w-xl mx-auto">
           Hear about the experiences of people exploring their well-being journey.
         </p>
 
         {/* Non-clinical Illustrative Disclaimer */}
-        <p className="text-[11px] font-medium text-slate-400 mt-1.5 italic max-w-lg mx-auto">
+        <p className="text-[11px] font-medium text-slate-400 mt-1 italic max-w-lg mx-auto">
           *Illustrative demo personas and sample feedback designed for Phase 1 interface demonstration.
         </p>
 
         {/* Carousel Previous / Next Navigation Arrows */}
-        <div className="flex items-center justify-center gap-3 mt-5">
+        <div className="flex items-center justify-center gap-3 mt-4">
           <button
             type="button"
+            onMouseDown={(e) => e.preventDefault()}
             onClick={handlePrev}
             className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#E8DEF8] shadow-xs text-[#7C3AED] hover:text-[#6D28D9] hover:border-[#7C3AED] hover:bg-[#FAF8FE] hover:shadow-md active:scale-95 transition-all flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40"
             aria-label="Previous testimonials"
@@ -233,6 +253,7 @@ export default function TestimonialsSection() {
           </button>
           <button
             type="button"
+            onMouseDown={(e) => e.preventDefault()}
             onClick={handleNext}
             className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#E8DEF8] shadow-xs text-[#7C3AED] hover:text-[#6D28D9] hover:border-[#7C3AED] hover:bg-[#FAF8FE] hover:shadow-md active:scale-95 transition-all flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40"
             aria-label="Next testimonials"
@@ -265,7 +286,7 @@ export default function TestimonialsSection() {
                 className="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-2.5 sm:px-3"
               >
                 <div
-                  className={`group relative ${theme.cardBg} rounded-[28px] p-6 sm:p-7 border ${theme.borderColor} ${theme.hoverBorder} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden`}
+                  className={`group relative ${theme.cardBg} rounded-[28px] p-5 sm:p-6 border ${theme.borderColor} ${theme.hoverBorder} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full min-h-[285px] sm:min-h-[295px] overflow-hidden`}
                 >
                   {/* Soft Corner Accent Glow inside card */}
                   <div
@@ -293,7 +314,7 @@ export default function TestimonialsSection() {
 
                   {/* Top Content: 5-Star Rating & Quote Icon */}
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center justify-between mb-3">
                       {/* 5-Star Rating in Warm Golden Yellow */}
                       <div className="flex items-center gap-1">
                         {[...Array(t.rating || 5)].map((_, i) => (
@@ -315,14 +336,16 @@ export default function TestimonialsSection() {
                       </div>
                     </div>
 
-                    {/* Testimonial Quote in Dark Navy Italic with readable line spacing */}
-                    <p className="text-xs sm:text-[13.5px] lg:text-[14px] text-[#1E293B] leading-[1.65] italic font-normal">
-                      “{t.quote}”
-                    </p>
+                    {/* Testimonial Quote in Dark Navy Italic with stable height */}
+                    <div className="min-h-[72px] sm:min-h-[76px] flex items-center">
+                      <p className="text-xs sm:text-[13.5px] lg:text-[14px] text-[#1E293B] leading-[1.65] italic font-normal">
+                        “{t.quote}”
+                      </p>
+                    </div>
                   </div>
 
                   {/* Profile Section with Divider */}
-                  <div className="relative z-10 pt-5 mt-6 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                  <div className="relative z-10 pt-4 mt-5 border-t border-slate-200/80 flex items-center justify-between gap-3">
                     {/* Author Details: Avatar Initials, Bold Name & Muted Role */}
                     <div className="flex items-center gap-3 min-w-0">
                       <div
@@ -356,11 +379,12 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Pagination Indicators (Dots) */}
-      <div className="flex items-center justify-center gap-2 mt-8 sm:mt-10 mb-4 relative z-10">
+      <div className="flex items-center justify-center gap-2 mt-6 sm:mt-7 mb-1 relative z-10">
         {[...Array(maxIndex + 1)].map((_, dotIdx) => (
           <button
             key={dotIdx}
             type="button"
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => setCurrentIndex(dotIdx)}
             className={`h-2 rounded-full transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40 ${
               currentIndex === dotIdx
@@ -370,29 +394,6 @@ export default function TestimonialsSection() {
             aria-label={`Go to testimonial slide ${dotIdx + 1}`}
           />
         ))}
-      </div>
-
-      {/* Subtle flowing lavender wave decoration along bottom of section */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-16 sm:h-20 pointer-events-none select-none opacity-40 overflow-hidden -z-0"
-        aria-hidden="true"
-      >
-        <svg
-          viewBox="0 0 1440 70"
-          fill="none"
-          preserveAspectRatio="none"
-          className="w-full h-full"
-        >
-          <path
-            d="M0 35 C280 15 560 55 840 28 C1120 10 1320 45 1440 32 L1440 70 L0 70 Z"
-            fill="#F3ECFF"
-          />
-          <path
-            d="M0 48 C240 30 520 60 820 40 C1100 20 1320 52 1440 42 L1440 70 L0 70 Z"
-            fill="#EDE4FF"
-            opacity="0.6"
-          />
-        </svg>
       </div>
     </section>
   );
