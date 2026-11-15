@@ -199,10 +199,10 @@ export default function TestimonialsSection() {
 
       {/* Hero / Header Section: Centered Main Headline & Bold Lower Motto */}
       <div className="relative mb-6 sm:mb-8 text-center max-w-3xl mx-auto z-10 px-2 sm:px-4">
-        {/* Centered Badge: SAMPLE USER EXPERIENCES */}
+        {/* Centered Badge: USER PERSPECTIVES */}
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-2.5 shadow-2xs">
           <Users className="w-3.5 h-3.5 text-[#7C3AED]" />
-          <span>SAMPLE USER EXPERIENCES</span>
+          <span>USER PERSPECTIVES</span>
         </div>
 
         {/* Centered Main Headline with Bold Navy Typography & Lavender Underline below Impact */}
