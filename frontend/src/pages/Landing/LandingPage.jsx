@@ -44,6 +44,7 @@ import TestimonialsSection from '../../components/landing/TestimonialsSection';
 import AICompanionSection from '../../components/landing/AICompanionSection';
 import FAQSection from '../../components/landing/FAQSection';
 import FeatureHighlightsSection from '../../components/landing/FeatureHighlightsSection';
+import EthicsPrivacySection from '../../components/landing/EthicsPrivacySection';
 import MetricDetailsModal from '../../components/landing/MetricDetailsModal';
 
 // Exploratory Calm Index illustrative sample metrics
@@ -1059,83 +1060,7 @@ export default function LandingPage() {
       {/* =========================================================================
           PRIVACY & ETHICS SECTION (#about)
           ========================================================================= */}
-      <section id="about" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 flex flex-col items-center">
-          <div className="mb-5">
-            <Logo size="md" variant="full" to={null} />
-          </div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C5CFA] bg-[#F3EEFF] px-3.5 py-1 rounded-full border border-[#E9DEFF]">
-            RESPONSIBLE AI
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-3.5 tracking-tight">
-            Our Unwavering Commitment to Ethics & Privacy
-          </h2>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-2.5">
-            We believe emotional wellness technology must be strictly safe, transparent, and respectful of your autonomy.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:border-[#7C5CFA]/30 transition-colors">
-            <div className="w-10 h-10 rounded-2xl bg-[#F5EDFF] text-[#9333EA] flex items-center justify-center mb-3.5">
-              <Shield className="w-5 h-5" />
-            </div>
-            <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
-              Non-Diagnostic Assurance
-            </h3>
-            <p className="text-xs text-[#64748B] leading-relaxed">
-              CalmSense AI is an exploratory wellness companion. It never issues psychiatric clinical labels or replaces medical diagnosis.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:border-[#10B981]/30 transition-colors">
-            <div className="w-10 h-10 rounded-2xl bg-[#E8FAF4] text-[#10B981] flex items-center justify-center mb-3.5">
-              <Lock className="w-5 h-5" />
-            </div>
-            <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
-              Local-First Sensor Privacy
-            </h3>
-            <p className="text-xs text-[#64748B] leading-relaxed">
-              Audio prosody and facial cues are analyzed strictly on your local browser. Zero raw audio or video is ever saved or uploaded.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:border-[#3B82F6]/30 transition-colors">
-            <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center mb-3.5">
-              <CheckCircle2 className="w-5 h-5" />
-            </div>
-            <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
-              Zero Ads & Zero Data Selling
-            </h3>
-            <p className="text-xs text-[#64748B] leading-relaxed">
-              Your journal entries and calm index belong exclusively to you. Your wellness journey is never monetized or shared.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-[24px] p-6 border border-[#ECECF3] shadow-xs hover:border-rose-200 transition-colors flex flex-col justify-between">
-            <div>
-              <div className="w-10 h-10 rounded-2xl bg-[#FFF7ED] text-[#D97706] flex items-center justify-center mb-3.5">
-                <HeartHandshake className="w-5 h-5" />
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mb-1.5">
-                Instant Crisis Escalation
-              </h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                Direct, prominent routing to the 988 Suicide & Crisis Lifeline whenever critical distress or overwhelm is flagged.
-              </p>
-            </div>
-            <div className="pt-3 mt-2 border-t border-slate-100">
-              <a
-                href="tel:988"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C5CFA] hover:text-[#6842ED] cursor-pointer"
-              >
-                <PhoneCall className="w-3.5 h-3.5" />
-                <span>Call or Text 988 Lifeline</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <EthicsPrivacySection />
 
       {/* =========================================================================
           NEW SECTION 6: FREQUENTLY ASKED QUESTIONS (ACCORDION)
