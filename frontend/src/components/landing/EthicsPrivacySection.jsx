@@ -84,143 +84,153 @@ const ethicsCards = [
 
 export default function EthicsPrivacySection() {
   return (
-    <section
-      id="about"
-      className="scroll-mt-24 sm:scroll-mt-32 pt-10 sm:pt-12 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F5FD]/90 rounded-[36px] my-6 sm:my-8 border border-[#EFE9F8] relative shadow-xs"
-    >
-      {/* Background Decorative Ambient Glows and Waves matching existing UI design */}
-      <div className="absolute inset-0 overflow-hidden rounded-[36px] pointer-events-none -z-0" aria-hidden="true">
-        <div
-          className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/25 to-transparent pointer-events-none"
-        />
-        <div
-          className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6FAF5]/35 to-transparent pointer-events-none"
-        />
-        {/* Subtle flowing lavender wave decoration along bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-20 pointer-events-none select-none opacity-40">
-          <svg
-            viewBox="0 0 1440 70"
-            fill="none"
-            preserveAspectRatio="none"
-            className="w-full h-full"
-          >
-            <path
-              d="M0 35 C280 15 560 55 840 28 C1120 10 1320 45 1440 32 L1440 70 L0 70 Z"
-              fill="#F3ECFF"
-            />
-            <path
-              d="M0 48 C240 30 520 60 820 40 C1100 20 1320 52 1440 42 L1440 70 L0 70 Z"
-              fill="#EDE4FF"
-              opacity="0.6"
-            />
-          </svg>
-        </div>
+    <div className="w-full">
+      {/* Existing UI Design Section Divider Line (border-t border-[#F1F1F8]) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 mb-6 sm:mb-8" aria-hidden="true">
+        <div className="border-t border-[#F1F1F8]" />
       </div>
 
-      <div className="relative z-10">
-        {/* 2. Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          {/* Small Badge: TRUST & SAFETY */}
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-2.5 shadow-2xs">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#7C3AED]" />
-            <span>TRUST & SAFETY</span>
+      <section
+        id="about"
+        className="scroll-mt-24 sm:scroll-mt-32 pt-10 sm:pt-12 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F5FD]/90 rounded-[36px] mb-8 sm:mb-10 border border-[#EFE9F8] relative shadow-xs"
+      >
+        {/* Background Decorative Ambient Glows and Waves matching existing UI design */}
+        <div className="absolute inset-0 overflow-hidden rounded-[36px] pointer-events-none -z-0" aria-hidden="true">
+          <div
+            className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/25 to-transparent pointer-events-none"
+          />
+          <div
+            className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6FAF5]/35 to-transparent pointer-events-none"
+          />
+          {/* Subtle flowing lavender wave decoration along bottom */}
+          <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-20 pointer-events-none select-none opacity-40">
+            <svg
+              viewBox="0 0 1440 70"
+              fill="none"
+              preserveAspectRatio="none"
+              className="w-full h-full"
+            >
+              <path
+                d="M0 35 C280 15 560 55 840 28 C1120 10 1320 45 1440 32 L1440 70 L0 70 Z"
+                fill="#F3ECFF"
+              />
+              <path
+                d="M0 48 C240 30 520 60 820 40 C1100 20 1320 52 1440 42 L1440 70 L0 70 Z"
+                fill="#EDE4FF"
+                opacity="0.6"
+              />
+            </svg>
           </div>
+        </div>
 
-          {/* Main Heading with Highlighted "Priority." and Subtle Underline */}
-          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
-            Your Safety. Your Privacy. Our{' '}
-            <span className="relative inline-block pb-1">
-              <span className="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] bg-clip-text text-transparent">
-                Priority.
+        <div className="relative z-10">
+          {/* 2. Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            {/* Small Badge: TRUST & SAFETY */}
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-2.5 shadow-2xs">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#7C3AED]" />
+              <span>TRUST & SAFETY</span>
+            </div>
+
+            {/* Main Heading with Highlighted "Priority." and Subtle Underline */}
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
+              Your Safety. Your Privacy. Our{' '}
+              <span className="relative inline-block pb-1">
+                <span className="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] bg-clip-text text-transparent">
+                  Priority.
+                </span>
+                {/* Subtle curved lavender underline below Priority */}
+                <svg
+                  className="absolute -bottom-0.5 left-0 w-full h-2.5 text-[#C4B5FD] pointer-events-none overflow-visible"
+                  viewBox="0 0 100 12"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8.5 C25 3.5 75 11 97 4.5"
+                    stroke="currentColor"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </span>
-              {/* Subtle curved lavender underline below Priority */}
-              <svg
-                className="absolute -bottom-0.5 left-0 w-full h-2.5 text-[#C4B5FD] pointer-events-none overflow-visible"
-                viewBox="0 0 100 12"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 8.5 C25 3.5 75 11 97 4.5"
-                  stroke="currentColor"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </h2>
+            </h2>
 
-          {/* Subtitle */}
-          <p className="text-sm sm:text-base text-[#64748B] mt-2.5 leading-relaxed max-w-2xl mx-auto">
-            We believe your emotional well-being deserves a safe, private and supportive space.
-          </p>
-        </div>
-
-        {/* 3. Four Cards – Horizontal Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
-          {ethicsCards.map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.id}
-                className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-2xs ${card.hoverShadow} hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] sm:min-h-[240px] overflow-hidden select-none`}
-              >
-                {/* Content Block */}
-                <div className="relative z-10">
-                  {/* Large rounded icon container at the top of each card */}
-                  <div
-                    className={`w-12 h-12 rounded-2xl ${card.iconContainer} border flex items-center justify-center mb-4 group-hover:scale-105 transition-transform shadow-2xs`}
-                  >
-                    <Icon className={`w-5 h-5 ${card.iconColor}`} />
-                  </div>
-
-                  {/* Bold, readable card heading */}
-                  <h3 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight mb-2">
-                    {card.title}
-                  </h3>
-
-                  {/* Left-aligned description with comfortable line spacing */}
-                  <p className="text-xs sm:text-[13px] text-[#64748B] leading-relaxed text-left">
-                    {card.description}
-                  </p>
-                </div>
-
-                {/* Small curved gradient decoration at the bottom of each card - Soft, light pastel */}
-                <div className="absolute bottom-0 right-0 w-32 h-14 pointer-events-none overflow-hidden rounded-br-[26px]">
-                  <svg viewBox="0 0 128 56" fill="none" className="w-full h-full opacity-40" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id={card.waveGradId} x1="0" y1="0" x2="128" y2="56" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor={card.waveStops.from} stopOpacity="0.5" />
-                        <stop offset="100%" stopColor={card.waveStops.to} stopOpacity="0.05" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M0 56 C30 42 60 18 128 28 V56 H0 Z"
-                      fill={`url(#${card.waveGradId})`}
-                    />
-                  </svg>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 5. Crisis Support Banner */}
-        <div className="mt-8 sm:mt-10 bg-gradient-to-r from-[#FAF8FE] via-[#F4EDFC] to-[#FAF8FE] rounded-[24px] sm:rounded-full p-4 sm:px-8 sm:py-4.5 border border-[#E9DEFF] shadow-xs flex flex-col sm:flex-row items-center gap-4 sm:gap-5 max-w-4xl mx-auto">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EDE0FC] text-[#7C3AED] flex items-center justify-center flex-shrink-0 shadow-2xs">
-            <HeartPulse className="w-5 h-5 text-[#7C3AED]" />
-          </div>
-          <div className="text-center sm:text-left flex-1 min-w-0">
-            <h4 className="text-sm sm:text-base font-bold text-[#0F172A] leading-snug">
-              In a Moment of Crisis?
-            </h4>
-            <p className="text-xs sm:text-[13px] text-[#475569] mt-0.5 leading-relaxed">
-              If you are in immediate danger or need urgent support, please reach out to a trusted mental health professional or your local emergency helpline.
+            {/* Subtitle */}
+            <p className="text-sm sm:text-base text-[#64748B] mt-2.5 leading-relaxed max-w-2xl mx-auto">
+              We believe your emotional well-being deserves a safe, private and supportive space.
             </p>
           </div>
+
+          {/* 3. Four Cards – Horizontal Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+            {ethicsCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.id}
+                  className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-2xs ${card.hoverShadow} hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] sm:min-h-[240px] overflow-hidden select-none`}
+                >
+                  {/* Content Block */}
+                  <div className="relative z-10">
+                    {/* Large rounded icon container at the top of each card */}
+                    <div
+                      className={`w-12 h-12 rounded-2xl ${card.iconContainer} border flex items-center justify-center mb-4 group-hover:scale-105 transition-transform shadow-2xs`}
+                    >
+                      <Icon className={`w-5 h-5 ${card.iconColor}`} />
+                    </div>
+
+                    {/* Bold, readable card heading */}
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight mb-2">
+                      {card.title}
+                    </h3>
+
+                    {/* Left-aligned description with comfortable line spacing */}
+                    <p className="text-xs sm:text-[13px] text-[#64748B] leading-relaxed text-left">
+                      {card.description}
+                    </p>
+                  </div>
+
+                  {/* Small curved gradient decoration at the bottom of each card - Soft, light pastel */}
+                  <div className="absolute bottom-0 right-0 w-32 h-14 pointer-events-none overflow-hidden rounded-br-[26px]">
+                    <svg viewBox="0 0 128 56" fill="none" className="w-full h-full opacity-40" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id={card.waveGradId} x1="0" y1="0" x2="128" y2="56" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor={card.waveStops.from} stopOpacity="0.5" />
+                          <stop offset="100%" stopColor={card.waveStops.to} stopOpacity="0.05" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M0 56 C30 42 60 18 128 28 V56 H0 Z"
+                        fill={`url(#${card.waveGradId})`}
+                      />
+                    </svg>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Divider Line before Crisis Support Banner to clearly distinguish emergency guidance */}
+          <div className="w-full max-w-4xl mx-auto my-7 sm:my-8 border-t border-[#EFE9F8]" aria-hidden="true" />
+
+          {/* 5. Crisis Support Banner */}
+          <div className="bg-gradient-to-r from-[#FAF8FE] via-[#F4EDFC] to-[#FAF8FE] rounded-[24px] sm:rounded-full p-4 sm:px-8 sm:py-4.5 border border-[#E9DEFF] shadow-xs flex flex-col sm:flex-row items-center gap-4 sm:gap-5 max-w-4xl mx-auto">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EDE0FC] text-[#7C3AED] flex items-center justify-center flex-shrink-0 shadow-2xs">
+              <HeartPulse className="w-5 h-5 text-[#7C3AED]" />
+            </div>
+            <div className="text-center sm:text-left flex-1 min-w-0">
+              <h4 className="text-sm sm:text-base font-bold text-[#0F172A] leading-snug">
+                In a Moment of Crisis?
+              </h4>
+              <p className="text-xs sm:text-[13px] text-[#475569] mt-0.5 leading-relaxed">
+                If you are in immediate danger or need urgent support, please reach out to a trusted mental health professional or your local emergency helpline.
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
