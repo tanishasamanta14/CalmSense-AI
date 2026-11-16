@@ -14,16 +14,16 @@ const ethicsCards = [
     description:
       'CalmSense AI helps you understand your emotions. It does not diagnose mental health conditions or replace professional medical advice.',
     icon: ShieldCheck,
-    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FDFAFF] to-[#F8F3FE]',
-    border: 'border-[#EBE4FA]',
+    cardBg: 'bg-gradient-to-b from-[#FAF7FE] via-[#F6F0FD] to-[#EFE4FC]',
+    border: 'border-[#E5D7FA]',
     hoverBorder: 'hover:border-[#9333EA]',
-    hoverShadow: 'hover:shadow-[0_12px_32px_rgba(124,58,237,0.08)]',
-    iconContainer: 'bg-[#F8F4FE] text-[#7C3AED] border-[#EDE6FB]',
+    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(124,58,237,0.12)]',
+    iconContainer: 'bg-white/85 text-[#7C3AED] border-[#E8DEF8]',
     iconColor: 'text-[#7C3AED]',
     waveGradId: 'wave-lavender',
     waveStops: {
-      from: '#E3D4FB',
-      to: '#FAF7FE',
+      from: '#DBC5F9',
+      to: '#F9F5FE',
     },
   },
   {
@@ -32,16 +32,16 @@ const ethicsCards = [
     description:
       'Your voice and facial cues are analyzed in your browser. Raw recordings are not uploaded or stored.',
     icon: Lock,
-    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FAFCFB] to-[#EEFAF6]',
-    border: 'border-[#CEF2EA]',
+    cardBg: 'bg-gradient-to-b from-[#F2FAF6] via-[#EDF8F4] to-[#E2F5EE]',
+    border: 'border-[#C6ECE2]',
     hoverBorder: 'hover:border-[#0D9488]',
-    hoverShadow: 'hover:shadow-[0_12px_32px_rgba(13,148,136,0.08)]',
-    iconContainer: 'bg-[#EEFAF6] text-[#0D9488] border-[#B8EFE3]',
+    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(13,148,136,0.12)]',
+    iconContainer: 'bg-white/85 text-[#0D9488] border-[#BCEEE2]',
     iconColor: 'text-[#0D9488]',
     waveGradId: 'wave-mint',
     waveStops: {
-      from: '#B4F2E4',
-      to: '#F4FCFA',
+      from: '#B6EFE2',
+      to: '#F2FAF6',
     },
   },
   {
@@ -50,16 +50,16 @@ const ethicsCards = [
     description:
       'Your personal reflections are not used for advertising or sold to third parties.',
     icon: EyeOff,
-    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FAFCFE] to-[#EDF6FE]',
-    border: 'border-[#CCE5FD]',
+    cardBg: 'bg-gradient-to-b from-[#F2F7FD] via-[#ECF4FD] to-[#E1EFFD]',
+    border: 'border-[#C6DEF9]',
     hoverBorder: 'hover:border-[#2563EB]',
-    hoverShadow: 'hover:shadow-[0_12px_32px_rgba(37,99,235,0.08)]',
-    iconContainer: 'bg-[#EEF6FE] text-[#2563EB] border-[#BAE0FD]',
+    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(37,99,235,0.12)]',
+    iconContainer: 'bg-white/85 text-[#2563EB] border-[#BFDCF8]',
     iconColor: 'text-[#2563EB]',
     waveGradId: 'wave-blue',
     waveStops: {
-      from: '#C2E0FD',
-      to: '#F4F9FE',
+      from: '#BEDBFA',
+      to: '#F2F7FD',
     },
   },
   {
@@ -68,16 +68,16 @@ const ethicsCards = [
     description:
       'If you are experiencing serious emotional distress, CalmSense AI encourages you to seek help from a qualified professional or appropriate support service.',
     icon: HeartHandshake,
-    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FCFBF9] to-[#FEF5EC]',
-    border: 'border-[#FDE7D2]',
+    cardBg: 'bg-gradient-to-b from-[#FDF6F0] via-[#FCF1E8] to-[#FCE7D8]',
+    border: 'border-[#FADBC3]',
     hoverBorder: 'hover:border-[#EA580C]',
-    hoverShadow: 'hover:shadow-[0_12px_32px_rgba(234,88,12,0.08)]',
-    iconContainer: 'bg-[#FEF5EC] text-[#EA580C] border-[#FDD9BA]',
+    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(234,88,12,0.12)]',
+    iconContainer: 'bg-white/85 text-[#EA580C] border-[#FBD5B5]',
     iconColor: 'text-[#EA580C]',
     waveGradId: 'wave-peach',
     waveStops: {
-      from: '#FCD5B5',
-      to: '#FEFAF5',
+      from: '#FBD0AC',
+      to: '#FDF6F0',
     },
   },
 ];
@@ -170,13 +170,13 @@ export default function EthicsPrivacySection() {
               return (
                 <div
                   key={card.id}
-                  className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-2xs ${card.hoverShadow} hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] sm:min-h-[240px] overflow-hidden select-none`}
+                  className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-[0_4px_20px_rgba(15,23,42,0.04)] ${card.hoverShadow} hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] sm:min-h-[240px] overflow-hidden select-none`}
                 >
                   {/* Content Block */}
                   <div className="relative z-10">
                     {/* Large rounded icon container at the top of each card */}
                     <div
-                      className={`w-12 h-12 rounded-2xl ${card.iconContainer} border flex items-center justify-center mb-4 group-hover:scale-105 transition-transform shadow-2xs`}
+                      className={`w-12 h-12 rounded-2xl ${card.iconContainer} backdrop-blur-xs border flex items-center justify-center mb-4 group-hover:scale-105 transition-transform shadow-2xs`}
                     >
                       <Icon className={`w-5 h-5 ${card.iconColor}`} />
                     </div>
@@ -187,22 +187,22 @@ export default function EthicsPrivacySection() {
                     </h3>
 
                     {/* Left-aligned description with comfortable line spacing */}
-                    <p className="text-xs sm:text-[13px] text-[#64748B] leading-relaxed text-left">
+                    <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed text-left">
                       {card.description}
                     </p>
                   </div>
 
-                  {/* Small curved gradient decoration at the bottom of each card - Soft, light pastel */}
-                  <div className="absolute bottom-0 right-0 w-32 h-14 pointer-events-none overflow-hidden rounded-br-[26px]">
-                    <svg viewBox="0 0 128 56" fill="none" className="w-full h-full opacity-40" preserveAspectRatio="none">
+                  {/* Gentle curved gradient wave accents near the bottom of each card */}
+                  <div className="absolute bottom-0 right-0 w-36 h-16 pointer-events-none overflow-hidden rounded-br-[26px]">
+                    <svg viewBox="0 0 144 64" fill="none" className="w-full h-full opacity-60" preserveAspectRatio="none">
                       <defs>
-                        <linearGradient id={card.waveGradId} x1="0" y1="0" x2="128" y2="56" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stopColor={card.waveStops.from} stopOpacity="0.5" />
-                          <stop offset="100%" stopColor={card.waveStops.to} stopOpacity="0.05" />
+                        <linearGradient id={card.waveGradId} x1="0" y1="0" x2="144" y2="64" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor={card.waveStops.from} stopOpacity="0.7" />
+                          <stop offset="100%" stopColor={card.waveStops.to} stopOpacity="0.08" />
                         </linearGradient>
                       </defs>
                       <path
-                        d="M0 56 C30 42 60 18 128 28 V56 H0 Z"
+                        d="M0 64 C36 48 72 20 144 32 V64 H0 Z"
                         fill={`url(#${card.waveGradId})`}
                       />
                     </svg>
