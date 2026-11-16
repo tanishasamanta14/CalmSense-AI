@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ShieldCheck,
   Lock,
@@ -6,18 +6,21 @@ import {
   HeartHandshake,
   HeartPulse,
 } from 'lucide-react';
+import TrustSafetyDetailModal from './TrustSafetyDetailModal';
 
 const ethicsCards = [
   {
     id: 'not-a-medical-diagnosis',
     title: 'Not a Medical Diagnosis',
+    category: 'Non-Diagnostic Framework',
+    pillStyle: 'bg-[#F3EEFF] text-[#7C3AED] border border-[#E9DEFF]',
     description:
       'CalmSense AI helps you understand your emotions. It does not diagnose mental health conditions or replace professional medical advice.',
     icon: ShieldCheck,
     cardBg: 'bg-gradient-to-b from-[#FAF7FE] via-[#F6F0FD] to-[#EFE4FC]',
     border: 'border-[#E5D7FA]',
     hoverBorder: 'hover:border-[#9333EA]',
-    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(124,58,237,0.12)]',
+    hoverShadow: 'hover:shadow-[0_14px_32px_rgba(124,58,237,0.12)]',
     iconContainer: 'bg-white/85 text-[#7C3AED] border-[#E8DEF8]',
     iconColor: 'text-[#7C3AED]',
     waveGradId: 'wave-lavender',
@@ -25,17 +28,42 @@ const ethicsCards = [
       from: '#DBC5F9',
       to: '#F9F5FE',
     },
+    modalHeaderBg: 'bg-gradient-to-r from-[#FAF7FE] via-[#F5EDFD] to-[#FAF7FE]',
+    modalOverview:
+      'CalmSense AI is crafted strictly as an exploratory self-awareness and mindful reflection companion. It is designed to help you notice subtle emotional rhythms, speech cadence, and tension patterns in everyday life.',
+    modalSectionTitle: 'Non-Diagnostic Boundaries',
+    modalHighlights: [
+      {
+        label: 'No Clinical Labels',
+        text: 'The platform does not diagnose depression, generalized anxiety disorder, bipolar disorder, PTSD, or any clinical psychiatric condition.',
+      },
+      {
+        label: 'Informational Calm Index',
+        text: 'All scores, percentages, and insights are reflective wellness indicators to foster self-compassion, not medical laboratory readings.',
+      },
+      {
+        label: 'Complementary to Professional Care',
+        text: 'Our grounding tools and reflections are intended to complement, never substitute for, regular care from licensed mental health professionals.',
+      },
+    ],
+    noticeHeading: 'Medical Disclaimer',
+    noticeBorder: 'border-purple-200',
+    noticeBg: 'bg-[#F9F6FE]',
+    modalNotice:
+      'If you have questions about a medical or psychological diagnosis, please consult a licensed therapist, psychologist, or healthcare provider.',
   },
   {
     id: 'your-privacy-comes-first',
     title: 'Your Privacy Comes First',
+    category: 'Local-First Architecture',
+    pillStyle: 'bg-[#E6F9F3] text-[#0D9488] border border-[#BCEEE2]',
     description:
       'Your voice and facial cues are analyzed in your browser. Raw recordings are not uploaded or stored.',
     icon: Lock,
     cardBg: 'bg-gradient-to-b from-[#F2FAF6] via-[#EDF8F4] to-[#E2F5EE]',
     border: 'border-[#C6ECE2]',
     hoverBorder: 'hover:border-[#0D9488]',
-    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(13,148,136,0.12)]',
+    hoverShadow: 'hover:shadow-[0_14px_32px_rgba(13,148,136,0.12)]',
     iconContainer: 'bg-white/85 text-[#0D9488] border-[#BCEEE2]',
     iconColor: 'text-[#0D9488]',
     waveGradId: 'wave-mint',
@@ -43,17 +71,42 @@ const ethicsCards = [
       from: '#B6EFE2',
       to: '#F2FAF6',
     },
+    modalHeaderBg: 'bg-gradient-to-r from-[#F2FAF6] via-[#E6FAF2] to-[#F2FAF6]',
+    modalOverview:
+      'We believe emotional privacy is non-negotiable. CalmSense AI uses a local-first computing model that keeps your real-time biometric and prosodic cues completely confined to your personal device.',
+    modalSectionTitle: 'Technical Privacy Safeguards',
+    modalHighlights: [
+      {
+        label: 'Client-Side Audio Prosody',
+        text: 'Speech pacing and cadence are evaluated directly in your browser using the Web Audio API. Zero raw voice recordings are transmitted.',
+      },
+      {
+        label: 'On-Device Facial Processing',
+        text: 'Facial landmarks and micro-expression cues run in local browser memory. Camera feeds are never streamed or saved.',
+      },
+      {
+        label: 'Immediate Memory Disposal',
+        text: 'Sensory buffers are processed transiently and purged from RAM immediately once aggregate numerical metrics are derived.',
+      },
+    ],
+    noticeHeading: 'Device Permissions',
+    noticeBorder: 'border-teal-200',
+    noticeBg: 'bg-[#F0FAF7]',
+    modalNotice:
+      'Microphone and camera permissions remain under your direct control and can be modified or revoked at any moment through browser settings.',
   },
   {
     id: 'no-ads-no-data-selling',
     title: 'No Ads. No Data Selling.',
+    category: 'Data Ethics Guarantee',
+    pillStyle: 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDCF8]',
     description:
       'Your personal reflections are not used for advertising or sold to third parties.',
     icon: EyeOff,
     cardBg: 'bg-gradient-to-b from-[#F2F7FD] via-[#ECF4FD] to-[#E1EFFD]',
     border: 'border-[#C6DEF9]',
     hoverBorder: 'hover:border-[#2563EB]',
-    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(37,99,235,0.12)]',
+    hoverShadow: 'hover:shadow-[0_14px_32px_rgba(37,99,235,0.12)]',
     iconContainer: 'bg-white/85 text-[#2563EB] border-[#BFDCF8]',
     iconColor: 'text-[#2563EB]',
     waveGradId: 'wave-blue',
@@ -61,17 +114,42 @@ const ethicsCards = [
       from: '#BEDBFA',
       to: '#F2F7FD',
     },
+    modalHeaderBg: 'bg-gradient-to-r from-[#F2F7FD] via-[#E8F3FE] to-[#F2F7FD]',
+    modalOverview:
+      'Your personal reflections, journaling thoughts, and emotional trends belong solely to you. We reject the advertising-driven business model that commodifies personal vulnerability.',
+    modalSectionTitle: 'Our Commercial Commitments',
+    modalHighlights: [
+      {
+        label: 'Zero Third-Party Advertising',
+        text: 'CalmSense AI does not run third-party ad networks, commercial tracking pixels, or cross-site behavioral retargeting.',
+      },
+      {
+        label: 'No Data Brokering',
+        text: 'We never sell, rent, license, or share your personal assessment data with advertisers, data brokers, or insurance entities.',
+      },
+      {
+        label: 'Sole Ownership & Export',
+        text: 'You have complete sovereignty over your account data. You can inspect, export, or permanently erase your profile at any time.',
+      },
+    ],
+    noticeHeading: 'Independent Purpose',
+    noticeBorder: 'border-blue-200',
+    noticeBg: 'bg-[#F2F7FE]',
+    modalNotice:
+      'The platform is built strictly to support your well-being journey, completely decoupled from advertising incentives.',
   },
   {
     id: 'support-when-you-need-it',
     title: 'Support When You Need It',
+    category: 'Crisis & Emergency Care',
+    pillStyle: 'bg-[#FEF3C7] text-[#EA580C] border border-[#FBD5B5]',
     description:
       'If you are experiencing serious emotional distress, CalmSense AI encourages you to seek help from a qualified professional or appropriate support service.',
     icon: HeartHandshake,
     cardBg: 'bg-gradient-to-b from-[#FDF6F0] via-[#FCF1E8] to-[#FCE7D8]',
     border: 'border-[#FADBC3]',
     hoverBorder: 'hover:border-[#EA580C]',
-    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(234,88,12,0.12)]',
+    hoverShadow: 'hover:shadow-[0_14px_32px_rgba(234,88,12,0.12)]',
     iconContainer: 'bg-white/85 text-[#EA580C] border-[#FBD5B5]',
     iconColor: 'text-[#EA580C]',
     waveGradId: 'wave-peach',
@@ -79,10 +157,43 @@ const ethicsCards = [
       from: '#FBD0AC',
       to: '#FDF6F0',
     },
+    modalHeaderBg: 'bg-gradient-to-r from-[#FDF6F0] via-[#FBEFE3] to-[#FDF6F0]',
+    modalOverview:
+      'While self-guided tools help with everyday grounding, digital applications cannot replace compassionate human intervention during moments of acute emotional distress or mental health emergencies.',
+    modalSectionTitle: 'When to Seek Immediate Help',
+    modalHighlights: [
+      {
+        label: 'Severe Overwhelm & Panic',
+        text: 'If feelings of anxiety or emotional distress feel unbearable, please pause the application and connect with a human support network.',
+      },
+      {
+        label: 'Immediate Danger & Self-Harm',
+        text: 'If you or someone you know is in immediate physical danger or having thoughts of self-harm, contact emergency services right away.',
+      },
+      {
+        label: '24/7 Confidential Crisis Helplines',
+        text: 'Free confidential support is always available: call or text 988 (US & Canada), text HOME to 741741, or call 112/999/local emergency lines.',
+      },
+    ],
+    noticeHeading: 'Compassionate Reminder',
+    noticeBorder: 'border-amber-200',
+    noticeBg: 'bg-[#FEF8F2]',
+    modalNotice:
+      'Reaching out to a qualified crisis counselor, doctor, or trusted loved one is a courageous and essential step toward healing.',
   },
 ];
 
 export default function EthicsPrivacySection() {
+  const [selectedCard, setSelectedCard] = useState(null);
+
+  const handleCardClick = (card) => {
+    setSelectedCard(card);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedCard(null);
+  };
+
   return (
     <div className="w-full">
       {/* Existing UI Design Section Divider Line (border-t border-[#F1F1F8]) */}
@@ -163,14 +274,24 @@ export default function EthicsPrivacySection() {
             </p>
           </div>
 
-          {/* 3. Four Cards – Horizontal Layout */}
+          {/* 3. Four Cards – Fully Clickable Horizontal Layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
             {ethicsCards.map((card) => {
               const Icon = card.icon;
               return (
                 <div
                   key={card.id}
-                  className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-[0_4px_20px_rgba(15,23,42,0.04)] ${card.hoverShadow} hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] sm:min-h-[240px] overflow-hidden select-none`}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleCardClick(card)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleCardClick(card);
+                    }
+                  }}
+                  className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-[0_4px_20px_rgba(15,23,42,0.04)] ${card.hoverShadow} hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] sm:min-h-[240px] overflow-hidden select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40`}
+                  aria-label={`View detailed safeguards for ${card.title}`}
                 >
                   {/* Content Block */}
                   <div className="relative z-10">
@@ -182,7 +303,7 @@ export default function EthicsPrivacySection() {
                     </div>
 
                     {/* Bold, readable card heading */}
-                    <h3 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight mb-2">
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight mb-2 group-hover:text-[#7C3AED] transition-colors">
                       {card.title}
                     </h3>
 
@@ -231,6 +352,13 @@ export default function EthicsPrivacySection() {
           </div>
         </div>
       </section>
+
+      {/* Trust & Safety In-Depth Modal */}
+      <TrustSafetyDetailModal
+        isOpen={Boolean(selectedCard)}
+        onClose={handleCloseModal}
+        card={selectedCard}
+      />
     </div>
   );
 }
