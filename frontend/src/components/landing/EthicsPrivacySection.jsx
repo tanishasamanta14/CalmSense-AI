@@ -14,16 +14,16 @@ const ethicsCards = [
     description:
       'CalmSense AI helps you understand your emotions. It does not diagnose mental health conditions or replace professional medical advice.',
     icon: ShieldCheck,
-    cardBg: 'bg-gradient-to-br from-[#FAF7FD] via-white to-[#F6F0FE]',
-    border: 'border-[#E6DAFB]',
-    hoverBorder: 'hover:border-[#C4B5FD]',
-    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(124,58,237,0.08)]',
-    iconContainer: 'bg-[#F3EEFF] text-[#7C3AED] border-[#E9DEFF]',
+    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FDFAFF] to-[#F8F3FE]',
+    border: 'border-[#EBE4FA]',
+    hoverBorder: 'hover:border-[#9333EA]',
+    hoverShadow: 'hover:shadow-[0_12px_32px_rgba(124,58,237,0.08)]',
+    iconContainer: 'bg-[#F8F4FE] text-[#7C3AED] border-[#EDE6FB]',
     iconColor: 'text-[#7C3AED]',
     waveGradId: 'wave-lavender',
     waveStops: {
-      from: '#DDD0F8',
-      to: '#FAF5FF',
+      from: '#E3D4FB',
+      to: '#FAF7FE',
     },
   },
   {
@@ -32,16 +32,16 @@ const ethicsCards = [
     description:
       'Your voice and facial cues are analyzed in your browser. Raw recordings are not uploaded or stored.',
     icon: Lock,
-    cardBg: 'bg-gradient-to-br from-[#F4FAF8] via-white to-[#EDF9F5]',
-    border: 'border-[#CCF0E7]',
-    hoverBorder: 'hover:border-[#99F6E4]',
-    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(13,148,136,0.08)]',
-    iconContainer: 'bg-[#E6F8F2] text-[#0D9488] border-[#BCEFE1]',
+    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FAFCFB] to-[#EEFAF6]',
+    border: 'border-[#CEF2EA]',
+    hoverBorder: 'hover:border-[#0D9488]',
+    hoverShadow: 'hover:shadow-[0_12px_32px_rgba(13,148,136,0.08)]',
+    iconContainer: 'bg-[#EEFAF6] text-[#0D9488] border-[#B8EFE3]',
     iconColor: 'text-[#0D9488]',
     waveGradId: 'wave-mint',
     waveStops: {
-      from: '#BCEFE1',
-      to: '#F4FAF8',
+      from: '#B4F2E4',
+      to: '#F4FCFA',
     },
   },
   {
@@ -50,16 +50,16 @@ const ethicsCards = [
     description:
       'Your personal reflections are not used for advertising or sold to third parties.',
     icon: EyeOff,
-    cardBg: 'bg-gradient-to-br from-[#F4F8FD] via-white to-[#EEF5FE]',
-    border: 'border-[#CCE3FD]',
-    hoverBorder: 'hover:border-[#93C5FD]',
-    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(37,99,235,0.08)]',
-    iconContainer: 'bg-[#EBF4FE] text-[#2563EB] border-[#BFDBFE]',
+    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FAFCFE] to-[#EDF6FE]',
+    border: 'border-[#CCE5FD]',
+    hoverBorder: 'hover:border-[#2563EB]',
+    hoverShadow: 'hover:shadow-[0_12px_32px_rgba(37,99,235,0.08)]',
+    iconContainer: 'bg-[#EEF6FE] text-[#2563EB] border-[#BAE0FD]',
     iconColor: 'text-[#2563EB]',
     waveGradId: 'wave-blue',
     waveStops: {
-      from: '#BFDBFE',
-      to: '#F4F8FD',
+      from: '#C2E0FD',
+      to: '#F4F9FE',
     },
   },
   {
@@ -68,16 +68,16 @@ const ethicsCards = [
     description:
       'If you are experiencing serious emotional distress, CalmSense AI encourages you to seek help from a qualified professional or appropriate support service.',
     icon: HeartHandshake,
-    cardBg: 'bg-gradient-to-br from-[#FDF8F3] via-white to-[#FDF3EA]',
-    border: 'border-[#FDE3CD]',
-    hoverBorder: 'hover:border-[#FDBA74]',
-    hoverShadow: 'hover:shadow-[0_12px_28px_rgba(234,88,12,0.08)]',
-    iconContainer: 'bg-[#FEF2E8] text-[#EA580C] border-[#FED7AA]',
+    cardBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FCFBF9] to-[#FEF5EC]',
+    border: 'border-[#FDE7D2]',
+    hoverBorder: 'hover:border-[#EA580C]',
+    hoverShadow: 'hover:shadow-[0_12px_32px_rgba(234,88,12,0.08)]',
+    iconContainer: 'bg-[#FEF5EC] text-[#EA580C] border-[#FDD9BA]',
     iconColor: 'text-[#EA580C]',
     waveGradId: 'wave-peach',
     waveStops: {
-      from: '#FED7AA',
-      to: '#FDF8F3',
+      from: '#FCD5B5',
+      to: '#FEFAF5',
     },
   },
 ];
@@ -86,72 +86,63 @@ export default function EthicsPrivacySection() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-24 sm:scroll-mt-28 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-[#F1F1F8] bg-gradient-to-b from-white via-[#FCFAFF] to-[#F8F5FE] overflow-hidden"
+      className="scroll-mt-24 sm:scroll-mt-32 pt-10 sm:pt-12 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F5FD]/90 rounded-[36px] my-6 sm:my-8 border border-[#EFE9F8] relative shadow-xs"
     >
-      {/* Subtle lavender wave decoration at bottom-left corner */}
-      <div
-        className="absolute -bottom-1 left-0 w-64 sm:w-80 h-24 sm:h-28 pointer-events-none select-none -z-0 opacity-40"
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 320 112" fill="none" className="w-full h-full" preserveAspectRatio="none">
-          <path
-            d="M0 112 V50 C50 50 90 75 150 70 C210 65 260 30 320 38 V112 H0 Z"
-            fill="url(#bottomWaveLeft)"
-          />
-          <defs>
-            <linearGradient id="bottomWaveLeft" x1="0" y1="0" x2="320" y2="112" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#DDD0F8" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#FAF5FF" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-        </svg>
+      {/* Background Decorative Ambient Glows and Waves matching existing UI design */}
+      <div className="absolute inset-0 overflow-hidden rounded-[36px] pointer-events-none -z-0" aria-hidden="true">
+        <div
+          className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/25 to-transparent pointer-events-none"
+        />
+        <div
+          className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6FAF5]/35 to-transparent pointer-events-none"
+        />
+        {/* Subtle flowing lavender wave decoration along bottom */}
+        <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-20 pointer-events-none select-none opacity-40">
+          <svg
+            viewBox="0 0 1440 70"
+            fill="none"
+            preserveAspectRatio="none"
+            className="w-full h-full"
+          >
+            <path
+              d="M0 35 C280 15 560 55 840 28 C1120 10 1320 45 1440 32 L1440 70 L0 70 Z"
+              fill="#F3ECFF"
+            />
+            <path
+              d="M0 48 C240 30 520 60 820 40 C1100 20 1320 52 1440 42 L1440 70 L0 70 Z"
+              fill="#EDE4FF"
+              opacity="0.6"
+            />
+          </svg>
+        </div>
       </div>
 
-      {/* Subtle lavender wave decoration at bottom-right corner */}
-      <div
-        className="absolute -bottom-1 right-0 w-64 sm:w-80 h-24 sm:h-28 pointer-events-none select-none -z-0 opacity-40"
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 320 112" fill="none" className="w-full h-full" preserveAspectRatio="none">
-          <path
-            d="M320 112 V50 C270 50 230 75 170 70 C110 65 60 30 0 38 V112 H320 Z"
-            fill="url(#bottomWaveRight)"
-          />
-          <defs>
-            <linearGradient id="bottomWaveRight" x1="320" y1="0" x2="0" y2="112" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#DDD0F8" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#FAF5FF" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="relative z-10">
         {/* 2. Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           {/* Small Badge: TRUST & SAFETY */}
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-3 shadow-2xs">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-2.5 shadow-2xs">
             <ShieldCheck className="w-3.5 h-3.5 text-[#7C3AED]" />
             <span>TRUST & SAFETY</span>
           </div>
 
           {/* Main Heading with Highlighted "Priority." and Subtle Underline */}
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
             Your Safety. Your Privacy. Our{' '}
-            <span className="relative inline-block py-0.5">
+            <span className="relative inline-block pb-1">
               <span className="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] bg-clip-text text-transparent">
                 Priority.
               </span>
-              {/* Subtle underline below the highlighted word */}
+              {/* Subtle curved lavender underline below Priority */}
               <svg
-                className="absolute -bottom-2.5 left-0 w-full h-3 text-[#A78BFA] opacity-80"
+                className="absolute -bottom-0.5 left-0 w-full h-2.5 text-[#C4B5FD] pointer-events-none overflow-visible"
                 viewBox="0 0 100 12"
                 fill="none"
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
                 <path
-                  d="M2 9 C 25 3, 75 3, 98 8"
+                  d="M3 8.5 C25 3.5 75 11 97 4.5"
                   stroke="currentColor"
                   strokeWidth="3.5"
                   strokeLinecap="round"
@@ -161,7 +152,7 @@ export default function EthicsPrivacySection() {
           </h2>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-base text-[#64748B] mt-4 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#64748B] mt-2.5 leading-relaxed max-w-2xl mx-auto">
             We believe your emotional well-being deserves a safe, private and supportive space.
           </p>
         </div>
@@ -173,7 +164,7 @@ export default function EthicsPrivacySection() {
             return (
               <div
                 key={card.id}
-                className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-xs ${card.hoverShadow} hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full min-h-[230px] sm:min-h-[250px] overflow-hidden select-none`}
+                className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-2xs ${card.hoverShadow} hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] sm:min-h-[240px] overflow-hidden select-none`}
               >
                 {/* Content Block */}
                 <div className="relative z-10">
@@ -185,23 +176,23 @@ export default function EthicsPrivacySection() {
                   </div>
 
                   {/* Bold, readable card heading */}
-                  <h3 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight mb-2.5">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight mb-2">
                     {card.title}
                   </h3>
 
                   {/* Left-aligned description with comfortable line spacing */}
-                  <p className="text-xs sm:text-[13.5px] text-[#64748B] leading-relaxed text-left">
+                  <p className="text-xs sm:text-[13px] text-[#64748B] leading-relaxed text-left">
                     {card.description}
                   </p>
                 </div>
 
-                {/* Small curved gradient decoration at the bottom of each card */}
+                {/* Small curved gradient decoration at the bottom of each card - Soft, light pastel */}
                 <div className="absolute bottom-0 right-0 w-32 h-14 pointer-events-none overflow-hidden rounded-br-[26px]">
-                  <svg viewBox="0 0 128 56" fill="none" className="w-full h-full opacity-70" preserveAspectRatio="none">
+                  <svg viewBox="0 0 128 56" fill="none" className="w-full h-full opacity-40" preserveAspectRatio="none">
                     <defs>
                       <linearGradient id={card.waveGradId} x1="0" y1="0" x2="128" y2="56" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor={card.waveStops.from} stopOpacity="0.85" />
-                        <stop offset="100%" stopColor={card.waveStops.to} stopOpacity="0.1" />
+                        <stop offset="0%" stopColor={card.waveStops.from} stopOpacity="0.5" />
+                        <stop offset="100%" stopColor={card.waveStops.to} stopOpacity="0.05" />
                       </linearGradient>
                     </defs>
                     <path
@@ -216,8 +207,8 @@ export default function EthicsPrivacySection() {
         </div>
 
         {/* 5. Crisis Support Banner */}
-        <div className="mt-10 sm:mt-14 bg-gradient-to-r from-[#FAF8FE] via-[#F4EDFC] to-[#FAF8FE] rounded-[24px] sm:rounded-full p-4 sm:px-8 sm:py-5 border border-[#E9DEFF] shadow-xs flex flex-col sm:flex-row items-center gap-4 sm:gap-5 max-w-5xl mx-auto">
-          <div className="w-11 h-11 rounded-full bg-[#EDE0FC] text-[#7C3AED] flex items-center justify-center flex-shrink-0 shadow-2xs">
+        <div className="mt-8 sm:mt-10 bg-gradient-to-r from-[#FAF8FE] via-[#F4EDFC] to-[#FAF8FE] rounded-[24px] sm:rounded-full p-4 sm:px-8 sm:py-4.5 border border-[#E9DEFF] shadow-xs flex flex-col sm:flex-row items-center gap-4 sm:gap-5 max-w-4xl mx-auto">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EDE0FC] text-[#7C3AED] flex items-center justify-center flex-shrink-0 shadow-2xs">
             <HeartPulse className="w-5 h-5 text-[#7C3AED]" />
           </div>
           <div className="text-center sm:text-left flex-1 min-w-0">
