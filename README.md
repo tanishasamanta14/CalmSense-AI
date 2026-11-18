@@ -9,7 +9,6 @@ CalmSense AI is an AI-powered system designed to detect elevated anxiety-related
 🚧 Development in progress
 
 ## Technology Stack
-hfvhbbvhjnffghhb
 
 ### Frontend
 - React
