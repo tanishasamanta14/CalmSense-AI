@@ -1,29 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Heart, ArrowUpRight } from 'lucide-react';
+import { Heart, ArrowUpRight } from 'lucide-react';
 import Logo from '../common/Logo';
 
 export default function Footer() {
   return (
     <footer className="bg-white border-t border-[#ECECF5] text-[#64718B] text-xs">
-      {/* Top Banner Notice: Ethical and Crisis Notice */}
-      <div className="bg-[#FAF9FF] border-b border-[#ECECF5] py-3.5 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-[11px] text-[#64718B]">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#7C5CFA] shrink-0" />
-            <span>
-              <strong className="text-[#11182E] font-semibold">Important Notice:</strong>{' '}CalmSense AI is an exploratory behavioral reflection platform. It does not provide medical diagnoses or replace clinical therapy.
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5 font-medium text-[#11182E]">
-            <span>Immediate crisis support:</span>
-            <span className="inline-flex items-center font-bold text-[#7C5CFA] bg-[#F0EBFF] px-2 py-0.5 rounded-full">
-              Call or text 988 (USA)
-            </span>
-          </div>
-        </div>
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
           {/* Brand Column */}

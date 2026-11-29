@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, Lock } from 'lucide-react';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import DisclaimerBanner from '../components/common/DisclaimerBanner';
 import Logo from '../components/common/Logo';
 import { useAuth } from '../hooks/useAuth';
@@ -27,11 +27,6 @@ export default function AuthLayout() {
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Home</span>
           </Link>
-
-          <span className="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200/70 flex items-center gap-1">
-            <Lock className="w-3 h-3 text-teal-600" />
-            <span>Supabase Cloud Auth</span>
-          </span>
         </div>
 
         {/* Center Card Container */}

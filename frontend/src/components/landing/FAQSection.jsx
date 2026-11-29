@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, ShieldCheck } from 'lucide-react';
+import { ChevronDown, HelpCircle } from 'lucide-react';
 import { faqItems } from '../../data/landingData';
 
 export default function FAQSection() {
@@ -80,15 +80,7 @@ export default function FAQSection() {
           );
         })}
       </div>
-
-      {/* Ethical Reassurance Footer */}
-      <div className="mt-8 p-4 rounded-2xl bg-[#EDE7FB]/70 border border-[#DDD3F7] text-center text-xs text-[#475569] flex items-center justify-center gap-2">
-        <ShieldCheck className="w-4 h-4 text-[#7C5CFA] shrink-0" />
-        <span>
-          Still have questions? Feel free to try our self-guided check-ins with complete data privacy.
-        </span>
-      </div>
-      </div>
-    </section>
-  );
+    </div>
+  </section>
+);
 }
