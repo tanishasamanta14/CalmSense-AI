@@ -1,6 +1,8 @@
 import { supabase } from '../lib/supabaseClient';
 import { assessmentModalities, textAssessmentQuestions, voicePrompts } from '../data/mockAssessments';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+
 /**
  * Normalizes a public.assessments database record into the unified object expected by the UI.
  */
@@ -43,7 +45,8 @@ export function formatAssessment(row) {
 
 /**
  * Service for managing assessment modalities, questions, submissions, and results.
- * Integrates directly with Supabase public.assessments table with Row Level Security (RLS).
+ * Integrates directly with Supabase public.assessments table with Row Level Security (RLS)
+ * and the CalmSense AI backend powered by NVIDIA Nemotron 3.5 Bolt E4B.
  */
 export const assessmentService = {
   // Static assessment configurations (questions, prompts, choices)
@@ -60,15 +63,56 @@ export const assessmentService = {
   },
 
   /**
+   * Submits a journal self-reflection to the CalmSense AI backend for
+   * NVIDIA Nemotron 3.5 Bolt E4B analysis and Supabase persistence.
+   */
+  async analyzeJournalAssessment(payload) {
+    const { data: { session }, error: sessionErr } = await supabase.auth.getSession();
+    const token = session?.access_token;
+    const user = session?.user;
+
+    if (sessionErr || !user || !token) {
+      throw new Error('Please sign in to save and analyze your reflection session.');
+    }
+
+    const res = await fetch(`${API_BASE_URL}/api/assessment/journal-analysis`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        q1: payload.q1,
+        q2: payload.q2,
+        reflection_notes: payload.reflectionNotes || payload.reflection_notes || null,
+      }),
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.detail || 'Failed to complete journal reflection analysis.');
+    }
+
+    const data = await res.json();
+    return formatAssessment(data);
+  },
+
+  /**
    * Submits a completed self-reflection check-in to Supabase public.assessments.
+   * If text assessment with structured questions, delegates to backend Nemotron analysis.
    */
   async submitAssessment(payload) {
+    // If structured text assessment choices are provided, route to backend Nemotron analysis
+    if (payload.q1 && payload.q2) {
+      return this.analyzeJournalAssessment(payload);
+    }
+
     const { data: { user }, error: userError } = await supabase.auth.getUser();
     if (userError || !user) {
       throw new Error('Please sign in to save your reflection session.');
     }
 
-    // 1. Map modality to valid database constraint ('text', 'voice', 'multimodal')
+    // Map modality to valid database constraint ('text', 'voice', 'multimodal')
     let rawModality = 'text';
     const modLower = (payload.modality || '').toLowerCase();
     if (modLower.includes('voice') || modLower.includes('acoustic')) {
@@ -77,7 +121,7 @@ export const assessmentService = {
       rawModality = 'multimodal';
     }
 
-    // 2. Map score and determine constraint-compliant status_level
+    // Map score and determine constraint-compliant status_level
     const score = Math.max(0, Math.min(100, Math.round(payload.calculatedScore ?? 75)));
     let statusLevel = 'Moderate Calm';
     if (score >= 80) {
@@ -90,7 +134,6 @@ export const assessmentService = {
       statusLevel = 'Elevated Tension';
     }
 
-    // 3. Construct exploratory signals & interventions
     const defaultSignals = [
       {
         name: 'Autonomic Ease',
@@ -146,7 +189,6 @@ export const assessmentService = {
       throw error;
     }
 
-    // Update streak in profiles if applicable
     try {
       await supabase.rpc('increment_user_streak', { user_id_param: user.id });
     } catch {

@@ -36,16 +36,10 @@ export default function TextAssessmentPage() {
     setIsSubmitting(true);
 
     try {
-      // Calculate a sample demo score based on answers
-      const q1Score = answers.q1 === 'relaxed' ? 90 : answers.q1 === 'mild_shoulders' ? 70 : 45;
-      const q2Score = answers.q2 === 'grounded' ? 90 : answers.q2 === 'brief_worry' ? 70 : 50;
-      const calculatedScore = Math.round((q1Score + q2Score) / 2);
-
-      const result = await assessmentService.submitAssessment({
-        modality: 'text',
-        calculatedScore,
+      const result = await assessmentService.analyzeJournalAssessment({
+        q1: answers.q1,
+        q2: answers.q2,
         reflectionNotes: answers.q3?.trim() || null,
-        summary: `Your self-reflection reflects an exploratory calmness index of ${calculatedScore}/100. Observations indicate conscious engagement with inward pacing.`
       });
 
       navigate(`/results/${result.id}`);

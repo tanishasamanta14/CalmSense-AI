@@ -132,6 +132,21 @@ export default function ResultsPage() {
         </Card>
       </div>
 
+      {/* User Journal Reflection (if provided) */}
+      {result.reflectionNotes && (
+        <Card className="p-6 space-y-2 border-slate-100 bg-white">
+          <div className="flex items-center justify-between mb-1">
+            <h3 className="text-sm font-semibold text-slate-800">
+              Your Written Journal Entry
+            </h3>
+            <Badge variant="brand" size="sm">Private</Badge>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic bg-slate-50/60 p-4 rounded-xl border border-slate-100">
+            "{result.reflectionNotes}"
+          </p>
+        </Card>
+      )}
+
       {/* Signal Stream Breakdown */}
       <Card className="space-y-4 p-6">
         <div className="flex items-center justify-between">
@@ -154,9 +169,11 @@ export default function ResultsPage() {
             >
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-semibold text-slate-800">{sig.name}</h4>
-                <Badge variant={sig.status === 'Healthy' ? 'healthy' : 'warning'} size="sm">
-                  {sig.score}%
-                </Badge>
+                {sig.score !== undefined && (
+                  <Badge variant={sig.status === 'Healthy' ? 'healthy' : 'warning'} size="sm">
+                    {sig.score}%
+                  </Badge>
+                )}
               </div>
               <p className="text-[11px] text-slate-500 leading-snug">
                 {sig.interpretation}
@@ -178,39 +195,50 @@ export default function ResultsPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-          <Link to="/exercises/breathing" className="group">
-            <div className="p-4 rounded-2xl bg-white border border-slate-100 hover:border-teal-200 hover:shadow-xs transition-all flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-100">
-                  <Wind className="w-4 h-4" />
+          {result.recommendedInterventions && result.recommendedInterventions.length > 0 ? (
+            result.recommendedInterventions.map((item, idx) => (
+              <Link key={idx} to={item.path || '/exercises'} className="group">
+                <div className="p-4 rounded-2xl bg-white border border-slate-100 hover:border-teal-200 hover:shadow-xs transition-all flex items-center justify-between h-full">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-100 shrink-0">
+                      <Wind className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-semibold text-slate-800 group-hover:text-teal-700 transition-colors">
+                        {item.title}
+                      </h4>
+                      <p className="text-[11px] text-slate-400">
+                        {item.duration || '3–5 mins'} • {item.category || 'Mindfulness'}
+                      </p>
+                      {item.rationale && (
+                        <p className="text-[10.5px] text-slate-500 mt-1 line-clamp-2">
+                          {item.rationale}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-slate-600 transition-colors shrink-0 ml-2" />
                 </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-slate-800 group-hover:text-teal-700 transition-colors">
-                    Box Breathing Protocol
-                  </h4>
-                  <p className="text-[11px] text-slate-400">4–5 min vagal reset</p>
+              </Link>
+            ))
+          ) : (
+            <Link to="/exercises/breathing" className="group">
+              <div className="p-4 rounded-2xl bg-white border border-slate-100 hover:border-teal-200 hover:shadow-xs transition-all flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-100">
+                    <Wind className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-semibold text-slate-800 group-hover:text-teal-700 transition-colors">
+                      Box Breathing Protocol
+                    </h4>
+                    <p className="text-[11px] text-slate-400">4–5 min vagal reset</p>
+                  </div>
                 </div>
+                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-slate-600 transition-colors" />
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-slate-600 transition-colors" />
-            </div>
-          </Link>
-
-          <Link to="/support" className="group">
-            <div className="p-4 rounded-2xl bg-white border border-slate-100 hover:border-teal-200 hover:shadow-xs transition-all flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-teal-50 text-teal-700 border border-teal-100">
-                  <MessageSquareHeart className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-slate-800 group-hover:text-teal-700 transition-colors">
-                    AI Reflection Chat
-                  </h4>
-                  <p className="text-[11px] text-slate-400">Talk through recent thoughts</p>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-slate-600 transition-colors" />
-            </div>
-          </Link>
+            </Link>
+          )}
         </div>
       </Card>
     </div>
