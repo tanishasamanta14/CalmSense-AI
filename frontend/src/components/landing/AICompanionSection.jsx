@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   MessageSquareHeart,
   Sparkles,
@@ -16,6 +17,7 @@ import Button from '../common/Button';
 import { aiCompanionMessages } from '../../data/landingData';
 
 export default function AICompanionSection() {
+  const shouldReduceMotion = useReducedMotion();
   const highlights = [
     {
       title: 'Supportive Conversations',
@@ -53,7 +55,13 @@ export default function AICompanionSection() {
     <section id="companion" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Left Column: Heading, Highlights & CTA */}
-        <div className="lg:col-span-6 space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6 space-y-6"
+        >
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-[11px] font-bold uppercase tracking-wider">
             <Bot className="w-3.5 h-3.5 text-[#7C5CFA]" />
             <span>EMPATHETIC COMPANION</span>
@@ -72,7 +80,14 @@ export default function AICompanionSection() {
             {highlights.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div key={idx} className="flex items-start gap-3">
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, x: -14 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: 0.1 + idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex items-start gap-3"
+                >
                   <div className={`w-8 h-8 rounded-xl ${item.iconBg} flex items-center justify-center shrink-0 mt-0.5`}>
                     <Icon className="w-4 h-4" />
                   </div>
@@ -80,7 +95,7 @@ export default function AICompanionSection() {
                     <h4 className="text-xs sm:text-sm font-bold text-[#0F172A]">{item.title}</h4>
                     <p className="text-xs text-[#64748B] mt-0.5 leading-relaxed">{item.description}</p>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -88,21 +103,29 @@ export default function AICompanionSection() {
           {/* Primary CTA Button to existing /support route */}
           <div className="pt-3">
             <Link to="/support">
-              <Button
-                variant="primary"
-                size="md"
-                pill
-                className="text-sm font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
-              >
-                <span>Try the AI Support</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Button>
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
+                <Button
+                  variant="primary"
+                  size="md"
+                  pill
+                  className="text-sm font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
+                >
+                  <span>Try the AI Support</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </motion.div>
             </Link>
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Column: Conversational Preview with Live Chat Mock */}
-        <div className="lg:col-span-6">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6"
+        >
           <div className="bg-white rounded-[32px] border border-[#ECE7FC] shadow-xl shadow-purple-950/5 overflow-hidden flex flex-col">
             {/* Chat Window Header */}
             <div className="px-6 py-4 bg-gradient-to-r from-[#F6F1FE] via-[#FAF8FE] to-[#EBF8F4] border-b border-[#ECE7FC] flex items-center justify-between">
@@ -111,7 +134,11 @@ export default function AICompanionSection() {
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#7C5CFA] to-[#0D9488] flex items-center justify-center text-white shadow-xs">
                     <Bot className="w-5 h-5" />
                   </div>
-                  <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full" />
+                  <motion.span
+                    animate={shouldReduceMotion ? undefined : { scale: [1, 1.25, 1], opacity: [1, 0.7, 1] }}
+                    transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+                    className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"
+                  />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-[#0F172A] flex items-center gap-1.5">
@@ -131,11 +158,15 @@ export default function AICompanionSection() {
 
             {/* Conversation Messages */}
             <div className="p-6 space-y-4 bg-[#FAF9FE]/60 min-h-[300px] flex flex-col justify-center">
-              {aiCompanionMessages.map((msg) => {
+              {aiCompanionMessages.map((msg, idx) => {
                 const isUser = msg.sender === 'user';
                 return (
-                  <div
+                  <motion.div
                     key={msg.id}
+                    initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: 0.15 + idx * 0.16, ease: [0.22, 1, 0.36, 1] }}
                     className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                   >
                     <div
@@ -148,7 +179,7 @@ export default function AICompanionSection() {
                       {msg.text}
                     </div>
                     <span className="text-[10px] text-slate-400 mt-1 px-1">{msg.time}</span>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
@@ -163,13 +194,15 @@ export default function AICompanionSection() {
                   className="flex-1 bg-[#FAF8FE] border border-[#ECE7FC] rounded-full px-4 py-2.5 text-xs text-slate-500 focus:outline-none cursor-not-allowed"
                 />
                 <Link to="/support">
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.06 }}
+                    whileTap={{ scale: 0.94 }}
                     className="w-10 h-10 rounded-full bg-[#7C5CFA] hover:bg-[#6842ED] text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer"
                     title="Open Full AI Support Chat"
                   >
                     <Send className="w-4 h-4 ml-0.5" />
-                  </button>
+                  </motion.button>
                 </Link>
               </div>
 
@@ -184,7 +217,7 @@ export default function AICompanionSection() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

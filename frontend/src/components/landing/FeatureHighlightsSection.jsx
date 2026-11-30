@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ShieldCheck, HeartPulse, Heart, UsersRound, Brain, Leaf, X } from 'lucide-react';
 
 /**
@@ -17,6 +18,7 @@ import { ShieldCheck, HeartPulse, Heart, UsersRound, Brain, Leaf, X } from 'luci
  */
 export default function FeatureHighlightsSection() {
   const [selectedFeature, setSelectedFeature] = useState(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const highlights = [
     {
@@ -130,12 +132,22 @@ export default function FeatureHighlightsSection() {
       {/* Decorative Botanical & Wave Elements in Background */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden rounded-3xl">
         {/* Soft flowing ambient glow waves */}
-        <div className="absolute -top-10 left-1/4 w-96 h-32 bg-gradient-to-r from-purple-200/30 via-pink-100/20 to-teal-100/30 rounded-full blur-3xl" />
-        <div className="absolute -bottom-6 right-1/4 w-80 h-28 bg-gradient-to-l from-teal-200/25 via-sky-100/20 to-purple-100/25 rounded-full blur-3xl" />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { x: [0, 14, 0], opacity: [0.75, 1, 0.75] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-10 left-1/4 w-96 h-32 bg-gradient-to-r from-purple-200/30 via-pink-100/20 to-teal-100/30 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { x: [0, -14, 0], opacity: [0.75, 1, 0.75] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="absolute -bottom-6 right-1/4 w-80 h-28 bg-gradient-to-l from-teal-200/25 via-sky-100/20 to-purple-100/25 rounded-full blur-3xl"
+        />
 
         {/* Botanical Leaf Silhouette — Left Corner */}
-        <svg
-          className="absolute -left-6 top-1/2 -translate-y-1/2 w-24 h-24 text-purple-300/35 transform -rotate-12"
+        <motion.svg
+          animate={shouldReduceMotion ? undefined : { rotate: [-12, -8, -12], y: [0, -4, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -left-6 top-1/2 -translate-y-1/2 w-24 h-24 text-purple-300/35"
           viewBox="0 0 100 100"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -162,11 +174,13 @@ export default function FeatureHighlightsSection() {
             stroke="currentColor"
             strokeWidth="1.2"
           />
-        </svg>
+        </motion.svg>
 
         {/* Botanical Leaf Silhouette — Right Corner */}
-        <svg
-          className="absolute -right-6 top-1/2 -translate-y-1/2 w-24 h-24 text-teal-300/35 transform rotate-45"
+        <motion.svg
+          animate={shouldReduceMotion ? undefined : { rotate: [45, 49, 45], y: [0, 4, 0] }}
+          transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+          className="absolute -right-6 top-1/2 -translate-y-1/2 w-24 h-24 text-teal-300/35"
           viewBox="0 0 100 100"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -193,16 +207,22 @@ export default function FeatureHighlightsSection() {
             stroke="currentColor"
             strokeWidth="1.2"
           />
-        </svg>
+        </motion.svg>
       </div>
 
       {/* 4 Feature Pills Grid: 1 Row Desktop, 2x2 Tablet, Stacked Mobile */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-4.5">
-        {highlights.map((item) => {
+        {highlights.map((item, idx) => {
           const Icon = item.icon;
           return (
-            <div
+            <motion.div
               key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              whileTap={{ scale: 0.98 }}
               role="button"
               tabIndex={0}
               aria-haspopup="dialog"
@@ -215,7 +235,7 @@ export default function FeatureHighlightsSection() {
                   setSelectedFeature(item);
                 }
               }}
-              className={`group relative flex items-center gap-3 sm:gap-3.5 xl:gap-4 px-4 py-3 sm:px-4.5 sm:py-3.5 rounded-full border ${item.borderColor} ${item.pillBg} ${item.shadowColor} backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 cursor-pointer select-none min-h-[58px] sm:min-h-[64px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2`}
+              className={`group relative flex items-center gap-3 sm:gap-3.5 xl:gap-4 px-4 py-3 sm:px-4.5 sm:py-3.5 rounded-full border ${item.borderColor} ${item.pillBg} ${item.shadowColor} backdrop-blur-md transition-colors duration-300 cursor-pointer select-none min-h-[58px] sm:min-h-[64px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2`}
             >
               {/* Soft interior hover glow */}
               <div
@@ -235,7 +255,7 @@ export default function FeatureHighlightsSection() {
                   {item.title}
                 </span>
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>
@@ -243,25 +263,34 @@ export default function FeatureHighlightsSection() {
       {/* =========================================================================
           DYNAMIC FEATURE EXPLANATION MODAL / POPUP
           ========================================================================= */}
-      {selectedFeature && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="feature-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-        >
-          {/* Soft Blurred Backdrop */}
+      <AnimatePresence>
+        {selectedFeature && (
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
-            onClick={handleCloseModal}
-            aria-hidden="true"
-          />
-
-          {/* Centered Modal Card */}
-          <div
-            className="relative z-10 w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(124,92,250,0.22)] border border-[#E9DEFF] overflow-hidden transform transition-all duration-300 animate-in fade-in zoom-in-95"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="feature-modal-title"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           >
+            {/* Soft Blurred Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+              onClick={handleCloseModal}
+              aria-hidden="true"
+            />
+
+            {/* Centered Modal Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(124,92,250,0.22)] border border-[#E9DEFF] overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
             {/* Subtle pastel ambient glow in modal top corner */}
             <div
               className={`absolute top-0 right-0 w-44 h-44 rounded-bl-full bg-gradient-to-bl ${selectedFeature.modalGlow} pointer-events-none -z-10`}
@@ -329,9 +358,10 @@ export default function FeatureHighlightsSection() {
                 Got it
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

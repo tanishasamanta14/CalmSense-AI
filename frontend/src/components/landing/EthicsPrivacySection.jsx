@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ShieldCheck,
   Lock,
@@ -184,6 +185,7 @@ const ethicsCards = [
 ];
 
 export default function EthicsPrivacySection() {
+  const shouldReduceMotion = useReducedMotion();
   const [selectedCard, setSelectedCard] = useState(null);
 
   const handleCardClick = (card) => {
@@ -207,10 +209,14 @@ export default function EthicsPrivacySection() {
       >
         {/* Background Decorative Ambient Glows and Waves matching existing UI design */}
         <div className="absolute inset-0 overflow-hidden rounded-[36px] pointer-events-none -z-0" aria-hidden="true">
-          <div
+          <motion.div
+            animate={shouldReduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.85, 1, 0.85] }}
+            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
             className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/25 to-transparent pointer-events-none"
           />
-          <div
+          <motion.div
+            animate={shouldReduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.85, 1, 0.85] }}
+            transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
             className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6FAF5]/35 to-transparent pointer-events-none"
           />
           {/* Subtle flowing lavender wave decoration along bottom */}
@@ -236,7 +242,13 @@ export default function EthicsPrivacySection() {
 
         <div className="relative z-10">
           {/* 2. Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center max-w-3xl mx-auto mb-8 sm:mb-10"
+          >
             {/* Small Badge: TRUST & SAFETY */}
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-2.5 shadow-2xs">
               <ShieldCheck className="w-3.5 h-3.5 text-[#7C3AED]" />
@@ -258,7 +270,11 @@ export default function EthicsPrivacySection() {
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
-                  <path
+                  <motion.path
+                    initial={{ pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     d="M3 8.5 C25 3.5 75 11 97 4.5"
                     stroke="currentColor"
                     strokeWidth="3.5"
@@ -272,15 +288,21 @@ export default function EthicsPrivacySection() {
             <p className="text-sm sm:text-base text-[#64748B] mt-2.5 leading-relaxed max-w-2xl mx-auto">
               We believe your emotional well-being deserves a safe, private and supportive space.
             </p>
-          </div>
+          </motion.div>
 
           {/* 3. Four Cards – Fully Clickable Horizontal Layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
-            {ethicsCards.map((card) => {
+            {ethicsCards.map((card, idx) => {
               const Icon = card.icon;
               return (
-                <div
+                <motion.div
                   key={card.id}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                  whileTap={{ scale: 0.985 }}
                   role="button"
                   tabIndex={0}
                   onClick={() => handleCardClick(card)}
@@ -290,7 +312,7 @@ export default function EthicsPrivacySection() {
                       handleCardClick(card);
                     }
                   }}
-                  className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-[0_4px_20px_rgba(15,23,42,0.04)] ${card.hoverShadow} hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] sm:min-h-[240px] overflow-hidden select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40`}
+                  className={`group relative ${card.cardBg} rounded-[26px] p-6 sm:p-7 border ${card.border} ${card.hoverBorder} shadow-[0_4px_20px_rgba(15,23,42,0.04)] ${card.hoverShadow} transition-colors duration-300 flex flex-col justify-between h-full min-h-[220px] sm:min-h-[240px] overflow-hidden select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40`}
                   aria-label={`View detailed safeguards for ${card.title}`}
                 >
                   {/* Content Block */}
@@ -328,7 +350,7 @@ export default function EthicsPrivacySection() {
                       />
                     </svg>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -337,10 +359,20 @@ export default function EthicsPrivacySection() {
           <div className="w-full max-w-4xl mx-auto my-7 sm:my-8 border-t border-[#EFE9F8]" aria-hidden="true" />
 
           {/* 5. Crisis Support Banner */}
-          <div className="bg-gradient-to-r from-[#FAF8FE] via-[#F4EDFC] to-[#FAF8FE] rounded-[24px] sm:rounded-full p-4 sm:px-8 sm:py-4.5 border border-[#E9DEFF] shadow-xs flex flex-col sm:flex-row items-center gap-4 sm:gap-5 max-w-4xl mx-auto">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EDE0FC] text-[#7C3AED] flex items-center justify-center flex-shrink-0 shadow-2xs">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="bg-gradient-to-r from-[#FAF8FE] via-[#F4EDFC] to-[#FAF8FE] rounded-[24px] sm:rounded-full p-4 sm:px-8 sm:py-4.5 border border-[#E9DEFF] shadow-xs flex flex-col sm:flex-row items-center gap-4 sm:gap-5 max-w-4xl mx-auto"
+          >
+            <motion.div
+              animate={shouldReduceMotion ? undefined : { scale: [1, 1.07, 1] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EDE0FC] text-[#7C3AED] flex items-center justify-center flex-shrink-0 shadow-2xs"
+            >
               <HeartPulse className="w-5 h-5 text-[#7C3AED]" />
-            </div>
+            </motion.div>
             <div className="text-center sm:text-left flex-1 min-w-0">
               <h4 className="text-sm sm:text-base font-bold text-[#0F172A] leading-snug">
                 In a Moment of Crisis?
@@ -349,7 +381,7 @@ export default function EthicsPrivacySection() {
                 If you are in immediate danger or need urgent support, please reach out to a trusted mental health professional or your local emergency helpline.
               </p>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 

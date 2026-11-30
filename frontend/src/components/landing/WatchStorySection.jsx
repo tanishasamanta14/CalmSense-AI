@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Play,
   Clock,
@@ -33,6 +34,7 @@ import PhilosophyDetailModal from './PhilosophyDetailModal';
  * - No timers, no pause controls, no carousels, and no functional exercise loops.
  */
 export default function WatchStorySection() {
+  const shouldReduceMotion = useReducedMotion();
   // Video Modal State
   const [videoModalOpen, setVideoModalOpen] = useState(false);
 
@@ -110,14 +112,24 @@ export default function WatchStorySection() {
       {/* Background Decorative Ambient Shapes & Botanical Leaves */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         {/* Soft flowing lavender gradient curve — Top Right */}
-        <div className="absolute top-0 right-0 w-[420px] h-[340px] bg-gradient-to-bl from-purple-200/35 via-purple-100/20 to-transparent rounded-bl-[160px] blur-2xl pointer-events-none" />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-0 right-0 w-[420px] h-[340px] bg-gradient-to-bl from-purple-200/35 via-purple-100/20 to-transparent rounded-bl-[160px] blur-2xl pointer-events-none"
+        />
 
         {/* Soft flowing lavender gradient curve — Bottom Right */}
-        <div className="absolute bottom-0 right-0 w-[360px] h-[240px] bg-gradient-to-tl from-purple-200/30 via-lavender-100/15 to-transparent rounded-tl-[130px] blur-2xl pointer-events-none" />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="absolute bottom-0 right-0 w-[360px] h-[240px] bg-gradient-to-tl from-purple-200/30 via-lavender-100/15 to-transparent rounded-tl-[130px] blur-2xl pointer-events-none"
+        />
 
         {/* Subtle Botanical Branch Outline in Bottom-Left Corner */}
-        <svg
-          className="absolute -bottom-2 -left-6 w-36 h-36 text-purple-300/40 pointer-events-none transform -rotate-12"
+        <motion.svg
+          animate={shouldReduceMotion ? undefined : { rotate: [-12, -8, -12], y: [0, -3, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-2 -left-6 w-36 h-36 text-purple-300/40 pointer-events-none"
           viewBox="0 0 120 120"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -153,7 +165,7 @@ export default function WatchStorySection() {
             stroke="currentColor"
             strokeWidth="1.2"
           />
-        </svg>
+        </motion.svg>
       </div>
 
       {/* Two-Column Layout */}
@@ -161,7 +173,13 @@ export default function WatchStorySection() {
         {/* =========================================================================
             LEFT COLUMN — Watch Our Story (Meditation Video Preview)
             ========================================================================= */}
-        <div className="lg:col-span-6 space-y-4">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6 space-y-4"
+        >
           {/* Small Purple Pill Label: "Our Approach" */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] text-[#8B5CF6] text-xs font-semibold shadow-2xs">
             <Sparkles className="w-3.5 h-3.5 text-[#8B5CF6]" />
@@ -182,9 +200,11 @@ export default function WatchStorySection() {
           </p>
 
           {/* Rounded Meditation Video Preview Card */}
-          <div
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            transition={{ duration: 0.25 }}
             onClick={handleOpenVideoModal}
-            className="relative rounded-[24px] sm:rounded-[28px] overflow-hidden bg-slate-900 border border-white/60 shadow-[0_15px_40px_rgba(124,92,250,0.18)] group aspect-[16/9.6] max-w-xl mt-4 cursor-pointer select-none transition-transform duration-300 hover:scale-[1.01]"
+            className="relative rounded-[24px] sm:rounded-[28px] overflow-hidden bg-slate-900 border border-white/60 shadow-[0_15px_40px_rgba(124,92,250,0.18)] group aspect-[16/9.6] max-w-xl mt-4 cursor-pointer select-none"
           >
             {/* Sunset Mountain Meditation Image */}
             <img
@@ -205,16 +225,20 @@ export default function WatchStorySection() {
             </div>
 
             {/* Circular Purple Play Button with Subtle Glow */}
-            <button
+            <motion.button
               type="button"
               onClick={handleOpenVideoModal}
-              className="absolute inset-0 m-auto w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center p-2.5 transition-transform duration-300 group-hover:scale-105 active:scale-95 cursor-pointer z-20"
+              animate={shouldReduceMotion ? undefined : { scale: [1, 1.06, 1] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.94 }}
+              className="absolute inset-0 m-auto w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center p-2.5 cursor-pointer z-20"
               aria-label="Play CalmSense AI Story Video"
             >
               <div className="w-full h-full rounded-full bg-gradient-to-tr from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] text-white flex items-center justify-center shadow-xl shadow-purple-900/40">
                 <Play className="w-6 h-6 sm:w-7 sm:h-7 ml-1 fill-white text-white drop-shadow-sm" />
               </div>
-            </button>
+            </motion.button>
 
             {/* Bottom Controls Overlay Bar inside Video Card */}
             <div className="absolute bottom-0 left-0 right-0 p-3.5 sm:p-4 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10">
@@ -244,15 +268,21 @@ export default function WatchStorySection() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* =========================================================================
             RIGHT COLUMN — Supportive Philosophy & 3 Informational Cards
             ========================================================================= */}
         <div className="lg:col-span-6 space-y-4">
           {/* Small Mint Pill Label: "Supportive Philosophy" */}
-          <div className="space-y-2">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-2"
+          >
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F9F3] text-[#0D9488] text-xs font-semibold shadow-2xs">
               <Leaf className="w-3.5 h-3.5 text-[#0D9488]" />
               <span>Supportive Philosophy</span>
@@ -270,17 +300,23 @@ export default function WatchStorySection() {
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
               We designed CalmSense AI around a foundational premise: self-awareness should feel kind, restorative, and non-demanding.
             </p>
-          </div>
+          </motion.div>
 
           {/* Three Individually Clickable Informational Philosophy Cards */}
           <div className="space-y-3 sm:space-y-3.5 pt-1">
-            {philosophyPillars.map((pillar) => {
+            {philosophyPillars.map((pillar, idx) => {
               const PillarIcon = pillar.icon;
               const isSelected = selectedPillar && selectedPillar.id === pillar.id;
 
               return (
-                <div
+                <motion.div
                   key={pillar.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -2, transition: { duration: 0.2 } }}
+                  whileTap={{ scale: 0.99 }}
                   role="button"
                   tabIndex={0}
                   aria-haspopup="dialog"
@@ -293,7 +329,7 @@ export default function WatchStorySection() {
                       handleSelectPillar(pillar);
                     }
                   }}
-                  className={`group rounded-2xl sm:rounded-[22px] p-4 sm:p-4.5 border transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-3.5 sm:gap-4 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
+                  className={`group rounded-2xl sm:rounded-[22px] p-4 sm:p-4.5 border transition-colors duration-300 flex items-center gap-3.5 sm:gap-4 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
                     isSelected
                       ? pillar.activeStyles
                       : `bg-white border-[#ECECF3] shadow-[0_2px_12px_rgba(15,23,42,0.03)] ${pillar.hoverStyles}`
@@ -328,7 +364,7 @@ export default function WatchStorySection() {
                   >
                     <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import {
   Sparkles,
   Shield,
@@ -173,6 +174,7 @@ const calmIndexMetrics = [
 
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
+  const shouldReduceMotion = useReducedMotion();
   const [selectedCalmMetric, setSelectedCalmMetric] = useState(null);
 
   // 5 Floating Badges around the Hero Visual (all clickable)
@@ -427,204 +429,279 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="bg-[#FAF8FE] text-[#0F172A] relative overflow-hidden font-sans">
-      {/* =========================================================================
-          HERO SECTION — Faithful Recreation of the Visual Reference
-          ========================================================================= */}
-      <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        {/* Soft Organic Ambient Pastel Glows for Gentle Background Contrast */}
-        <div className="absolute top-0 right-0 w-[58%] h-[95%] rounded-bl-[140px] bg-gradient-to-bl from-[#EFE8FF] via-[#F4F0FE] to-[#E3F8F2]/75 pointer-events-none -z-10" />
-        <div className="absolute top-16 left-6 w-96 h-96 bg-[#EDE5FF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
-        <div className="absolute top-48 right-1/3 w-80 h-80 bg-[#E1F8F2]/60 rounded-full blur-3xl pointer-events-none -z-10" />
+    <MotionConfig reducedMotion="user">
+      <div className="bg-[#FAF8FE] text-[#0F172A] relative overflow-hidden font-sans">
+        {/* =========================================================================
+            HERO SECTION — Faithful Recreation of the Visual Reference
+            ========================================================================= */}
+        <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          {/* Soft Organic Ambient Pastel Glows for Gentle Background Contrast */}
+          <div className="absolute top-0 right-0 w-[58%] h-[95%] rounded-bl-[140px] bg-gradient-to-bl from-[#EFE8FF] via-[#F4F0FE] to-[#E3F8F2]/75 pointer-events-none -z-10" />
+          <motion.div
+            animate={shouldReduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.8, 1, 0.8] }}
+            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-16 left-6 w-96 h-96 bg-[#EDE5FF]/50 rounded-full blur-3xl pointer-events-none -z-10"
+          />
+          <motion.div
+            animate={shouldReduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.8, 1, 0.8] }}
+            transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
+            className="absolute top-48 right-1/3 w-80 h-80 bg-[#E1F8F2]/60 rounded-full blur-3xl pointer-events-none -z-10"
+          />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* ----------------- LEFT HERO COLUMN ----------------- */}
-          <div className="lg:col-span-6 space-y-5 lg:pr-2 z-10">
-            {/* Eyebrow Pill Badge */}
-            <a
-              href="#how-it-works"
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-xs font-medium tracking-wide hover:bg-[#ECE4FE] transition-colors cursor-pointer"
-            >
-              <Logo size="xs" variant="emblem" to={null} className="w-4 h-4 shrink-0" />
-              <span>A calmer mind. A brighter you.</span>
-            </a>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* ----------------- LEFT HERO COLUMN ----------------- */}
+            <div className="lg:col-span-6 space-y-5 lg:pr-2 z-10">
+              {/* Eyebrow Pill Badge */}
+              <motion.a
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                href="#how-it-works"
+                className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C5CFA] text-xs font-medium tracking-wide hover:bg-[#ECE4FE] transition-colors cursor-pointer"
+              >
+                <Logo size="xs" variant="emblem" to={null} className="w-4 h-4 shrink-0" />
+                <span>A calmer mind. A brighter you.</span>
+              </motion.a>
 
-            {/* Three-Line Headline with Gradient Highlight on "Manage" */}
-            <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-black text-[#0F172A] tracking-tight leading-[1.08] sm:leading-[1.05]">
-              Understand
-              <br />
-              <span className="relative inline-block py-0.5">
-                <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent">
-                  Manage
+              {/* Three-Line Headline with Gradient Highlight on "Manage" */}
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="text-5xl sm:text-6xl lg:text-[76px] font-black text-[#0F172A] tracking-tight leading-[1.08] sm:leading-[1.05]"
+              >
+                Understand
+                <br />
+                <span className="relative inline-block py-0.5">
+                  <span className="bg-gradient-to-r from-[#7B5AFF] via-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent">
+                    Manage
+                  </span>
+                  {/* Hand-Drawn Soft Purple Brush Underline matching reference */}
+                  <svg
+                    className="absolute -bottom-1 sm:-bottom-1.5 left-0 w-full h-3 sm:h-3.5 text-[#C084FC] pointer-events-none select-none"
+                    viewBox="0 0 200 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <motion.path
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                      d="M3 8 C50 12 110 9 160 5 C175 4 190 5 197 6"
+                      stroke="currentColor"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                      opacity="0.85"
+                    />
+                  </svg>
                 </span>
-                {/* Hand-Drawn Soft Purple Brush Underline matching reference */}
-                <svg
-                  className="absolute -bottom-1 sm:-bottom-1.5 left-0 w-full h-3 sm:h-3.5 text-[#C084FC] pointer-events-none select-none"
-                  viewBox="0 0 200 12"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M3 8 C50 12 110 9 160 5 C175 4 190 5 197 6"
-                    stroke="currentColor"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                    opacity="0.85"
-                  />
-                </svg>
-              </span>
-              <br />
-              <span className="text-[#0F172A]">Feel Better</span>
-            </h1>
+                <br />
+                <span className="text-[#0F172A]">Feel Better</span>
+              </motion.h1>
 
-            {/* Supporting Copy */}
-            <p className="text-sm sm:text-base text-[#475569] max-w-lg leading-relaxed pt-1">
-              AI-powered early detection of anxiety-related behavioral signals with personalized support, practical tools and a kind, non-judgmental space for your mental well-being.
-            </p>
+              {/* Supporting Copy */}
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="text-sm sm:text-base text-[#475569] max-w-lg leading-relaxed pt-1"
+              >
+                AI-powered early detection of anxiety-related behavioral signals with personalized support, practical tools and a kind, non-judgmental space for your mental well-being.
+              </motion.p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <Link to={isAuthenticated ? '/dashboard' : '/signup'}>
-                <Button
-                  variant="primary"
-                  size="md"
-                  pill
-                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] hover:from-[#6149EE] hover:to-[#7E3FF0] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
-                >
-                  <span>{isAuthenticated ? 'Go to Dashboard' : 'Get Started'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
-              <a href="#how-it-works">
-                <Button
-                  variant="outline"
-                  size="md"
-                  pill
-                  className="text-sm sm:text-base font-semibold px-7 py-3 bg-white hover:bg-slate-50 text-[#0F172A] border-[#E2E8F0] shadow-xs cursor-pointer"
-                >
-                  Learn More
-                </Button>
-              </a>
+              {/* Action Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-wrap items-center gap-3.5 pt-2"
+              >
+                <Link to={isAuthenticated ? '/dashboard' : '/signup'}>
+                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                    <Button
+                      variant="primary"
+                      size="md"
+                      pill
+                      className="text-sm sm:text-base font-semibold px-7 py-3 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] hover:from-[#6149EE] hover:to-[#7E3FF0] text-white shadow-md shadow-[#7C5CFA]/25 flex items-center gap-2 group cursor-pointer"
+                    >
+                      <span>{isAuthenticated ? 'Go to Dashboard' : 'Get Started'}</span>
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </Button>
+                  </motion.div>
+                </Link>
+                <a href="#how-it-works">
+                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                    <Button
+                      variant="outline"
+                      size="md"
+                      pill
+                      className="text-sm sm:text-base font-semibold px-7 py-3 bg-white hover:bg-slate-50 text-[#0F172A] border-[#E2E8F0] shadow-xs cursor-pointer"
+                    >
+                      Learn More
+                    </Button>
+                  </motion.div>
+                </a>
+              </motion.div>
+
+
             </div>
 
+            {/* ----------------- RIGHT HERO COLUMN (PHOTO + FLOATING CARDS) ----------------- */}
+            <div className="lg:col-span-6 relative flex items-center justify-center pt-8 sm:pt-4 lg:pt-0">
+              {/* Visual Container */}
+              <div className="relative w-full max-w-[440px] sm:max-w-[480px] aspect-[4/3.8] sm:aspect-[4/3.6] flex items-center justify-center">
+                
+                {/* Main Lifestyle Photo (Relaxed woman in lavender sweater with natural greenery) */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-[84%] sm:w-[82%] h-[92%] rounded-[36px] overflow-hidden relative shadow-xl shadow-purple-900/8 border-4 border-white bg-slate-100"
+                >
+                  <img
+                    src={heroWomanImg}
+                    alt="Relaxed woman in cozy lavender sweater enjoying peaceful mindfulness with indoor plants"
+                    className="w-full h-full object-cover object-center filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
+                  />
 
+                  {/* Decorative Text Overlay: "Small Steps, Brighter Days" with outlined heart */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute top-3.5 sm:top-4 right-4 sm:right-6 z-20 select-none pointer-events-none text-center whitespace-nowrap"
+                  >
+                    {/* Subtle soft backdrop glow for optimal legibility over foliage */}
+                    <div className="absolute -inset-2.5 bg-white/70 rounded-2xl blur-sm -z-10 pointer-events-none" />
+                    <p className="font-serif-elegant text-lg sm:text-xl lg:text-[22px] font-semibold text-[#8B5CF6] leading-[1.18] tracking-normal drop-shadow-[0_0_8px_rgba(139,92,246,0.35)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
+                      Small Steps,
+                    </p>
+                    <p className="font-serif-elegant text-lg sm:text-xl lg:text-[22px] font-semibold text-[#8B5CF6] leading-[1.18] tracking-normal drop-shadow-[0_0_8px_rgba(139,92,246,0.35)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
+                      Brighter Days
+                    </p>
+                    <motion.div
+                      animate={shouldReduceMotion ? undefined : { scale: [1, 1.15, 1] }}
+                      transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+                      className="flex justify-center mt-1"
+                    >
+                      <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8B5CF6] stroke-[1.8] fill-none drop-shadow-[0_0_6px_rgba(139,92,246,0.35)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]" />
+                    </motion.div>
+                  </motion.div>
+
+                  {/* Gentle bottom-up gradient wash for warmth */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-purple-950/20 via-transparent to-transparent pointer-events-none" />
+                </motion.div>
+
+                {/* 5 Floating Rounded White Information Cards (All Clickable Links) */}
+                {floatingCards.map((card, idx) => {
+                  const IconComponent = card.icon;
+                  return (
+                    <motion.div
+                      key={card.id}
+                      initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: 0.25 + idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                      className={`absolute ${card.className} z-20`}
+                    >
+                      <motion.div
+                        animate={shouldReduceMotion ? undefined : { y: [0, idx % 2 === 0 ? -5 : 5, 0] }}
+                        transition={{
+                          duration: 4.8 + idx * 0.6,
+                          repeat: Infinity,
+                          ease: 'easeInOut',
+                          delay: idx * 0.3,
+                        }}
+                      >
+                        <Link
+                          to={card.to}
+                          className="bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#ECECF3] shadow-lg shadow-purple-950/5 flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/40 select-none min-w-[170px] sm:min-w-[190px] cursor-pointer group"
+                        >
+                          <div className={`w-8 h-8 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
+                            <IconComponent className="w-4 h-4" />
+                          </div>
+                          <div className="text-left flex-1 leading-tight pr-1">
+                            <div className="text-xs font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors tracking-tight">
+                              {card.title}
+                            </div>
+                            <div className="text-[10px] text-[#64748B] font-medium mt-0.5">
+                              {card.subtitle}
+                            </div>
+                          </div>
+                          {card.hasArrow && (
+                            <ChevronRight className={`w-3.5 h-3.5 ${card.arrowColor} group-hover:translate-x-0.5 transition-transform shrink-0`} />
+                          )}
+                        </Link>
+                      </motion.div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
-          {/* ----------------- RIGHT HERO COLUMN (PHOTO + FLOATING CARDS) ----------------- */}
-          <div className="lg:col-span-6 relative flex items-center justify-center pt-8 sm:pt-4 lg:pt-0">
-            {/* Visual Container */}
-            <div className="relative w-full max-w-[440px] sm:max-w-[480px] aspect-[4/3.8] sm:aspect-[4/3.6] flex items-center justify-center">
-              
-              {/* Main Lifestyle Photo (Relaxed woman in lavender sweater with natural greenery) */}
-              <div className="w-[84%] sm:w-[82%] h-[92%] rounded-[36px] overflow-hidden relative shadow-xl shadow-purple-900/8 border-4 border-white bg-slate-100">
-                <img
-                  src={heroWomanImg}
-                  alt="Relaxed woman in cozy lavender sweater enjoying peaceful mindfulness with indoor plants"
-                  className="w-full h-full object-cover object-center filter brightness-[1.02] contrast-[0.98] transition-transform duration-700 hover:scale-105"
-                />
+          {/* Feature Highlights Section (4 pastel pills with icons and botanical accents) */}
+          <FeatureHighlightsSection />
 
-                {/* Decorative Text Overlay: "Small Steps, Brighter Days" with outlined heart */}
-                <div className="absolute top-3.5 sm:top-4 right-4 sm:right-6 z-20 select-none pointer-events-none text-center whitespace-nowrap">
-                  {/* Subtle soft backdrop glow for optimal legibility over foliage */}
-                  <div className="absolute -inset-2.5 bg-white/70 rounded-2xl blur-sm -z-10 pointer-events-none" />
-                  <p className="font-serif-elegant text-lg sm:text-xl lg:text-[22px] font-semibold text-[#8B5CF6] leading-[1.18] tracking-normal drop-shadow-[0_0_8px_rgba(139,92,246,0.35)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
-                    Small Steps,
-                  </p>
-                  <p className="font-serif-elegant text-lg sm:text-xl lg:text-[22px] font-semibold text-[#8B5CF6] leading-[1.18] tracking-normal drop-shadow-[0_0_8px_rgba(139,92,246,0.35)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
-                    Brighter Days
-                  </p>
-                  <div className="flex justify-center mt-1">
-                    <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8B5CF6] stroke-[1.8] fill-none drop-shadow-[0_0_6px_rgba(139,92,246,0.35)] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]" />
-                  </div>
-                </div>
+          {/* =========================================================================
+              FEATURE ROW — 4 Equal Gradient Cards (Directly Below Hero, all clickable)
+              ========================================================================= */}
+          <div className="mt-12 sm:mt-16 relative">
+            {/* Subtle Decorative Ambient Glow Behind Cards */}
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-100/40 via-teal-100/30 to-amber-100/30 blur-2xl -z-10 rounded-3xl pointer-events-none" />
 
-                {/* Gentle bottom-up gradient wash for warmth */}
-                <div className="absolute inset-0 bg-gradient-to-t from-purple-950/20 via-transparent to-transparent pointer-events-none" />
-              </div>
-
-              {/* 5 Floating Rounded White Information Cards (All Clickable Links) */}
-              {floatingCards.map((card) => {
-                const IconComponent = card.icon;
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {featureRowCards.map((card, idx) => {
+                const Icon = card.icon;
                 return (
-                  <Link
-                    key={card.id}
-                    to={card.to}
-                    className={`absolute ${card.className} z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#ECECF3] shadow-lg shadow-purple-950/5 flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#7C5CFA]/40 select-none min-w-[170px] sm:min-w-[190px] cursor-pointer group`}
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                    className="h-full"
                   >
-                    <div className={`w-8 h-8 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
-                      <IconComponent className="w-4 h-4" />
-                    </div>
-                    <div className="text-left flex-1 leading-tight pr-1">
-                      <div className="text-xs font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors tracking-tight">
-                        {card.title}
+                    <Link to={card.to} className="group block cursor-pointer h-full">
+                      <div
+                        className={`h-full ${card.cardBg} rounded-[24px] p-5 sm:p-5.5 border ${card.borderColor} ${card.shadowColor} transition-colors duration-300 ease-out flex items-start gap-4 relative overflow-hidden min-h-[116px]`}
+                      >
+                        {/* Soft corner gradient accent glow inside card */}
+                        <div className={`absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl ${card.accentGlow} rounded-bl-full pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity duration-300`} />
+
+                        {/* Icon Container */}
+                        <div
+                          className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${card.iconBg} flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-300 relative z-10`}
+                        >
+                          <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2.4} />
+                        </div>
+
+                        {/* Content Block with Bold Eye-Visible Typography */}
+                        <div className="flex-1 min-w-0 pr-6 relative z-10">
+                          <h3 className="text-base sm:text-[17px] font-black text-[#0A0F29] group-hover:text-[#6D44ED] transition-colors leading-snug mb-1.5 tracking-tight">
+                            {card.title}
+                          </h3>
+                          <p className="text-xs sm:text-[13px] text-[#1E293B] font-bold leading-relaxed">
+                            {card.description}
+                          </p>
+                        </div>
+
+                        {/* Bottom-Right Small Circular Arrow Button */}
+                        <div className="absolute bottom-4 right-4 z-10">
+                          <span
+                            className={`w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full ${card.arrowBg} flex items-center justify-center shadow-2xs group-hover:scale-110 transition-all duration-300`}
+                          >
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300 stroke-[2.5]" />
+                          </span>
+                        </div>
                       </div>
-                      <div className="text-[10px] text-[#64748B] font-medium mt-0.5">
-                        {card.subtitle}
-                      </div>
-                    </div>
-                    {card.hasArrow && (
-                      <ChevronRight className={`w-3.5 h-3.5 ${card.arrowColor} group-hover:translate-x-0.5 transition-transform shrink-0`} />
-                    )}
-                  </Link>
+                    </Link>
+                  </motion.div>
                 );
               })}
             </div>
           </div>
-        </div>
-
-        {/* Feature Highlights Section (4 pastel pills with icons and botanical accents) */}
-        <FeatureHighlightsSection />
-
-        {/* =========================================================================
-            FEATURE ROW — 4 Equal Gradient Cards (Directly Below Hero, all clickable)
-            ========================================================================= */}
-        <div className="mt-12 sm:mt-16 relative">
-          {/* Subtle Decorative Ambient Glow Behind Cards */}
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-100/40 via-teal-100/30 to-amber-100/30 blur-2xl -z-10 rounded-3xl pointer-events-none" />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {featureRowCards.map((card, idx) => {
-              const Icon = card.icon;
-              return (
-                <Link key={idx} to={card.to} className="group block cursor-pointer">
-                  <div
-                    className={`h-full ${card.cardBg} rounded-[24px] p-5 sm:p-5.5 border ${card.borderColor} ${card.shadowColor} transition-all duration-300 ease-out flex items-start gap-4 hover:-translate-y-1 relative overflow-hidden min-h-[116px]`}
-                  >
-                    {/* Soft corner gradient accent glow inside card */}
-                    <div className={`absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl ${card.accentGlow} rounded-bl-full pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity duration-300`} />
-
-                    {/* Icon Container */}
-                    <div
-                      className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${card.iconBg} flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-300 relative z-10`}
-                    >
-                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2.4} />
-                    </div>
-
-                    {/* Content Block with Bold Eye-Visible Typography */}
-                    <div className="flex-1 min-w-0 pr-6 relative z-10">
-                      <h3 className="text-base sm:text-[17px] font-black text-[#0A0F29] group-hover:text-[#6D44ED] transition-colors leading-snug mb-1.5 tracking-tight">
-                        {card.title}
-                      </h3>
-                      <p className="text-xs sm:text-[13px] text-[#1E293B] font-bold leading-relaxed">
-                        {card.description}
-                      </p>
-                    </div>
-
-                    {/* Bottom-Right Small Circular Arrow Button */}
-                    <div className="absolute bottom-4 right-4 z-10">
-                      <span
-                        className={`w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full ${card.arrowBg} flex items-center justify-center shadow-2xs group-hover:scale-110 transition-all duration-300`}
-                      >
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300 stroke-[2.5]" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+        </section>
 
       {/* =========================================================================
           HOW IT WORKS SECTION — "A Simple and Supportive Journey"
@@ -634,11 +711,25 @@ export default function LandingPage() {
         className="scroll-mt-24 sm:scroll-mt-28 py-14 sm:py-18 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto bg-gradient-to-b from-[#F8F5FE] via-[#FCFAFF] to-[#F5F1FA] rounded-[36px] mt-8 mb-4 sm:mb-6 border border-[#EBDFF8] relative overflow-hidden shadow-xs"
       >
         {/* Soft Organic Pastel Ambient Glows in Background (No Leaves) */}
-        <div className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/60 via-[#F5EFFE]/30 to-transparent pointer-events-none -z-10" />
-        <div className="absolute -bottom-12 -left-12 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6F9F5]/40 to-transparent pointer-events-none -z-10" />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/60 via-[#F5EFFE]/30 to-transparent pointer-events-none -z-10"
+        />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="absolute -bottom-12 -left-12 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6F9F5]/40 to-transparent pointer-events-none -z-10"
+        />
 
         {/* Section Heading with High Contrast Bold Typography */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 relative z-10"
+        >
           <span className="text-xs font-black uppercase tracking-widest text-[#5B50E8] bg-[#EDE9FE] px-4 py-1.5 rounded-full border border-[#DDD6FE] shadow-2xs">
             HOW IT WORKS
           </span>
@@ -648,79 +739,115 @@ export default function LandingPage() {
           <p className="text-sm sm:text-base text-[#334155] font-semibold mt-3 max-w-xl mx-auto leading-relaxed">
             From self-assessment to personalized guidance — designed to help you understand yourself better.
           </p>
-        </div>
+        </motion.div>
 
         {/* Connected Journey Line with 4 Colored Dots Aligned Above Cards (Desktop/Tablet) */}
         <div className="hidden md:block w-full max-w-6xl mx-auto mb-4 relative z-0 pointer-events-none select-none">
           <svg viewBox="0 0 1000 50" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-10">
             {/* Smooth undulating dotted path */}
-            <path
+            <motion.path
+              initial={{ pathLength: 0, opacity: 0 }}
+              whileInView={{ pathLength: 1, opacity: 0.65 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
               d="M 20 25 C 70 20 90 28 125 28 C 170 28 220 44 280 44 C 330 44 350 38 375 38 C 420 38 480 24 530 24 C 580 24 600 30 625 30 C 670 30 730 42 790 42 C 840 42 860 36 875 36 C 920 36 950 26 990 22"
               stroke="#D8B4FE"
               strokeWidth="1.8"
               strokeDasharray="5 7"
               strokeLinecap="round"
-              opacity="0.65"
             />
             {/* 4 Connected Colored Dots matching reference */}
-            <circle cx="125" cy="28" r="4.5" fill="#A855F7" className="drop-shadow-xs" />
-            <circle cx="375" cy="38" r="4.5" fill="#14B8A6" className="drop-shadow-xs" />
-            <circle cx="625" cy="30" r="4.5" fill="#0284C7" className="drop-shadow-xs" />
-            <circle cx="875" cy="36" r="4.5" fill="#F59E0B" className="drop-shadow-xs" />
+            <motion.circle
+              initial={{ scale: 0 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0.15 }}
+              cx="125" cy="28" r="4.5" fill="#A855F7" className="drop-shadow-xs"
+            />
+            <motion.circle
+              initial={{ scale: 0 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0.35 }}
+              cx="375" cy="38" r="4.5" fill="#14B8A6" className="drop-shadow-xs"
+            />
+            <motion.circle
+              initial={{ scale: 0 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0.55 }}
+              cx="625" cy="30" r="4.5" fill="#0284C7" className="drop-shadow-xs"
+            />
+            <motion.circle
+              initial={{ scale: 0 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0.75 }}
+              cx="875" cy="36" r="4.5" fill="#F59E0B" className="drop-shadow-xs"
+            />
           </svg>
         </div>
 
         {/* 4 Connected Step Cards in a Horizontal Flow (All Clickable) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative z-10">
-          {howItWorksSteps.map((step) => {
+          {howItWorksSteps.map((step, idx) => {
             const StepIcon = step.icon;
             return (
-              <Link
+              <motion.div
                 key={step.step}
-                to={step.to}
-                className="group block h-full cursor-pointer"
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                className="h-full"
               >
-                <div
-                  className={`h-full ${step.cardBg} rounded-[26px] p-6 sm:p-7 border ${step.borderColor} ${step.shadowColor} transition-all duration-300 ease-out flex flex-col justify-between hover:-translate-y-1 relative overflow-hidden min-h-[270px] sm:min-h-[290px]`}
+                <Link
+                  to={step.to}
+                  className="group block h-full cursor-pointer"
                 >
-                  {/* Decorative Soft Gradient Wave in bottom-right corner */}
                   <div
-                    className={`absolute -bottom-8 -right-8 w-28 h-28 rounded-full bg-gradient-to-tl ${step.waveColor} pointer-events-none`}
-                  />
+                    className={`h-full ${step.cardBg} rounded-[26px] p-6 sm:p-7 border ${step.borderColor} ${step.shadowColor} transition-colors duration-300 ease-out flex flex-col justify-between relative overflow-hidden min-h-[270px] sm:min-h-[290px]`}
+                  >
+                    {/* Decorative Soft Gradient Wave in bottom-right corner */}
+                    <div
+                      className={`absolute -bottom-8 -right-8 w-28 h-28 rounded-full bg-gradient-to-tl ${step.waveColor} pointer-events-none`}
+                    />
 
-                  <div className="relative z-10">
-                    {/* Top Row: Professional Icon Container with Step Badge */}
-                    <div className="flex items-center justify-between mb-5">
-                      <div
-                        className={`w-13 h-13 sm:w-14 sm:h-14 rounded-2xl border ${step.iconBoxBg} flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-300`}
-                      >
-                        <StepIcon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2.2} />
+                    <div className="relative z-10">
+                      {/* Top Row: Professional Icon Container with Step Badge */}
+                      <div className="flex items-center justify-between mb-5">
+                        <div
+                          className={`w-13 h-13 sm:w-14 sm:h-14 rounded-2xl border ${step.iconBoxBg} flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-300`}
+                        >
+                          <StepIcon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2.2} />
+                        </div>
+                        <span
+                          className={`text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${step.stepPill} shadow-2xs`}
+                        >
+                          Step 0{step.step}
+                        </span>
                       </div>
-                      <span
-                        className={`text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${step.stepPill} shadow-2xs`}
-                      >
-                        Step 0{step.step}
-                      </span>
+
+                      {/* Bold High-Contrast Card Title */}
+                      <h3 className="text-lg sm:text-[19px] font-black text-[#0A0F29] group-hover:text-[#6D44ED] transition-colors mb-2 leading-snug tracking-tight">
+                        {step.title}
+                      </h3>
+
+                      {/* Bold High-Contrast Card Description */}
+                      <p className="text-sm text-[#334155] font-semibold leading-relaxed">
+                        {step.description}
+                      </p>
                     </div>
 
-                    {/* Bold High-Contrast Card Title */}
-                    <h3 className="text-lg sm:text-[19px] font-black text-[#0A0F29] group-hover:text-[#6D44ED] transition-colors mb-2 leading-snug tracking-tight">
-                      {step.title}
-                    </h3>
-
-                    {/* Bold High-Contrast Card Description */}
-                    <p className="text-sm text-[#334155] font-semibold leading-relaxed">
-                      {step.description}
-                    </p>
+                    {/* Bottom Action Link */}
+                    <div className="pt-5 mt-auto relative z-10 flex items-center text-sm font-black text-[#7C5CFA] group-hover:text-[#5B3EE8] transition-colors">
+                      <span>Explore step</span>
+                      <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1.5 stroke-[2.5]" />
+                    </div>
                   </div>
-
-                  {/* Bottom Action Link */}
-                  <div className="pt-5 mt-auto relative z-10 flex items-center text-sm font-black text-[#7C5CFA] group-hover:text-[#5B3EE8] transition-colors">
-                    <span>Explore step</span>
-                    <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1.5 stroke-[2.5]" />
-                  </div>
-                </div>
-              </Link>
+                </Link>
+              </motion.div>
             );
           })}
         </div>
@@ -742,7 +869,13 @@ export default function LandingPage() {
       <section id="features" className="scroll-mt-24 pt-5 sm:pt-7 pb-12 sm:pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#F1F1F8]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Core Value Proposition */}
-          <div className="lg:col-span-5 space-y-4 lg:-mt-2">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 space-y-4 lg:-mt-2"
+          >
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E6FFFA] text-[#0D9488] text-[11px] font-bold uppercase tracking-wider border border-[#B2F5EA] shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
               <span>HOLISTIC AWARENESS</span>
@@ -755,60 +888,89 @@ export default function LandingPage() {
             </p>
 
             <div className="space-y-2.5 pt-0.5">
-              <Link to="/assessment/voice" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
-                <div className="w-8 h-8 rounded-xl bg-[#F5EDFF] text-[#9333EA] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
-                  <Mic className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors">
-                    Voice Cadence & Prosody
-                  </h4>
-                  <p className="text-xs text-[#64748B] mt-0.5">
-                    Client-side analysis of speech rhythm, vocal pitch, and pause duration during natural vocal reflections.
-                  </p>
-                </div>
-              </Link>
+              <motion.div
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
+              >
+                <Link to="/assessment/voice" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
+                  <div className="w-8 h-8 rounded-xl bg-[#F5EDFF] text-[#9333EA] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    <Mic className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#7C5CFA] transition-colors">
+                      Voice Cadence & Prosody
+                    </h4>
+                    <p className="text-xs text-[#64748B] mt-0.5">
+                      Client-side analysis of speech rhythm, vocal pitch, and pause duration during natural vocal reflections.
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
 
-              <Link to="/assessment/text" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
-                <div className="w-8 h-8 rounded-xl bg-[#E8FAF4] text-[#10B981] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
-                  <PenTool className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#10B981] transition-colors">
-                    Mindful Text Analysis
-                  </h4>
-                  <p className="text-xs text-[#64748B] mt-0.5">
-                    Unpacks cognitive overwhelm in your journal to promote healthy reframing and self-compassion.
-                  </p>
-                </div>
-              </Link>
+              <motion.div
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.18 }}
+              >
+                <Link to="/assessment/text" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
+                  <div className="w-8 h-8 rounded-xl bg-[#E8FAF4] text-[#10B981] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    <PenTool className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#10B981] transition-colors">
+                      Mindful Text Analysis
+                    </h4>
+                    <p className="text-xs text-[#64748B] mt-0.5">
+                      Unpacks cognitive overwhelm in your journal to promote healthy reframing and self-compassion.
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
 
-              <Link to="/assessment" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
-                <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
-                  <Eye className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#3B82F6] transition-colors">
-                    Optional Facial Ease Cues
-                  </h4>
-                  <p className="text-xs text-[#64748B] mt-0.5">
-                    Notice furrowed brow and jaw tension with zero raw video stored or transmitted anywhere off-device.
-                  </p>
-                </div>
-              </Link>
+              <motion.div
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.26 }}
+              >
+                <Link to="/assessment" className="flex items-start gap-3 p-2 rounded-2xl hover:bg-white/80 transition-colors group cursor-pointer block">
+                  <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    <Eye className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#3B82F6] transition-colors">
+                      Optional Facial Ease Cues
+                    </h4>
+                    <p className="text-xs text-[#64748B] mt-0.5">
+                      Notice furrowed brow and jaw tension with zero raw video stored or transmitted anywhere off-device.
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
             </div>
 
             <div className="pt-1.5">
               <Link to="/assessment">
-                <Button variant="primary" size="sm" pill className="text-xs sm:text-sm px-6 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] cursor-pointer">
-                  Try Sample Check-In
-                </Button>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
+                  <Button variant="primary" size="sm" pill className="text-xs sm:text-sm px-6 bg-gradient-to-r from-[#6E56F8] to-[#8E52F6] cursor-pointer">
+                    Try Sample Check-In
+                  </Button>
+                </motion.div>
               </Link>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Live Interactive Metric Card */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7"
+          >
             <div className="bg-gradient-to-br from-[#FAF9FF] via-white to-[#F0EBFF]/40 rounded-[32px] p-6 sm:p-8 border border-[#ECECF3] shadow-sm relative">
               <div className="flex items-center justify-between pb-5 border-b border-[#ECECF3]">
                 <div className="flex items-center gap-3">
@@ -827,12 +989,18 @@ export default function LandingPage() {
 
               {/* Sample Metrics (Interactive Exploratory Calm Index Cards) */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 my-5">
-                {calmIndexMetrics.map((metric) => (
-                  <button
+                {calmIndexMetrics.map((metric, idx) => (
+                  <motion.button
                     key={metric.id}
                     type="button"
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: 0.15 + idx * 0.08 }}
+                    whileHover={{ y: -2, scale: 1.01 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => setSelectedCalmMetric(metric)}
-                    className={`w-full text-left bg-white p-4 rounded-2xl border border-[#ECECF3] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C5CFA]/40 focus:border-[#7C5CFA] group relative ${metric.borderHover}`}
+                    className={`w-full text-left bg-white p-4 rounded-2xl border border-[#ECECF3] shadow-xs hover:shadow-md transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C5CFA]/40 focus:border-[#7C5CFA] group relative ${metric.borderHover}`}
                     aria-label={`View explanation for ${metric.title} (${metric.percentage}%)`}
                   >
                     <div className="flex items-center justify-between">
@@ -855,7 +1023,7 @@ export default function LandingPage() {
                         Details &rarr;
                       </span>
                     </div>
-                  </button>
+                  </motion.button>
                 ))}
               </div>
 
@@ -868,13 +1036,15 @@ export default function LandingPage() {
                   </p>
                 </div>
                 <Link to="/assessment" className="shrink-0">
-                  <Button variant="outline" size="sm" pill className="text-xs border-[#7C5CFA] text-[#7C5CFA] hover:bg-[#F3EEFF] whitespace-nowrap cursor-pointer">
-                    Live Demo →
-                  </Button>
+                  <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                    <Button variant="outline" size="sm" pill className="text-xs border-[#7C5CFA] text-[#7C5CFA] hover:bg-[#F3EEFF] whitespace-nowrap cursor-pointer">
+                      Live Demo →
+                    </Button>
+                  </motion.div>
                 </Link>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -886,11 +1056,25 @@ export default function LandingPage() {
         className="scroll-mt-24 py-14 sm:py-18 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F4FD]/80 rounded-[36px] my-6 border border-[#EFE9F8] relative overflow-hidden shadow-xs"
       >
         {/* Soft Organic Pastel Ambient Glows */}
-        <div className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/20 to-transparent pointer-events-none -z-0" />
-        <div className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6F9F5]/30 to-transparent pointer-events-none -z-0" />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/20 to-transparent pointer-events-none -z-0"
+        />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6F9F5]/30 to-transparent pointer-events-none -z-0"
+        />
 
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 relative z-10"
+        >
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E6FFFA] text-[#0D9488] text-[11px] font-bold uppercase tracking-wider border border-[#B2F5EA] shadow-2xs mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
             <span>INSTANT RELIEF</span>
@@ -940,101 +1124,119 @@ export default function LandingPage() {
             </svg>
             <div className="w-12 sm:w-16 h-[1px] bg-gradient-to-l from-transparent to-[#D8B4FE]" />
           </div>
-        </div>
+        </motion.div>
 
         {/* 4 Fully Clickable Cards Grid (Desktop 4-in-a-row, Tablet 2-in-a-row, Mobile 1-in-a-row) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative z-10">
-          {exercisePreviews.map((exercise) => {
+          {exercisePreviews.map((exercise, idx) => {
             const ExIcon = exercise.icon;
             const accent = exercise.accent;
             return (
-              <Link
+              <motion.div
                 key={exercise.id}
-                to={exercise.to}
-                aria-label={`Open ${exercise.title} - ${exercise.category} (${exercise.duration})`}
-                onKeyDown={(e) => {
-                  if (e.key === ' ') {
-                    e.preventDefault();
-                    e.currentTarget.click();
-                  }
-                }}
-                className={`group relative ${accent.cardSurface} rounded-[26px] p-6 border ${accent.cardBorder} ${accent.cardGlow} shadow-xs hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C5CFA]/40 focus:border-[#7C5CFA] block h-full select-none`}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                whileTap={{ scale: 0.985 }}
+                className="h-full"
               >
-                {/* Subtle matching pastel wave decoration at bottom of card */}
-                <div
-                  className="absolute -bottom-2 -right-2 w-28 h-20 pointer-events-none select-none opacity-40 group-hover:opacity-75 transition-opacity"
-                  aria-hidden="true"
+                <Link
+                  to={exercise.to}
+                  aria-label={`Open ${exercise.title} - ${exercise.category} (${exercise.duration})`}
+                  onKeyDown={(e) => {
+                    if (e.key === ' ') {
+                      e.preventDefault();
+                      e.currentTarget.click();
+                    }
+                  }}
+                  className={`group relative ${accent.cardSurface} rounded-[26px] p-6 border ${accent.cardBorder} ${accent.cardGlow} shadow-xs hover:shadow-md transition-colors duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C5CFA]/40 focus:border-[#7C5CFA] block h-full select-none`}
                 >
-                  <svg viewBox="0 0 100 60" fill="none" className="w-full h-full">
-                    <path
-                      d="M0 45 C30 35 50 55 100 35 L100 60 L0 60 Z"
-                      fill={accent.waveColor}
-                    />
-                    <path
-                      d="M20 50 C50 40 70 58 100 48 L100 60 L20 60 Z"
-                      fill={accent.waveColor}
-                      opacity="0.6"
-                    />
-                  </svg>
-                </div>
-
-                <div className="relative z-10">
-                  {/* Top Row: Icon Container + Small Duration Badge */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div
-                      className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${accent.iconBg} border flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform duration-300`}
-                    >
-                      <ExIcon className="w-5 h-5 sm:w-5.5 sm:h-5.5" strokeWidth={2.2} />
-                    </div>
-
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full border border-slate-200/80 shadow-2xs">
-                      <Clock className="w-3 h-3 text-slate-400" />
-                      <span>{exercise.duration}</span>
-                    </div>
-                  </div>
-
-                  {/* Category Badge */}
-                  <span
-                    className={`inline-block text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${accent.badgeBg} shadow-2xs mb-2`}
-                  >
-                    {exercise.category}
-                  </span>
-
-                  {/* Card Title */}
-                  <h3 className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#171A35] transition-colors leading-snug mb-1.5">
-                    {exercise.title}
-                  </h3>
-
-                  {/* Card Description */}
-                  <p className="text-xs text-[#64748B] leading-relaxed font-normal">
-                    {exercise.description}
-                  </p>
-                </div>
-
-                {/* Bottom Action Button (Interactive Visual Area within Clickable Card) */}
-                <div className="pt-5 mt-4 border-t border-slate-100 relative z-10">
+                  {/* Subtle matching pastel wave decoration at bottom of card */}
                   <div
-                    className={`w-full text-xs font-bold py-2.5 px-4 rounded-full transition-all duration-200 flex items-center justify-center gap-1.5 shadow-2xs group-hover:shadow-xs group-hover:-translate-y-0.5 ${accent.btnBg}`}
+                    className="absolute -bottom-2 -right-2 w-28 h-20 pointer-events-none select-none opacity-40 group-hover:opacity-75 transition-opacity"
+                    aria-hidden="true"
                   >
-                    <span>{exercise.btnText}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    <svg viewBox="0 0 100 60" fill="none" className="w-full h-full">
+                      <path
+                        d="M0 45 C30 35 50 55 100 35 L100 60 L0 60 Z"
+                        fill={accent.waveColor}
+                      />
+                      <path
+                        d="M20 50 C50 40 70 58 100 48 L100 60 L20 60 Z"
+                        fill={accent.waveColor}
+                        opacity="0.6"
+                      />
+                    </svg>
                   </div>
-                </div>
-              </Link>
+
+                  <div className="relative z-10">
+                    {/* Top Row: Icon Container + Small Duration Badge */}
+                    <div className="flex items-center justify-between mb-4">
+                      <div
+                        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${accent.iconBg} border flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform duration-300`}
+                      >
+                        <ExIcon className="w-5 h-5 sm:w-5.5 sm:h-5.5" strokeWidth={2.2} />
+                      </div>
+
+                      <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full border border-slate-200/80 shadow-2xs">
+                        <Clock className="w-3 h-3 text-slate-400" />
+                        <span>{exercise.duration}</span>
+                      </div>
+                    </div>
+
+                    {/* Category Badge */}
+                    <span
+                      className={`inline-block text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${accent.badgeBg} shadow-2xs mb-2`}
+                    >
+                      {exercise.category}
+                    </span>
+
+                    {/* Card Title */}
+                    <h3 className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#171A35] transition-colors leading-snug mb-1.5">
+                      {exercise.title}
+                    </h3>
+
+                    {/* Card Description */}
+                    <p className="text-xs text-[#64748B] leading-relaxed font-normal">
+                      {exercise.description}
+                    </p>
+                  </div>
+
+                  {/* Bottom Action Button (Interactive Visual Area within Clickable Card) */}
+                  <div className="pt-5 mt-4 border-t border-slate-100 relative z-10">
+                    <div
+                      className={`w-full text-xs font-bold py-2.5 px-4 rounded-full transition-all duration-200 flex items-center justify-center gap-1.5 shadow-2xs group-hover:shadow-xs group-hover:-translate-y-0.5 ${accent.btnBg}`}
+                    >
+                      <span>{exercise.btnText}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
             );
           })}
         </div>
 
         {/* Explore All Wellness Tools Button */}
-        <div className="mt-10 sm:mt-12 text-center relative z-10">
-          <Link
-            to="/exercises"
-            className="text-xs sm:text-sm font-bold px-7 py-2.5 bg-white/95 hover:bg-white text-[#7C3AED] border-2 border-[#DDD6FE] hover:border-[#C4B5FD] shadow-xs hover:shadow-md transition-all hover:-translate-y-0.5 cursor-pointer rounded-full inline-flex items-center gap-1.5"
-          >
-            <span>Explore All Wellness Tools</span>
-            <ArrowRight className="w-4 h-4 ml-1 inline transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.45, delay: 0.1 }}
+          className="mt-10 sm:mt-12 text-center relative z-10"
+        >
+          <motion.div whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
+            <Link
+              to="/exercises"
+              className="text-xs sm:text-sm font-bold px-7 py-2.5 bg-white/95 hover:bg-white text-[#7C3AED] border-2 border-[#DDD6FE] hover:border-[#C4B5FD] shadow-xs hover:shadow-md transition-colors cursor-pointer rounded-full inline-flex items-center gap-1.5 group"
+            >
+              <span>Explore All Wellness Tools</span>
+              <ArrowRight className="w-4 h-4 ml-1 inline transition-transform group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+        </motion.div>
 
         {/* Delicate Wave Accent near the bottom background */}
         <div
@@ -1075,6 +1277,7 @@ export default function LandingPage() {
           onClose={() => setSelectedCalmMetric(null)}
         />
       )}
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

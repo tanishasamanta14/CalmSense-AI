@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Brain,
   Heart,
@@ -356,6 +357,7 @@ const metricConfigs = {
 };
 
 export default function UniqueFeaturesSection() {
+  const shouldReduceMotion = useReducedMotion();
   const [selectedFeature, setSelectedFeature] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
 
@@ -427,16 +429,30 @@ export default function UniqueFeaturesSection() {
           ========================================================================= */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         {/* Soft Lavender Background Glow — Top Left */}
-        <div className="absolute -top-10 -left-10 w-[420px] h-[320px] bg-gradient-to-br from-purple-200/40 via-purple-100/20 to-transparent rounded-full blur-3xl" />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-10 -left-10 w-[420px] h-[320px] bg-gradient-to-br from-purple-200/40 via-purple-100/20 to-transparent rounded-full blur-3xl"
+        />
 
         {/* Soft Mint Background Glow — Bottom Right */}
-        <div className="absolute -bottom-10 -right-10 w-[380px] h-[300px] bg-gradient-to-tl from-teal-200/35 via-emerald-100/20 to-transparent rounded-full blur-3xl" />
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+          className="absolute -bottom-10 -right-10 w-[380px] h-[300px] bg-gradient-to-tl from-teal-200/35 via-emerald-100/20 to-transparent rounded-full blur-3xl"
+        />
       </div>
 
       {/* =========================================================================
           SECTION HEADING
           ========================================================================= */}
-      <div className="relative z-10 text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 text-center max-w-2xl mx-auto mb-6 sm:mb-8"
+      >
         {/* Small "OUR DISTINCTION" Pill Badge */}
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider border border-[#E9DEFF] shadow-2xs mb-2">
           <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
@@ -456,13 +472,21 @@ export default function UniqueFeaturesSection() {
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
-              <path
+              <motion.path
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.35 }}
                 d="M3 11L6 3"
                 stroke="#8B5CF6"
                 strokeWidth="2.6"
                 strokeLinecap="round"
               />
-              <path
+              <motion.path
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.48 }}
                 d="M9 13L13 5"
                 stroke="#C084FC"
                 strokeWidth="2.6"
@@ -478,8 +502,14 @@ export default function UniqueFeaturesSection() {
         </p>
 
         {/* Centered Decorative Rounded Purple Underline Bar */}
-        <div className="w-14 h-1 bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#C084FC] rounded-full mx-auto mt-2.5 shadow-2xs" />
-      </div>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="w-14 h-1 bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#C084FC] rounded-full mx-auto mt-2.5 shadow-2xs origin-center"
+        />
+      </motion.div>
 
       {/* =========================================================================
           MAIN TWO-COLUMN LAYOUT: 6 CARDS (LEFT) + DASHBOARD PANEL (RIGHT)
@@ -489,13 +519,19 @@ export default function UniqueFeaturesSection() {
             LEFT COLUMN: 6 FEATURE CARDS (EXACTLY 2 COLUMNS × 3 ROWS ON DESKTOP)
             ======================================================================= */}
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-          {uniqueFeatures.map((feature) => {
+          {uniqueFeatures.map((feature, idx) => {
             const config = featureConfigs[feature.id] || featureConfigs.multimodal;
             const IconComponent = config.icon;
 
             return (
-              <div
+              <motion.div
                 key={feature.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                whileTap={{ scale: 0.985 }}
                 role="button"
                 tabIndex={0}
                 aria-haspopup="dialog"
@@ -507,7 +543,7 @@ export default function UniqueFeaturesSection() {
                     handleOpenFeature(feature);
                   }
                 }}
-                className={`bg-gradient-to-br ${config.cardGradient} rounded-[22px] sm:rounded-[24px] p-4 sm:p-4.5 border ${config.borderStyle} ${config.hoverBorder} shadow-[0_2px_12px_rgba(30,27,75,0.03)] hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between group cursor-pointer select-none relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]`}
+                className={`bg-gradient-to-br ${config.cardGradient} rounded-[22px] sm:rounded-[24px] p-4 sm:p-4.5 border ${config.borderStyle} ${config.hoverBorder} shadow-[0_2px_12px_rgba(30,27,75,0.03)] hover:shadow-md transition-colors duration-200 flex flex-col justify-between group cursor-pointer select-none relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]`}
               >
                 {/* Soft Colored Corner Flare in Bottom-Right */}
                 <div
@@ -557,7 +593,7 @@ export default function UniqueFeaturesSection() {
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
                   </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -565,7 +601,13 @@ export default function UniqueFeaturesSection() {
         {/* =======================================================================
             RIGHT COLUMN: HOLISTIC BALANCE HUB DASHBOARD PANEL
             ======================================================================= */}
-        <div className="lg:col-span-5 flex flex-col">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 flex flex-col"
+        >
           <div className="relative isolate rounded-[28px] sm:rounded-[30px] overflow-hidden bg-gradient-to-br from-[#FCFAFF] via-[#F8F4FD] via-50% to-[#F1EAFD] p-5.5 sm:p-6 border border-[#E8DEF8] shadow-[0_8px_32px_rgba(139,92,246,0.06)] flex flex-col justify-between h-full">
             {/* =========================================================================
                 LIGHT & SOFT MINDFUL WELLNESS BACKGROUND:
@@ -684,7 +726,11 @@ export default function UniqueFeaturesSection() {
               </div>
 
               {/* Lotus Meditation Illustration Graphic */}
-              <div className="shrink-0 w-32 sm:w-40 h-24 sm:h-28 relative pointer-events-none select-none">
+              <motion.div
+                animate={shouldReduceMotion ? undefined : { y: [0, -4, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                className="shrink-0 w-32 sm:w-40 h-24 sm:h-28 relative pointer-events-none select-none"
+              >
                 <svg
                   viewBox="0 0 160 120"
                   fill="none"
@@ -768,17 +814,23 @@ export default function UniqueFeaturesSection() {
                     fill="url(#figureGradient)"
                   />
                 </svg>
-              </div>
+              </motion.div>
             </div>
 
             {/* Middle: Three Prominent Clickable White Metric Cards with Balanced Vertical Spacing */}
             <div className="relative z-10 flex-1 flex flex-col justify-center space-y-3 sm:space-y-3.5 my-3 sm:my-3.5">
-              {Object.values(metricConfigs).map((metric) => {
+              {Object.values(metricConfigs).map((metric, idx) => {
                 const MetricIcon = metric.icon;
 
                 return (
-                  <div
+                  <motion.div
                     key={metric.id}
+                    initial={{ opacity: 0, x: 16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: 0.15 + idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -2, transition: { duration: 0.2 } }}
+                    whileTap={{ scale: 0.99 }}
                     role="button"
                     tabIndex={0}
                     aria-haspopup="dialog"
@@ -790,7 +842,7 @@ export default function UniqueFeaturesSection() {
                         handleOpenMetric(metric);
                       }
                     }}
-                    className="bg-white/95 backdrop-blur-xs rounded-2xl p-3.5 sm:p-4 border border-[#ECE6F6] hover:border-[#DDD0F6] shadow-[0_4px_20px_rgba(124,92,250,0.06)] hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-3 cursor-pointer group select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+                    className="bg-white/95 backdrop-blur-xs rounded-2xl p-3.5 sm:p-4 border border-[#ECE6F6] hover:border-[#DDD0F6] shadow-[0_4px_20px_rgba(124,92,250,0.06)] hover:shadow-md transition-colors duration-200 flex items-center justify-between gap-3 cursor-pointer group select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
@@ -817,13 +869,16 @@ export default function UniqueFeaturesSection() {
                       </div>
                       {/* Subtle Decorative Progress Indicator (strictly illustrative, non-medical) */}
                       <div className={`w-24 sm:w-28 h-2 ${metric.barTrack} rounded-full mt-1.5 overflow-hidden`}>
-                        <div
-                          className={`h-full ${metric.barColor} rounded-full transition-all duration-300`}
-                          style={{ width: metric.percent }}
+                        <motion.div
+                          initial={{ width: 0 }}
+                          whileInView={{ width: metric.percent }}
+                          viewport={{ once: true, amount: 0.2 }}
+                          transition={{ duration: 0.85, delay: 0.25 + idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                          className={`h-full ${metric.barColor} rounded-full`}
                         />
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
@@ -837,7 +892,7 @@ export default function UniqueFeaturesSection() {
               </p>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* =========================================================================

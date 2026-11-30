@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Users,
   Star,
@@ -98,6 +99,7 @@ const CARD_THEMES = {
 };
 
 export default function TestimonialsSection() {
+  const shouldReduceMotion = useReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(3);
   const [touchStartX, setTouchStartX] = useState(null);
@@ -170,10 +172,14 @@ export default function TestimonialsSection() {
     >
       {/* Background Decorative Ambient Glows and Waves (Isolated overflow to avoid clipping heading/badge) */}
       <div className="absolute inset-0 overflow-hidden rounded-[36px] pointer-events-none -z-0" aria-hidden="true">
-        <div
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute -top-12 -right-12 w-80 h-80 rounded-bl-[140px] bg-gradient-to-bl from-[#ECE4FB]/40 via-[#F5EFFE]/25 to-transparent pointer-events-none"
         />
-        <div
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
           className="absolute -bottom-10 -left-10 w-72 h-72 rounded-tr-[120px] bg-gradient-to-tr from-[#E6FAF5]/35 to-transparent pointer-events-none"
         />
         {/* Subtle flowing lavender wave decoration along bottom */}
@@ -198,7 +204,13 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Hero / Header Section: Centered Main Headline & Bold Lower Motto */}
-      <div className="relative mb-6 sm:mb-8 text-center max-w-3xl mx-auto z-10 px-2 sm:px-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="relative mb-6 sm:mb-8 text-center max-w-3xl mx-auto z-10 px-2 sm:px-4"
+      >
         {/* Centered Badge: USER PERSPECTIVES */}
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E9DEFF] text-[#7C3AED] text-[11px] font-bold uppercase tracking-wider mb-2.5 shadow-2xs">
           <Users className="w-3.5 h-3.5 text-[#7C3AED]" />
@@ -220,7 +232,11 @@ export default function TestimonialsSection() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <path
+              <motion.path
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 d="M3 8.5 C25 3.5 75 11 97 4.5"
                 stroke="currentColor"
                 strokeWidth="3.5"
@@ -242,39 +258,46 @@ export default function TestimonialsSection() {
 
         {/* Carousel Previous / Next Navigation Arrows */}
         <div className="flex items-center justify-center gap-3 mt-4">
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.07 }}
+            whileTap={{ scale: 0.93 }}
             onMouseDown={(e) => e.preventDefault()}
             onClick={handlePrev}
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#E8DEF8] shadow-xs text-[#7C3AED] hover:text-[#6D28D9] hover:border-[#7C3AED] hover:bg-[#FAF8FE] hover:shadow-md active:scale-95 transition-all flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#E8DEF8] shadow-xs text-[#7C3AED] hover:text-[#6D28D9] hover:border-[#7C3AED] hover:bg-[#FAF8FE] hover:shadow-md transition-colors flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40"
             aria-label="Previous testimonials"
           >
             <ChevronLeft className="w-5 h-5 text-[#7C3AED]" />
-          </button>
-          <button
+          </motion.button>
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.07 }}
+            whileTap={{ scale: 0.93 }}
             onMouseDown={(e) => e.preventDefault()}
             onClick={handleNext}
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#E8DEF8] shadow-xs text-[#7C3AED] hover:text-[#6D28D9] hover:border-[#7C3AED] hover:bg-[#FAF8FE] hover:shadow-md active:scale-95 transition-all flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#E8DEF8] shadow-xs text-[#7C3AED] hover:text-[#6D28D9] hover:border-[#7C3AED] hover:bg-[#FAF8FE] hover:shadow-md transition-colors flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40"
             aria-label="Next testimonials"
           >
             <ChevronRight className="w-5 h-5 text-[#7C3AED]" />
-          </button>
+          </motion.button>
         </div>
-      </div>
+      </motion.div>
 
       {/* Carousel Track Container (Touch Enabled on Mobile) */}
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 overflow-hidden w-full select-none touch-pan-y"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
-        <div
-          className="flex transition-transform duration-500 ease-out"
-          style={{
-            transform: `translateX(-${currentIndex * (100 / itemsPerPage)}%)`,
-          }}
+        <motion.div
+          animate={{ x: `-${currentIndex * (100 / itemsPerPage)}%` }}
+          transition={{ type: 'spring', stiffness: 240, damping: 28, mass: 0.9 }}
+          className="flex"
         >
           {sampleTestimonials.map((t) => {
             const theme = CARD_THEMES[t.id] || CARD_THEMES['t-1'];
@@ -375,8 +398,8 @@ export default function TestimonialsSection() {
               </div>
             );
           })}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Pagination Indicators (Dots) */}
       <div className="flex items-center justify-center gap-2 mt-6 sm:mt-7 mb-1 relative z-10">
