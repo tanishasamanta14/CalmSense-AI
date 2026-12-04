@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, MotionConfig, useReducedMotion, useInView } from 'framer-motion';
+import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import {
   Sparkles,
   Shield,
@@ -174,59 +174,108 @@ const calmIndexMetrics = [
 
 /**
  * Lightweight count-up percentage component using requestAnimationFrame.
- * Starts at 1%, counts smoothly over ~2.2s once the dashboard enters the viewport,
- * and respects prefers-reduced-motion.
+ * Counts rapidly and smoothly from 0% to target once the dashboard becomes visible,
+ * updates continuously on every animation frame using elapsed time, and respects prefers-reduced-motion.
  */
-function AnimatedMetricCounter({ target, isInView, delayMs = 0, shouldReduceMotion }) {
-  const [displayValue, setDisplayValue] = useState(shouldReduceMotion ? target : 1);
-  const hasCompletedRef = useRef(false);
+function AnimatedMetricCounter({ target, isVisible, durationMs = 1750, shouldReduceMotion }) {
+  const [displayValue, setDisplayValue] = useState(() => (shouldReduceMotion ? target : 0));
+  const hasStartedRef = useRef(false);
+  const hasFinishedRef = useRef(false);
+  const rafIdRef = useRef(null);
 
   useEffect(() => {
     if (shouldReduceMotion) {
-      hasCompletedRef.current = true;
+      hasFinishedRef.current = true;
       return;
     }
-    if (!isInView || hasCompletedRef.current) return;
 
-    let rafId = null;
-    const durationMs = 2200;
+    if (!isVisible || hasFinishedRef.current || hasStartedRef.current) {
+      return;
+    }
 
-    const timeoutId = setTimeout(() => {
-      const startTime = performance.now();
+    hasStartedRef.current = true;
+    const startTime = performance.now();
 
-      const step = (now) => {
-        const elapsed = now - startTime;
-        const rawProgress = Math.min(elapsed / durationMs, 1);
-        const eased = 1 - Math.pow(1 - rawProgress, 3);
-        const current = 1 + Math.round((target - 1) * eased);
-        setDisplayValue(current);
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / durationMs, 1);
+      // Smooth ease-out cubic interpolation from 0 to target
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      setDisplayValue(current);
 
-        if (rawProgress < 1) {
-          rafId = requestAnimationFrame(step);
-        } else {
-          hasCompletedRef.current = true;
-          setDisplayValue(target);
-        }
-      };
+      if (progress < 1) {
+        rafIdRef.current = window.requestAnimationFrame(step);
+      } else {
+        hasFinishedRef.current = true;
+        rafIdRef.current = null;
+        setDisplayValue(target);
+      }
+    };
 
-      rafId = requestAnimationFrame(step);
-    }, delayMs);
+    rafIdRef.current = window.requestAnimationFrame(step);
 
     return () => {
-      clearTimeout(timeoutId);
-      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (rafIdRef.current !== null) {
+        window.cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
+      // Allow clean restart if StrictMode unmounts before animation completes
+      if (!hasFinishedRef.current) {
+        hasStartedRef.current = false;
+      }
     };
-  }, [isInView, target, delayMs, shouldReduceMotion]);
+  }, [isVisible, target, durationMs, shouldReduceMotion]);
 
   return <>{shouldReduceMotion ? target : displayValue}%</>;
 }
 
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const [selectedCalmMetric, setSelectedCalmMetric] = useState(null);
   const calmIndexRef = useRef(null);
-  const isCalmIndexInView = useInView(calmIndexRef, { once: true, amount: 0.25 });
+  const [isCalmIndexVisible, setIsCalmIndexVisible] = useState(false);
+
+  // Detect when at least 30% of the Exploratory Calm Index dashboard enters the viewport
+  useEffect(() => {
+    if (isCalmIndexVisible) return;
+
+    const element = calmIndexRef.current;
+    if (!element) return;
+
+    const isAtLeast30PercentVisible = () => {
+      const rect = element.getBoundingClientRect();
+      if (rect.height <= 0) return false;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visiblePx = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+      return Math.max(0, visiblePx) / rect.height >= 0.3;
+    };
+
+    if (isAtLeast30PercentVisible() || typeof IntersectionObserver === 'undefined') {
+      setIsCalmIndexVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.29) {
+            setIsCalmIndexVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: [0.3, 0.5, 0.75] }
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [isCalmIndexVisible]);
 
   // 5 Floating Badges around the Hero Visual (all clickable)
   const floatingCards = [
@@ -1069,8 +1118,8 @@ export default function LandingPage() {
                     <div className={`text-2xl font-extrabold ${metric.percentColor} mt-1 tabular-nums`}>
                       <AnimatedMetricCounter
                         target={metric.percentage}
-                        isInView={isCalmIndexInView}
-                        delayMs={idx * 140}
+                        isVisible={isCalmIndexVisible}
+                        durationMs={1650 + idx * 100}
                         shouldReduceMotion={shouldReduceMotion}
                       />
                     </div>
