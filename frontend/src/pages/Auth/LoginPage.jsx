@@ -53,6 +53,8 @@ export default function LoginPage() {
         setApiError('Incorrect email or password. Please try again.');
       } else if (msg.toLowerCase().includes('email not confirmed')) {
         setApiError('Please confirm your email address before logging in. Check your inbox.');
+      } else if (msg.toLowerCase().includes('failed to fetch') || msg.toLowerCase().includes('networkerror')) {
+        setApiError('Unable to reach the authentication service right now. Please check your internet connection or wait a moment if the server is waking up.');
       } else {
         setApiError(msg || 'Unable to sign in. Please verify your connection and credentials.');
       }
