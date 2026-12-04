@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
+import { motion, MotionConfig, useReducedMotion, useInView } from 'framer-motion';
 import {
   Sparkles,
   Shield,
@@ -172,10 +172,61 @@ const calmIndexMetrics = [
   },
 ];
 
+/**
+ * Lightweight count-up percentage component using requestAnimationFrame.
+ * Starts at 1%, counts smoothly over ~2.2s once the dashboard enters the viewport,
+ * and respects prefers-reduced-motion.
+ */
+function AnimatedMetricCounter({ target, isInView, delayMs = 0, shouldReduceMotion }) {
+  const [displayValue, setDisplayValue] = useState(shouldReduceMotion ? target : 1);
+  const hasCompletedRef = useRef(false);
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      hasCompletedRef.current = true;
+      return;
+    }
+    if (!isInView || hasCompletedRef.current) return;
+
+    let rafId = null;
+    const durationMs = 2200;
+
+    const timeoutId = setTimeout(() => {
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const rawProgress = Math.min(elapsed / durationMs, 1);
+        const eased = 1 - Math.pow(1 - rawProgress, 3);
+        const current = 1 + Math.round((target - 1) * eased);
+        setDisplayValue(current);
+
+        if (rawProgress < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          hasCompletedRef.current = true;
+          setDisplayValue(target);
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
+    }, delayMs);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, [isInView, target, delayMs, shouldReduceMotion]);
+
+  return <>{shouldReduceMotion ? target : displayValue}%</>;
+}
+
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
   const shouldReduceMotion = useReducedMotion();
   const [selectedCalmMetric, setSelectedCalmMetric] = useState(null);
+  const calmIndexRef = useRef(null);
+  const isCalmIndexInView = useInView(calmIndexRef, { once: true, amount: 0.25 });
 
   // 5 Floating Badges around the Hero Visual (all clickable)
   const floatingCards = [
@@ -971,7 +1022,10 @@ export default function LandingPage() {
             transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
-            <div className="bg-gradient-to-br from-[#FAF9FF] via-white to-[#F0EBFF]/40 rounded-[32px] p-6 sm:p-8 border border-[#ECECF3] shadow-sm relative">
+            <div
+              ref={calmIndexRef}
+              className="bg-gradient-to-br from-[#FAF9FF] via-white to-[#F0EBFF]/40 rounded-[32px] p-6 sm:p-8 border border-[#ECECF3] shadow-sm relative"
+            >
               <div className="flex items-center justify-between pb-5 border-b border-[#ECECF3]">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#7C5CFA] to-[#27B8B0] flex items-center justify-center text-white">
@@ -1012,8 +1066,13 @@ export default function LandingPage() {
                         aria-hidden="true"
                       />
                     </div>
-                    <div className={`text-2xl font-extrabold ${metric.percentColor} mt-1`}>
-                      {metric.percentage}%
+                    <div className={`text-2xl font-extrabold ${metric.percentColor} mt-1 tabular-nums`}>
+                      <AnimatedMetricCounter
+                        target={metric.percentage}
+                        isInView={isCalmIndexInView}
+                        delayMs={idx * 140}
+                        shouldReduceMotion={shouldReduceMotion}
+                      />
                     </div>
                     <div className="flex items-center justify-between mt-0.5">
                       <span className={`text-[10px] ${metric.statusColor} font-medium`}>
