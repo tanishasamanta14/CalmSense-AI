@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, useReducedMotion, useMotionValue, useTransform, animate } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Users,
   Star,
@@ -98,29 +98,21 @@ const CARD_THEMES = {
   },
 };
 
-const AUTO_SLIDE_INTERVAL_MS = 2800;
-const INTERACTION_PAUSE_MS = 5000;
+const MARQUEE_DURATION_SECONDS = 28;
 
 export default function TestimonialsSection() {
   const shouldReduceMotion = useReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(3);
   const [isInView, setIsInView] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isTouching, setIsTouching] = useState(false);
-  const [isPausedByInteraction, setIsPausedByInteraction] = useState(false);
 
-  const slideOffset = useMotionValue(0);
   const touchStartXRef = useRef(null);
   const touchEndXRef = useRef(null);
   const sectionRef = useRef(null);
-  const animControlsRef = useRef(null);
-  const interactionTimerRef = useRef(null);
 
   const totalItems = sampleTestimonials.length;
   const maxIndex = Math.max(0, totalItems - itemsPerPage);
   const safeIndex = Math.min(currentIndex, maxIndex);
-  const currentIndexRef = useRef(safeIndex);
 
   // Dynamically calculate visible items per slide based on responsive viewport
   useEffect(() => {
@@ -129,38 +121,15 @@ export default function TestimonialsSection() {
       const nextPerPage = width < 768 ? 1 : width < 1024 ? 2 : 3;
       const nextMax = Math.max(0, totalItems - nextPerPage);
       setItemsPerPage(nextPerPage);
-      setCurrentIndex((prev) => {
-        const clamped = Math.min(prev, nextMax);
-        if (clamped !== prev) {
-          animControlsRef.current?.stop();
-          slideOffset.jump(clamped);
-        }
-        return clamped;
-      });
+      setCurrentIndex((prev) => Math.min(prev, nextMax));
     };
 
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [slideOffset, totalItems]);
+  }, [totalItems]);
 
-  useEffect(() => {
-    currentIndexRef.current = safeIndex;
-  }, [safeIndex]);
-
-  // MotionValue-driven track offset for seamless wrap-around without sudden jumps
-  const perPageMV = useMotionValue(itemsPerPage);
-
-  useEffect(() => {
-    perPageMV.set(itemsPerPage);
-  }, [itemsPerPage, perPageMV]);
-
-  const trackX = useTransform(
-    [slideOffset, perPageMV],
-    ([offset, perPage]) => `-${(offset * 100) / perPage}%`
-  );
-
-  // Observe when at least 30% of the Testimonials section enters/leaves the viewport
+  // Observe when Testimonials section enters/leaves viewport to run/pause continuous marquee
   useEffect(() => {
     const target = sectionRef.current;
     if (!target) return;
@@ -169,123 +138,30 @@ export default function TestimonialsSection() {
       ([entry]) => {
         setIsInView(Boolean(entry.isIntersecting));
       },
-      { threshold: 0.3 }
+      { threshold: 0.1 }
     );
 
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
 
-  // Cleanup active animation and interaction timer on unmount
-  useEffect(() => {
-    return () => {
-      animControlsRef.current?.stop();
-      if (interactionTimerRef.current) {
-        clearTimeout(interactionTimerRef.current);
-      }
-    };
-  }, []);
-
-  const pauseTemporarily = useCallback(() => {
-    setIsPausedByInteraction(true);
-    if (interactionTimerRef.current) {
-      clearTimeout(interactionTimerRef.current);
-    }
-    interactionTimerRef.current = setTimeout(() => {
-      setIsPausedByInteraction(false);
-    }, INTERACTION_PAUSE_MS);
-  }, []);
-
-  const animateToSlide = useCallback(
-    (targetOffset, { duration = 0.72, onComplete } = {}) => {
-      animControlsRef.current?.stop();
-      if (shouldReduceMotion) {
-        slideOffset.jump(targetOffset);
-        onComplete?.();
-        return;
-      }
-
-      animControlsRef.current = animate(slideOffset, targetOffset, {
-        duration,
-        ease: [0.22, 1, 0.36, 1],
-        onComplete,
-      });
-    },
-    [shouldReduceMotion, slideOffset]
-  );
-
-  const advanceNext = useCallback(
-    (isManual = false) => {
-      if (isManual) {
-        pauseTemporarily();
-      }
-
-      const prev = currentIndexRef.current;
-
-      // If mid-way through a forward wrap animation, normalize to 0 before advancing
-      if (slideOffset.get() > maxIndex) {
-        slideOffset.jump(0);
-      }
-
-      if (prev >= maxIndex) {
-        setCurrentIndex(0);
-        // Slide seamlessly forward into the cloned leading cards, then reset invisibly to 0
-        animateToSlide(totalItems, {
-          duration: itemsPerPage > 1 ? 0.85 : 0.72,
-          onComplete: () => {
-            slideOffset.jump(0);
-          },
-        });
-      } else {
-        const next = prev + 1;
-        setCurrentIndex(next);
-        animateToSlide(next);
-      }
-    },
-    [animateToSlide, itemsPerPage, maxIndex, pauseTemporarily, slideOffset, totalItems]
-  );
-
-  // Auto-slide every ~2.8s while >=30% visible and not hovered, touched, manually paused, or reduced-motion
-  useEffect(() => {
-    if (!isInView || isHovered || isTouching || isPausedByInteraction || shouldReduceMotion) {
-      return undefined;
-    }
-
-    const timerId = setInterval(() => {
-      advanceNext(false);
-    }, AUTO_SLIDE_INTERVAL_MS);
-
-    return () => clearInterval(timerId);
-  }, [advanceNext, isHovered, isInView, isPausedByInteraction, isTouching, shouldReduceMotion]);
-
+  // Accessible manual fallback handlers when prefers-reduced-motion is enabled (never pauses marquee)
   const handlePrev = () => {
-    pauseTemporarily();
-    if (slideOffset.get() > maxIndex) {
-      slideOffset.jump(0);
-    }
-    const next = currentIndexRef.current <= 0 ? maxIndex : currentIndexRef.current - 1;
-    setCurrentIndex(next);
-    animateToSlide(next);
+    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
   };
 
   const handleNext = () => {
-    advanceNext(true);
+    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   };
 
   const handleDotClick = (dotIdx) => {
-    pauseTemporarily();
-    if (slideOffset.get() > maxIndex) {
-      slideOffset.jump(0);
-    }
     setCurrentIndex(dotIdx);
-    animateToSlide(dotIdx);
   };
 
-  // Touch handlers for mobile swipe navigation (refs avoid stale state on rapid swipes)
+  // Touch handlers preserve swipe responsiveness under reduced motion without pausing marquee
   const minSwipeDistance = 40;
 
   const handleTouchStart = (e) => {
-    setIsTouching(true);
     touchEndXRef.current = null;
     touchStartXRef.current = e.targetTouches?.[0]?.clientX ?? null;
   };
@@ -295,26 +171,26 @@ export default function TestimonialsSection() {
   };
 
   const handleTouchEnd = () => {
-    setIsTouching(false);
-    const startX = touchStartXRef.current;
-    const endX = touchEndXRef.current;
-    if (startX !== null && endX !== null) {
-      const distance = startX - endX;
-      if (distance > minSwipeDistance) {
-        handleNext();
-      } else if (distance < -minSwipeDistance) {
-        handlePrev();
+    if (shouldReduceMotion) {
+      const startX = touchStartXRef.current;
+      const endX = touchEndXRef.current;
+      if (startX !== null && endX !== null) {
+        const distance = startX - endX;
+        if (distance > minSwipeDistance) {
+          handleNext();
+        } else if (distance < -minSwipeDistance) {
+          handlePrev();
+        }
       }
     }
     touchStartXRef.current = null;
     touchEndXRef.current = null;
   };
 
-  // Clone the leading itemsPerPage cards at the end for seamless forward looping
-  const trackTestimonials = [
-    ...sampleTestimonials,
-    ...sampleTestimonials.slice(0, itemsPerPage),
-  ];
+  // Duplicate the full set once so translate3d(0 -> -50%) loops seamlessly with zero gap
+  const trackTestimonials = shouldReduceMotion
+    ? sampleTestimonials
+    : [...sampleTestimonials, ...sampleTestimonials];
 
   return (
     <section
@@ -322,6 +198,16 @@ export default function TestimonialsSection() {
       id="stories"
       className="scroll-mt-24 sm:scroll-mt-32 pt-10 sm:pt-12 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#FAF8FD] via-white to-[#F8F5FD]/90 rounded-[36px] my-6 sm:my-8 border border-[#EFE9F8] relative shadow-xs"
     >
+      <style>{`
+        @keyframes calmSenseTestimonialsMarquee {
+          0% {
+            transform: translate3d(0, 0, 0);
+          }
+          100% {
+            transform: translate3d(-50%, 0, 0);
+          }
+        }
+      `}</style>
       {/* Background Decorative Ambient Glows and Waves (Isolated overflow to avoid clipping heading/badge) */}
       <div className="absolute inset-0 overflow-hidden rounded-[36px] pointer-events-none -z-0" aria-hidden="true">
         <motion.div
@@ -409,15 +295,7 @@ export default function TestimonialsSection() {
         </p>
 
         {/* Carousel Previous / Next Navigation Arrows */}
-        <div
-          className="flex items-center justify-center gap-3 mt-4"
-          onPointerEnter={(e) => {
-            if (e.pointerType === 'mouse') setIsHovered(true);
-          }}
-          onPointerLeave={(e) => {
-            if (e.pointerType === 'mouse') setIsHovered(false);
-          }}
-        >
+        <div className="flex items-center justify-center gap-3 mt-4">
           <motion.button
             type="button"
             whileHover={{ scale: 1.07 }}
@@ -450,20 +328,24 @@ export default function TestimonialsSection() {
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 overflow-hidden w-full select-none touch-pan-y"
-        onPointerEnter={(e) => {
-          if (e.pointerType === 'mouse') setIsHovered(true);
-        }}
-        onPointerLeave={(e) => {
-          if (e.pointerType === 'mouse') setIsHovered(false);
-        }}
+        style={{ containerType: 'inline-size' }}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        onTouchCancel={() => setIsTouching(false)}
       >
-        <motion.div
-          style={{ x: trackX }}
-          className="flex will-change-transform"
+        <div
+          className={`flex will-change-transform ${shouldReduceMotion ? '' : 'w-max'}`}
+          style={
+            shouldReduceMotion
+              ? { transform: `translate3d(-${safeIndex * (100 / itemsPerPage)}%, 0, 0)` }
+              : {
+                  animationName: 'calmSenseTestimonialsMarquee',
+                  animationDuration: `${MARQUEE_DURATION_SECONDS}s`,
+                  animationTimingFunction: 'linear',
+                  animationIterationCount: 'infinite',
+                  animationPlayState: isInView ? 'running' : 'paused',
+                }
+          }
         >
           {trackTestimonials.map((t, idx) => {
             const isClone = idx >= totalItems;
@@ -474,7 +356,11 @@ export default function TestimonialsSection() {
               <div
                 key={isClone ? `${t.id}-clone-${idx}` : t.id}
                 aria-hidden={isClone ? true : undefined}
-                className="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-2.5 sm:px-3"
+                className={`${
+                  shouldReduceMotion
+                    ? 'w-full md:w-1/2 lg:w-1/3'
+                    : 'w-[100cqw] md:w-[50cqw] lg:w-[calc(100cqw/3)]'
+                } flex-shrink-0 px-2.5 sm:px-3`}
               >
                 <div
                   className={`group relative ${theme.cardBg} rounded-[28px] p-5 sm:p-6 border ${theme.borderColor} ${theme.hoverBorder} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full min-h-[285px] sm:min-h-[295px] overflow-hidden`}
@@ -566,19 +452,11 @@ export default function TestimonialsSection() {
               </div>
             );
           })}
-        </motion.div>
+        </div>
       </motion.div>
 
       {/* Pagination Indicators (Dots) */}
-      <div
-        className="flex items-center justify-center gap-2 mt-6 sm:mt-7 mb-1 relative z-10"
-        onPointerEnter={(e) => {
-          if (e.pointerType === 'mouse') setIsHovered(true);
-        }}
-        onPointerLeave={(e) => {
-          if (e.pointerType === 'mouse') setIsHovered(false);
-        }}
-      >
+      <div className="flex items-center justify-center gap-2 mt-6 sm:mt-7 mb-1 relative z-10">
         {[...Array(maxIndex + 1)].map((_, dotIdx) => (
           <button
             key={dotIdx}
